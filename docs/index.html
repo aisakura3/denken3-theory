@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>電験三種・理論 過去問集（Pages版）</title>
+    <style>
+      :root {
+        --bg: #f4f4f2;
+        --surface: #ffffff;
+        --surface2: #eceff3;
+        --ink: #17233b;
+        --dim: #5b6577;
+        --line: #d8dce2;
+        --accent: #b3271e;
+        --accent-soft: #fbeae8;
+        --ok: #1d7a3a;
+        --ok-soft: #e5f3e9;
+        --chip: #eef1f5;
+        --shadow: 0 1px 3px rgba(23, 35, 59, 0.1);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10141b;
+          --surface: #171d28;
+          --surface2: #1d2534;
+          --ink: #e8ecf2;
+          --dim: #9aa5b5;
+          --line: #2b3444;
+          --accent: #e0655b;
+          --accent-soft: #3a2321;
+          --ok: #4cc273;
+          --ok-soft: #1d3025;
+          --chip: #1f2735;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, "Noto Sans JP", sans-serif;
+        line-height: 1.65;
+        font-size: 16px;
+      }
+      button, select, input { font: inherit; color: inherit; }
+      button, [role="button"], select, summary { min-height: 2.75rem; }
+      a { color: var(--accent); }
+      .serif { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", YuMincho, "Yu Mincho", "Noto Serif JP", serif; }
+
+      header.topbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--surface);
+        border-bottom: 2px solid var(--ink);
+      }
+      .topbar-in {
+        max-width: 960px; margin: 0 auto; padding: 0.55rem 1rem;
+        display: flex; align-items: baseline; gap: 1rem;
+      }
+      .topbar .ttl { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; }
+      .topbar .ttl a { color: var(--ink); text-decoration: none; }
+      .topbar .sub { color: var(--dim); font-size: 0.8rem; margin-left: auto; text-align: right; }
+
+      main { max-width: 960px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+      h1 { font-size: 1.55rem; line-height: 1.35; margin: 0.4rem 0 0.5rem; }
+      h2 { font-size: 1.12rem; margin: 1.8rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+      h2:first-child { margin-top: 0.6rem; }
+      p.lead { color: var(--ink); margin: 0.4rem 0 0.8rem; }
+      .note { color: var(--dim); font-size: 0.86rem; }
+      .small { font-size: 0.86rem; }
+
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1rem 0; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; box-shadow: var(--shadow); }
+      .stat .k { font-size: 0.78rem; color: var(--dim); }
+      .stat .v { font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+      .stat .v .u { font-size: 0.85rem; font-weight: 400; color: var(--dim); }
+      @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } .stat .v { font-size: 1.12rem; } }
+
+      .review-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+      @media (max-width: 560px) { .review-row { grid-template-columns: 1fr; } }
+      .review-btn {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 0.7rem 0.9rem; cursor: pointer; text-align: left; width: 100%;
+        box-shadow: var(--shadow);
+      }
+      .review-btn:hover { border-color: var(--dim); }
+      .review-btn .n { font-size: 1.25rem; font-weight: 700; }
+      .review-btn .n .u { font-size: 0.8rem; font-weight: 400; color: var(--dim); }
+
+      .exam-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      @media (max-width: 640px) { .exam-list { grid-template-columns: 1fr; } }
+      .exam-card {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 0.8rem 0.95rem; box-shadow: var(--shadow);
+      }
+      .exam-card:hover { border-color: var(--dim); }
+      .exam-card .lbl { font-size: 1.08rem; font-weight: 700; }
+      .exam-card .meta { color: var(--dim); font-size: 0.82rem; margin-top: 0.1rem; }
+      .exam-card .det { font-size: 0.86rem; margin-top: 0.35rem; }
+      .bar { height: 6px; background: var(--surface2); border-radius: 3px; margin-top: 0.55rem; overflow: hidden; }
+      .bar > i { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+
+      .backlink { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; font-size: 0.92rem; }
+      .backlink:hover { text-decoration: underline; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
+      .chip { background: var(--chip); border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.84rem; }
+      .chip b { font-variant-numeric: tabular-nums; }
+      .chip.timer { border: 1px solid var(--line); background: var(--surface); }
+
+      .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0.5rem; margin: 0.8rem 0; }
+      .qcell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        padding: 0.55rem 0.6rem; cursor: pointer; text-align: left; min-height: 3.4rem;
+      }
+      .qcell:hover { border-color: var(--dim); }
+      .qcell .qt { font-weight: 700; font-size: 0.95rem; }
+      .qcell .qs { font-size: 0.76rem; color: var(--dim); display: block; margin-top: 0.1rem; }
+      .qcell.done { background: var(--surface2); }
+      .qcell .star { color: var(--accent); }
+
+      table.hist { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      table.hist th, table.hist td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; }
+      table.hist th { background: var(--surface2); font-size: 0.8rem; color: var(--dim); font-weight: 600; }
+      table.hist tr:last-child td { border-bottom: none; }
+      table.hist td.num, table.hist th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+      .chart-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem; box-shadow: var(--shadow); }
+      .chart-wrap svg { width: 100%; height: auto; display: block; }
+      select.trendsel { max-width: 100%; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin-bottom: 0.6rem; }
+
+      .pdf-frame { width: 100%; height: 62vh; min-height: 340px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      @media (max-width: 640px) { .pdf-frame { height: 56vh; } }
+      .page-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.55rem 0; }
+      .page-btn {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
+        padding: 0.3rem 0.8rem; cursor: pointer; min-height: 2.75rem;
+      }
+      .page-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .ext-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+      .choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 0.9rem 0 0.4rem; }
+      @media (max-width: 480px) { .choices { grid-template-columns: repeat(5, 1fr); gap: 0.35rem; } }
+      .choice {
+        min-height: 3.6rem; font-size: 1.25rem; font-weight: 700;
+        background: var(--surface); border: 2px solid var(--line); border-radius: 10px; cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+      .choice:hover { border-color: var(--dim); }
+      .choice.picked-ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+      .choice.picked-ng { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+      .choice.reveal-ok { border-color: var(--ok); color: var(--ok); }
+
+      .result { border-radius: 10px; padding: 0.8rem 1rem; margin: 0.8rem 0; font-weight: 700; }
+      .result.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+      .result.ng { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+      .result .sub { font-weight: 400; font-size: 0.9rem; color: var(--ink); display: block; margin-top: 0.2rem; }
+
+      .expl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; margin: 0.8rem 0; box-shadow: var(--shadow); }
+      .expl h3 { margin: 0 0 0.4rem; font-size: 0.98rem; }
+      .expl .ans { font-weight: 700; }
+      .expl p { margin: 0.45rem 0; white-space: pre-wrap; }
+
+      .qnav { display: flex; gap: 0.5rem; margin-top: 1.2rem; }
+      .qnav button, .qnav a.btn {
+        flex: 1; min-height: 3rem; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); cursor: pointer; font-weight: 600;
+        display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); padding: 0.4rem;
+        text-align: center;
+      }
+      .qnav button:disabled { opacity: 0.4; cursor: default; }
+
+      .title-row { display: flex; align-items: flex-start; gap: 0.6rem; flex-wrap: wrap; }
+      .title-row h1 { flex: 1 1 auto; }
+      .bm-btn {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+        padding: 0.4rem 0.85rem; cursor: pointer; min-height: 2.9rem; font-size: 0.9rem; white-space: nowrap;
+      }
+      .bm-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+      .rev-list { display: flex; flex-direction: column; gap: 0.45rem; }
+      .rev-item {
+        display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.85rem;
+      }
+      .rev-item:hover { border-color: var(--dim); }
+      .rev-item .rq { font-weight: 700; white-space: nowrap; }
+      .rev-item .rl { color: var(--dim); font-size: 0.82rem; white-space: nowrap; }
+      .rev-item .rd { margin-left: auto; font-size: 0.85rem; text-align: right; }
+
+      .danger-btn {
+        border: 1px solid var(--accent); color: var(--accent); background: var(--surface);
+        border-radius: 10px; padding: 0.5rem 1.1rem; cursor: pointer; min-height: 2.9rem; font-weight: 600;
+      }
+      .modal-back {
+        position: fixed; inset: 0; background: rgba(10, 14, 22, 0.55); z-index: 50;
+        display: flex; align-items: center; justify-content: center; padding: 1rem;
+      }
+      .modal {
+        background: var(--surface); color: var(--ink); border-radius: 12px; max-width: 430px; width: 100%;
+        padding: 1.2rem; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      }
+      .modal .row { display: flex; gap: 0.5rem; margin-top: 1rem; }
+      .modal .row button { flex: 1; min-height: 3rem; border-radius: 10px; cursor: pointer; font-weight: 600; }
+      .modal .cancel { border: 1px solid var(--line); background: var(--surface); }
+      .modal .go { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+
+      footer { max-width: 960px; margin: 0 auto; padding: 0 1rem 2.5rem; color: var(--dim); font-size: 0.8rem; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="ttl serif"><a href="#/">電験三種・理論 過去問集</a></span>
+        <span class="sub">平成21年度〜令和8年度上期・全22回</span>
+      </div>
+    </header>
+    <main id="app" aria-live="off"></main>
+    <footer>
+      問題と正解の出典：電気技術者試験センター（一般財団法人 電気技術者試験センター）が公表した第三種電気主任技術者試験・理論科目の過去問題および解答。解説は公式のものではなく、公式の問題と正解に基づいて作成した非公式の「解法のポイント」です。学習記録はこのブラウザの中にのみ保存されます。
+    </footer>
+    <div id="modal-root"></div>
+
+    <script id="data" type="application/json">{"exams":[{"c":"20260830","l":"令和8年度 上期","d":"2026年8月30日","pdf":"https://www.shiken.or.jp/chief/upload/20260830_ch_third_q01.pdf"},{"c":"20260322","l":"令和7年度 下期","d":"2026年3月22日","pdf":"https://www.shiken.or.jp/chief/upload/20260322_ch_third_q01.pdf"},{"c":"20250831","l":"令和7年度 上期","d":"2025年8月31日","pdf":"https://www.shiken.or.jp/chief/upload/20250831_ch_third_q01.pdf"},{"c":"20250323","l":"令和6年度 下期","d":"2025年3月23日","pdf":"https://www.shiken.or.jp/chief/upload/20250323_ch_third_q01.pdf"},{"c":"20240818","l":"令和6年度 上期","d":"2024年8月18日","pdf":"https://www.shiken.or.jp/chief/upload/20240818_ch_third_q01.pdf"},{"c":"20240324","l":"令和5年度 下期","d":"2024年3月24日","pdf":"https://www.shiken.or.jp/chief/upload/20240324_ch_third_q01.pdf"},{"c":"20230820","l":"令和5年度 上期","d":"2023年8月20日","pdf":"https://www.shiken.or.jp/chief/upload/20230820_ch_third_q01.pdf"},{"c":"20230326","l":"令和4年度 下期","d":"2023年3月26日","pdf":"https://www.shiken.or.jp/chief/upload/20230326_ch_third_q01.pdf"},{"c":"20220821","l":"令和4年度 上期","d":"2022年8月21日","pdf":"https://www.shiken.or.jp/chief/upload/20220821_ch_third_q01.pdf"},{"c":"20210822","l":"令和3年度","d":"2021年8月22日","pdf":"https://www.shiken.or.jp/chief/upload/20210822_ch_third_q01.pdf"},{"c":"20200913","l":"令和2年度","d":"2020年9月13日","pdf":"https://www.shiken.or.jp/chief/upload/20200913_ch_third_q01.pdf"},{"c":"20190901","l":"令和元年度","d":"2019年9月1日","pdf":"https://www.shiken.or.jp/chief/upload/20190901_ch_third_q01.pdf"},{"c":"20180902","l":"平成30年度","d":"2018年9月2日","pdf":"https://www.shiken.or.jp/chief/upload/20180902_ch_third_q01.pdf"},{"c":"20170903","l":"平成29年度","d":"2017年9月3日","pdf":"https://www.shiken.or.jp/chief/upload/20170903_ch_third_q01.pdf"},{"c":"20160904","l":"平成28年度","d":"2016年9月4日","pdf":"https://www.shiken.or.jp/chief/upload/20160904_ch_third_q01.pdf"},{"c":"20150906","l":"平成27年度","d":"2015年9月6日","pdf":"https://www.shiken.or.jp/chief/upload/20150906_ch_third_q01.pdf"},{"c":"20140907","l":"平成26年度","d":"2014年9月7日","pdf":"https://www.shiken.or.jp/chief/upload/20140907_ch_third_q01.pdf"},{"c":"20130901","l":"平成25年度","d":"2013年9月1日","pdf":"https://www.shiken.or.jp/chief/upload/20130901_ch_third_q01.pdf"},{"c":"20120909","l":"平成24年度","d":"2012年9月9日","pdf":"https://www.shiken.or.jp/chief/upload/20120909_ch_third_q01.pdf"},{"c":"20110904","l":"平成23年度","d":"2011年9月4日","pdf":"https://www.shiken.or.jp/chief/upload/20110904_ch_third_q01.pdf"},{"c":"20100905","l":"平成22年度","d":"2010年9月5日","pdf":"https://www.shiken.or.jp/chief/upload/20100905_ch_third_q01.pdf"},{"c":"20090906","l":"平成21年度","d":"2009年9月6日","pdf":"https://www.shiken.or.jp/chief/upload/20090906_ch_third_q01.pdf"}],"q":{"20260830":[["1",2,[4],"電源から外した後は電荷 Q が一定と考える。平行板の静電容量は C = εS/d なので、距離が2倍になると C は1/2になる。エネルギーは W = Q^2/(2C) と書くと、C が半分で W は2倍になる。最初の W = (1/2)CV^2 = 4 J から、変化後は 8 J になる流れで、(2)に対応する組合せを確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["2",4,[5],"点電荷の電位は V = Q/(4πε0 r) を使う。A点とB点の電位の差は、Pからの距離を rA、rB として |VAB| = (Q/(4πε0))×|1/rA - 1/rB| になる。rB = rA + AB に注意して (a)～(d) の4通りを計算し、値の大小を比べる。最小が(a)、最大が(c)になる流れで (4) を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["3",1,[6],"磁束鎖交数は ψ = LI、磁気エネルギーは W = (1/2)LI^2 を使う。I = 10 A で ψ と W を求め、次に I を3倍にしたとき、ψ は電流に比例して3倍、W は電流の2乗に比例して9倍になることを比べる。単位換算で mH を H に直す点に注意し、(1)に対応することを確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["4",3,[7],"点磁荷による磁界は H = m/(4πμ0 r^2) を使う。N極は点Aから3 m、S極は1 mの位置にある。N極の磁界はN極から遠ざかる向き、S極の磁界はS極へ向かう向きで、点Aではどちらも同じ向きになるため、大きさをそのまま足し合わせる。2つの寄与を計算して合計し、最も近い選択肢 (3) を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["5",5,[8],"同じ電池4個の並列接続では、起電力は1個分で、内部抵抗は r/4 になる。負荷 R との直列回路として、電流 I = E/(r/4 + R) を求める。負荷の電力は P = I^2 R で求める。数値を入れると約147 W になり、(5)に対応することを確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["6",4,[9],"直列充電では合成容量 1/C = 1/C1 + 1/C2 から電荷 Q = CV を求める。直列では各コンデンサの電荷は同じ Q である。同じ極性で並列につなぎ直すと、電荷は Q + Q、容量は C1 + C2 になる。並列後の電圧は V = (Q+Q)/(C1+C2) で求め、8/3 V になる流れで (4) を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["7",4,[10],"並列回路では両抵抗に同じ電圧 V がかかる。全体の電流は I = V/R + V/Rx になる。ここから V/Rx = I - V/R と変形し、Rx = V/(I - V/R) を求める。分母を通分すると Rx = VR/(IR - V) になり、(4)に対応することを確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["8",1,[11],"容量性リアクタンス6Ωのコンデンサ電圧12 V から、左枝の電流 I1 = 12/6 = 2 A を求める。左枝の抵抗電圧は 8Ω×2 A = 16 V で、抵抗電圧とコンデンサ電圧は直交するため、電源電圧は E = √(16^2 + 12^2) = 20 V になる。右枝はインピーダンス √(4^2+3^2) = 5Ω から電流を求め、各枝の抵抗での消費電力 I^2 R を合計すると96 Wになり、(1)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["9",5,[12],"各枝の複素インピーダンスから枝電流を求める。Iab = Vab/(3+j4)、Ibc = Vbc/(4-j3)、Iac = Vac/(8+j6) である。次にキルヒホッフの電流則で線電流を合成する。Ia = Iab + Iac、Ib = -Iab + Ibc、Ic = -Ibc - Iac の向きに注意し、それぞれの大きさ √(実部^2+虚部^2) を比べる。Ia > Ic > Ib となり、(5)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["10",4,[13],"RL直列回路の時定数は τ = L/R である。電流は i = (E/R)(1 - exp(-t/τ))、抵抗電圧は vR = E(1 - exp(-t/τ))、コイル電圧は vL = E exp(-t/τ) と変化する。t = τ では exp(-1) ≒ 0.368 なので、i と vR は0.632倍、vL は0.368倍になる。各選択肢をこの値と照らし合わせ、vL が0.632倍と述べる (4) が誤りであることを確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["11",2,[14],"価電子の数を整理する。Siは4個、Bは3個である。価電子が少ない不純物を加えると、電子の不足分が正孔となり、多数キャリアが正孔の半導体になる。これがp形半導体で、その不純物はアクセプタと呼ばれる。4・3・p・アクセプタの組合せ (2) を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["12",2,[15],"軽い原子核同士が結合して重い原子核ができる反応は核融合である。質量の一部がエネルギーに変わるため、反応後の総質量は減少し、エネルギーは E = mc^2 で表される。位置エネルギーは U = k q1 q2 / r を使い、q1 = q2 = e、r = 4.0×10^-15 m を代入して約5.8×10^-14 J を求める。以上を組み合わせた (2) を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["13",2,[16],"ソース接地では vi = vgs である。FETの出力電流は id = gm vgs で、出力側では rd と RL が並列になる。出力電圧の大きさは |vo| = id × (rd RL)/(rd + RL) である。rd が RL より十分大きいとき、並列抵抗は約 RL と近似できる。したがって |Av| = |vo/vi| ≒ gm RL となり、(2)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["14",4,[17],"二電力計法では、逆振れした電力計の指示は負の電力として扱う。極性を反転して読んだ25 Wは、本来 -25 W の寄与である。したがって三相電力は W1 + (-W2) = 490 - 25 = 465 W になる。単純に足し合わせない点がポイントで、(4)に対応することを確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["15a",5,[18],"Δ結線を等価なY結線に変換すると、1相のリアクタンスは XL' = XL/3 になる。Y結線の相電圧は線間電圧の1/√3倍なので、変換後の電流は I' = (V/√3)/(XL/3) = √3 × (V/XL) になる。元のΔ相電流 IL = V/XL と比べると、I' = √3 IL となり、(5)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["15b",3,[18],"ΔのXLに流れる電流は IL = V/XL、YのXCに流れる電流は相電圧を使って IC = (V/√3)/XC である。XC = 10Ω を入れ、条件 IL = (2/√3)IC に代入する。V を消去すると V/XL = V/15 の関係が得られ、XL = 15Ω になる流れで、(3)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["16a",2,[19],"各電圧計のフルスケール電流は、最大目盛を内部抵抗で割って求める。V1は150/18kΩ、V2は300/30kΩである。直列では同じ電流が流れるため、流せる電流は小さい方のフルスケール電流で決まる。その電流で各電圧計の指示電圧を求めて合計すると400 V になり、(2)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["16b",1,[19],"両方を最大目盛にするには、フルスケール電流の小さいV1に抵抗を並列に入れて分流させ、全体の電流をV2のフルスケール電流に合わせる考え方を使う。V1の指示150 VとV2の指示300 Vの合計が450 Vになる組合せを探す。V1に90 kΩを並列にし、それにV2を直列に接続する (1) が、その条件を満たすことを、並列合成抵抗と各部の電圧で確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["17a",4,[20,21],"正弦波磁束に対する誘導起電力の実効値は、E = 4.44 f N Φm の形で表される。巻数Nと周波数fが変わらなければ、最大磁束 Φm は電圧Eに比例する。電圧を3Eにすると Φm も3倍になる流れで、(4)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["17b",4,[20,21],"(a)と同じ比例関係 Φm ∝ E/f を使う。電圧が3倍、周波数が2倍になると、Φm は3/2倍になる。3Eと2fを同時に代入して倍率を計算し、1.5倍の (4) を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["18a",2,[22,23],"Ibが十分小さいとして、RAとRBの分圧でベース電圧を求める。VB = VCC × RA/(RA+RB) である。エミッタ電圧は VE = VB - Vbe、エミッタ電流は IE = VE/RD である。IC ≒ IE としてコレクタ電圧 VC = VCC - IC RC を求め、Vce = VC - VE を計算する。約5.3 V になり、(2)を確かめる。","https://denken3s.com/r8f-r-ex-answer/"],["18b",2,[22,23],"図3は C1 と hie の直列回路で、ハイパス形になる。増幅度が中帯域の1/√2倍になる周波数は遮断周波数で、f = 1/(2π hie C1) で求められる。hie = 3×10^3Ω、C1 = 10μF を代入すると約5.3 Hz になり、(2)を確かめる。RA、RB >> hie の条件で入力側は hie だけが残る点に注意する。","https://denken3s.com/r8f-r-ex-answer/"]],"20260322":[["1",4,[4],"平行板コンデンサの静電容量は C = ε0 εr S / d である。図1は全面が比誘電率5の誘電体なので、C1は5に比例する。図2は誘電体を半分引き出した状態で、誘電体部分と真空部分が並列接続になる。面積が半分ずつなので、C2は (5+1)/2 = 3 に比例する。よって比は C1 : C2 = 5 : 3 である。端効果を無視し、面積比だけで比べるのが要点である。",null],["2",3,[5],"クーロンの法則 F = Q1Q2 / (4π ε0 r^2) を使う。Aからの反発はPをB方向へ押し、Bからの反発はPをA方向へ押し返すので、合力は2つの力の差である。距離はA-P間が1m、P-B間が2mで、距離の2乗で割る。1/(4π ε0) ≒ 9×10^9 を使い、F_A - F_B = 5×10^-3 としてQについて解く。向きの差し引きと距離の2乗を間違えないことが要点である。",null],["3",3,[6],"自己インダクタンスは L = NΦ / I である。磁束鎖交数 NΦ を電流で割る。N = 1000、Φ = 6×10^-4 Wb、I = 0.2 A を代入する。漏れ磁束を無視できるので、全磁束がコイルを貫くとしてよい。単位は Wb / A = H であることを確認する。",null],["4",5,[7],"円形電流の中心の磁界は H = I / (2r) である。1/4円弧ならその1/4で H = I / (8r) となる。Oを通る直線部分は、延長線がOを通るためOに磁界を作らない。半径0.5mと1mの2つの1/4円弧は、電流の回り方が逆向きなので磁界は差し引かれる。I = 16 A を代入し、大きい方から小さい方を引いて求める。",null],["5",1,[8],"R1は電源と直列で、R2とR3はその後に並列接続されている。並列合成抵抗は 1/R = 1/4 + 1/8 から 8/3 Ω である。R1には全電流が流れ、R2・R3には分流が流れる。消費電力は P = I^2 R または P = V^2 / R で比べる。並列部は電圧が共通なので、抵抗が小さいR2の方がR3より大きい。R1が最も大きくなることを数値で確かめる。",null],["6",2,[9],"電池の式 E = I(r + R) を使う。2つの条件でEとrは同じなので、3(r + 2.25) = 2(r + 3.45) と連立する。まずrを求め、どちらか一方の条件に代入してEを求める。RだけではEは決まらないので、IとRの2組を必ず使うことが要点である。",null],["7",2,[10],"Rxに流れる電流Iは、R1と並列部(R2とRxの並列)の分圧・分流で表せる。整理すると I = E / [R1(R2+Rx)/R2 + Rx] の形になる。条件1と条件2でIが等しいので、Eは消去でき、分母が等しいとして方程式を立てる。これをRxについて解く。Eの値が与えられていなくても解けるのが要点である。",null],["8",5,[11],"誘導性リアクタンスは X_L = ωL、容量性リアクタンスは X_C = 1/(ωC)、ω = 2πf である。f = 10 Hz では X_L = 5 Ω、X_C = 5 Ω となり、並列のLとCのアドミタンスが打ち消し合うので、並列部はR2だけが残る。よって全抵抗は20 + 30 = 50 Ω である。f = 10 MHz では X_L は極めて大きく、X_C はほぼ0なので並列部はほぼ短絡し、全抵抗はほぼ20 Ω になる。電流比は抵抗比の逆数から求める。",null],["9",5,[12,13],"インピーダンスは Z = E / I、直列回路では Z^2 = R^2 + X^2 である。図1では Z = 10 Ω、図2では抵抗が R + 11 Ω になって Z = 20 Ω になる。Xは変わらないので、2式の差をとるとXが消え、(R+11)^2 - R^2 = 20^2 - 10^2 となる。これを解いてRを求める。平方してから引くのが要点である。",null],["10",4,[14,15],"RL直列回路の立上がりは i_L = V/R (1 - exp(-Rt/L)) である。最終値は V/R、時定数は τ = L/R である。Rを1 Ω から2 Ω にすると、最終値は半分の1.5 A になり、τも半分になって立上がりが速くなる。最終値が変わらず速くなるだけの選択肢や、最終値だけが変わる選択肢と区別する。点線との比較で両方の変化を読み取ることが要点である。",null],["11",2,[16],"ダイオードのバイアスを用途と結びつけて整理する。可変容量ダイオードは逆方向電圧で接合容量を変えて同調に使う。定電圧ダイオードは逆方向の降伏付近で、電流が変わっても電圧がほぼ一定になる性質を使う。レーザダイオードは順方向電流で発光させる。順方向・逆方向の組合せを、用途とともに覚えることが要点である。",null],["12",1,[17],"一様電界は E = V/d、電荷に働く力は F = eE である。電子の質量mはこの式には現れない。加速度や運動を求める問題ではないので、mを使った式に惑わされないことが要点である。V/d に e を掛けた形の選択肢を選ぶ。",null],["13",3,[18],"水晶振動子は水晶片を2つの電極で挟んだ素子で、等価回路の直列共振周波数と並列共振周波数の差は非常に小さい。水晶発振回路はLC発振回路に比べて周波数変動が非常に小さく、周波数シンセサイザの周波数源にも使われる。これらの定番の性質と照らし合わせ、置き換え対象の説明が異なる選択肢を誤りとして選ぶ。",null],["14",4,[19],"整流形電圧計は全波整流の平均値を測り、正弦波の実効値に換算した目盛になっている。換算係数は正弦波の波形率 π/(2√2) ≒ 1.11 である。図の矩形波は周期20 ms で8 V が10 ms、0 V が10 ms なので、整流後の平均値は4 V になる。これに1.11を掛けて指示値を求める。実効値そのものではない点に注意する。",null],["15a",3,[20],"対称三相・Y結線なので、相電圧は線間電圧/√3 である。1相の負荷はR・L・Cの並列で、ωL = 20 Ω、1/(ωC) = 20 Ω なので、LとCのサセプタンスが打ち消し合う。残るのはRだけのアドミタンス 1/10 S である。相電流は相電圧×アドミタンスで求め、電源電流はこの相電流に等しい。",null],["15b",3,[20],"有効電力は抵抗でのみ消費される。LとCは無効電力だけで、有効電力は0である。1相の有効電力は相電圧の2乗/R、または相電圧×相電流(力率1)で求める。三相分はその3倍である。線間電圧をそのまま1相分として計算しないことが要点である。",null],["16a",3,[21],"図1の3枝はすべてa-d間に並列接続されている。上の枝は20 Ω、下の枝は20 Ω、中央がRである。Rの電流 I2 = 0.5 A が分かっている。電源電流 I1 = 4.5 A から、上下の枝の電流の合計は4.0 A で、対称な20 Ω 枝に2.0 A ずつ流れる。E = 20×2.0 = 40 V となり、R = E/I2 = 80 Ω が得られる。キルヒホッフの電流則と並列の電圧共通を使う。",null],["16b",4,[21],"(a)で求めた E = 40 V、R = 80 Ω を使う。図2ではRがb-c間に移り、回路はブリッジ状になる。節点b・cの電位を未知数として、キルヒホッフの電流則で連立方程式を立て、各枝の電流を求める。電源電流I3は電源から出る全電流で、各枝の電流の合計として求める。単純な直並列合成にはならない点に注意する。",null],["17a",5,[22,23],"積層コンデンサAは直列接続と等価で、電束密度 D = εE が各層で共通である。E = D/ε なので、比誘電率が小さい層ほど電界が大きく、EA1 > EA2 > EA3 となる。電圧は各層の電界×厚さの合計 V = EA1・d/6 + EA2・d/3 + EA3・d/2 である。これとDの共通性から、最大のEA1を求める。",null],["17b",4,[22,23],"蓄積エネルギーは W = CV^2/2 で、同じVならエネルギー比は静電容量比に等しい。Aは直列合成で、静電容量は各層の d/εr の合計から求める。Bは並列合成で、静電容量は各部分の εr・面積の合計をdで割って求める。両方の合成容量を同じ ε0・S・d で表して比をとることが要点である。",null],["18a",5,[24,25],"図1はpチャネルとnチャネルのゲート共通のCMOSインバータで、入力0なら出力1、入力1なら出力0のNOT動作である。NANDの真理値 NAND(x,y) = NOT(x AND y) に当てはめる。(イ)は両入力を結ぶのでNOT、(ロ)は一方が0なので常時1、(ハ)は一方が1なのでNOTになる。よって(イ)と(ハ)が図1と同一である。",null],["18b",2,[24,25],"マルチバイブレータの分類は、帰還と入力の数で見分ける。入力が0で2つのNANDがループ状に帰還する(ニ)は、外部入力なしで発振し続ける無安定である。入力が2つで2つのNANDが交差結合する(ヘ)は、出力状態を保持する双安定である。入力が1つの(ホ)は単安定で、性質I・IIのどちらにも当てはまらない。",null]],"20250831":[["1",2,[4],"並列接続では電荷が保存されることに着目する。最初の全電荷は Q = CV、未充電側は0である。並列の合成容量は C + 2C = 3C なので、接続後の共通電圧は V' = CV / 3C = V/3 となる。静電エネルギーは W = (1/2) x 3C x (V/3)^2 で求め、整理すると (1/6)CV^2 となる。エネルギーは保存されない点に注意する。","https://denkenshokunin.com/riron/riron-r7kamiki-q1/"],["2",5,[5],"孤立した導体球では電荷 Q が一定である。球の静電容量は C = 4π ε r で誘電率 ε に比例するため、比誘電率2の液体で満たすと C は2倍になる。一方、電位 V = Q / (4π ε r) と電界 E = Q / (4π ε r^2) は ε に反比例して1/2倍、電束密度 D = Q / (4π r^2) は ε を含まず不変である。よって2倍になるのは静電容量だけである。","https://denkenshokunin.com/riron/riron-r7kamiki-q2/"],["3",3,[6],"同じ鉄心では磁気抵抗が共通である。自己インダクタンスは L = N^2 / Rm の形になり、巻数の2乗に比例する。したがって 9L / L = (n / N)^2 = 9 となり、巻数比は n / N = √9 = 3 である。9倍だから9倍とせず、平方根を取ることがポイントである。","https://denkenshokunin.com/riron/riron-r7kamiki-q3/"],["4",5,[7],"無限長直線導体から距離 a の点の磁界は H1 = I1 / (2π a)、半径 a の一巻き円形コイル中心の磁界は H2 = I2 / (2a) である。H1 = H2 とおいて両辺に 2a を掛けると、a が消えて I1 / π = I2 となる。整理すると I1 = π I2 である。円形コイルの方が同じ電流で強い磁界を作る点で大小を確認するとよい。","https://denkenshokunin.com/riron/riron-r7kamiki-q4/"],["5",5,[8],"最初にコンデンサに蓄えられたエネルギーは W = (1/2)CV^2 だけである。コイルの電流は初め0で、十分時間が経てばコンデンサ電圧は0、コイル電流も0になる。したがって回路に残るエネルギーはなく、最初の静電エネルギーはすべて抵抗 R で消費される。よって消費エネルギーは (1/2)CV^2 である。L の値は最終結果に影響しない。",null],["6",2,[9],"図1は分圧回路である。bc間10Vに対して全体100Vなので、R1 : R2 = 90 : 10 = 9 : 1 が分かる。図2では bc間に15Ωを並列に入れ、合成抵抗と分圧式から R2 を求める。計算すると R1 = 225Ω、R2 = 25Ω となる。図3で bc間を短絡すると R2 は電流に寄与せず、I = 100 / R1 = 0.44A となる。",null],["7",1,[10],"Sを開いたとき、2Ωと10Ωの直列なので電流は I = E / 12 である。Sを閉じると10Ωと R の並列が2Ωに直列につながる。閉じたときの電流が開いたときの3倍になる条件から、全体の合成抵抗は開いたときの1/3、すなわち4Ωになる。2Ωに直列の並列部分は2Ωなので、10Ωと R の並列が2Ωになる R を解くと R = 2.5Ω となる。",null],["8",5,[11],"瞬時値は i = 4√2 sin120πt である。i = 4 とおくと sin120πt = 1/√2 となる。t = 0 以降で初めて満たすのは、位相が最も小さい π/4 のときである。120πt = π/4 を解くと t = 1/480 s となる。次の解である 3π/4 は後になるので採らない。",null],["9",3,[12],"まず誘導性負荷だけのとき、力率0.8と電流30A、電圧140Vから負荷の抵抗分とリアクタンス分を求める。負荷のインピーダンスは 140/30 Ω、抵抗分はその0.8倍、リアクタンス分は0.6倍である。次に抵抗 R を並列に加えた全体のアドミタンスを考え、電源電流82Aになる条件から R のコンダクタンスを求める。計算すると R = 2.5Ω 程度になる。",null],["10",3,[13],"閉じる直前の定常状態を確認する。直流定常ではコイルは短絡、コンデンサは開放とみなせるので、コイル電流は0、コンデンサ電圧は1Vである。閉じた直後、コイル電流とコンデンサ電圧は連続なので、スイッチ電流は初め1Aである。最終的にも電源1Vを1Ωで割って1Aになる。途中ではコンデンサの放電電流が加わり1Aを超えるため、一度上振れして1Aに落ち着く波形を選ぶ。",null],["11",4,[14],"p形半導体ではキャリアは正孔である。磁界中で電流を流すと、正孔はローレンツ力で片側に偏り、電極①側に正電荷、電極②側に負電荷が分布してホール電圧が生じる。n形ではキャリアが電子のため、偏る向きが逆になり、内部電界の向きはp形と反対になる。ホール電圧は電流 I にほぼ比例し、B にも比例する関係で整理するとよい。",null],["12",5,[15],"一様電界では E = V / d である。2000Vを6mmで割ると E = 3.3×10^5 V/m 程度になる。ヒータで加熱して放出されるのは熱電子である。初速度0の電子が2000Vの電位差を進むとき、運動エネルギーは W = eV で、e = 1.6×10^-19 C を用いると 3.2×10^-16 J となる。単位は V/m と J の対応に注意する。",null],["13",2,[16],"IB = 40μA、VCE = 6V の点で特性曲線を読む。IC は約4mAなので、電流増幅率は hfe = IC / IB = 4mA / 40μA = 100 となる。出力インピーダンスは、同じ IB の曲線の傾きの逆数、すなわち ΔVCE / ΔIC で求める。曲線の傾きから約10000Ω となる。目盛りの読み取りは、VCE = 6V の付近の緩やかな傾きに着目する。",null],["14",4,[17],"各量の単位を次元で照合する。電流は電荷÷時間なので C/s、電力量は電力×時間なので W・s、電界の強さは電圧÷距離なので V/m で正しい。磁気抵抗の単位は 1/H である。磁束の単位は Wb であり、T は磁束密度の単位である。したがって磁束と T の組合せが誤りである。",null],["15a",2,[18],"Δ結線電源の線間電圧200Vに対し、Y負荷の相電圧は線間電圧を√3で割り、位相が30度遅れる。負荷インピーダンスは Z = 5√3 + j5 で、大きさ10Ω、位相30度である。よって線電流の大きさは (200/√3)/10 = 11.55A、位相は相電圧の-30度からさらに-30度で-60度、すなわち -π/3 となる。",null],["15b",2,[18],"(a)で求めた線電流を使う。Δ結線では線電流は相電流の√3倍で、相電流は線電流より位相が30度進む関係にある。大きさは 11.55 / √3 = 6.67A、位相は -π/3 + π/6 = -π/6 となる。節点 a での電流の向きをキルヒホッフの電流則で確認すると、線電流と相電流の関係を誤りにくい。",null],["16a",1,[19],"分流器の考え方で、コイルに流れる電流は常に最大4mAに抑える。スイッチBではコイルと R0 の直列枝に4mAが流れ、残りの96mAが R1 + R2 に流れる。両枝の電圧が等しいことから R1 + R2 = 1Ω が分かる。スイッチAでは同様に、コイル枝と R1 の電圧が等しく、合計1Aになる条件を R1 + R2 = 1Ω と組み合わせると R1 = 0.1Ω となる。",null],["16b",4,[19],"電圧計では倍率器 R3 を直列に入れる。スイッチCでは、コイルと R0 + R2 + R1 の並列枝に流れる電流に着目する。コイル電流4mAのとき、コイル電圧は 4mA × 5Ω = 20mV であり、並列枝には 20mV / 20Ω = 1mA が流れる。よって R3 には合計5mAが流れ、1.2V - 20mV を5mAで割ると R3 = 236Ω となる。",null],["17a",3,[20,21],"与えられた力の式 F = k × Q1 × Q2 / r^2 の形で、比例定数 k について解く。k = F × r^2 / (Q1 × Q2) に、F = 2.4×10^-4 N、r = 0.3m、Q1 = 4×10^-8 C、Q2 = 6×10^-8 C を代入する。分母は 2.4×10^-15、分子は 2.16×10^-5 となり、k = 9×10^9 N・m^2/C^2 程度になる。",null],["17b",5,[20,21],"接触による電荷の分配を順に追う。大きさの等しい導体球同士の接触では、電荷は2等分される。まず C を A に接触させると A と C はともに 2×10^-8 C になる。次に C を B に接触させると B と C はともに 4×10^-8 C になる。C が受ける A からの力と B からの力を等しいとおき、距離の比が電荷の平方根の比になることから、A からの距離は約0.124m となる。",null],["18a",3,[22,23],"ベース電流を無視できる条件では、R1 と R2 の分圧でベース電位を求める。VB = 9V × 6kΩ / (3kΩ + 6kΩ) = 6V である。エミッタ電位は VE = VB - 0.7V = 5.3V となる。エミッタ電流2mAが RE を流れるので、RE = VE / IE = 5.3V / 2mA = 2.65kΩ で、最も近い 2.7kΩ となる。",null],["18b",1,[22,23],"交流等価回路で、入力インピーダンスはバイアス抵抗の並列とトランジスタ側の入力抵抗の並列になる。バイアス側は R1 と R2 の並列で 2kΩ である。トランジスタ側は hie + (1 + hfe) × RE で、2.5kΩ + 301 × 2.7kΩ = 約815kΩ と大きい。並列合成は小さい方の 2kΩ にほぼ決まり、約2.0kΩ となる。",null]],"20250323":[["1",1,[4],"電極に平行な2層は直列接続とみなす。C1 = ε0×2×0.1 / 0.002、C2 = ε0×4×0.1 / 0.004 で各層の静電容量を求め、1/C = 1/C1 + 1/C2 で合成する。Q = CV に V = 12 V を代入する。単位は mm を m に直すことが要点である。",null],["2",1,[5],"孤立導体球の静電容量は C = 4π ε0 r で、対向電極や間隔は使わない。4π ε0 ≒ 1.11×10^-10 として r = 6.37×10^6 を掛ける。指数は -10 + 6 = -4 になることに注意し、桁を確認することが要点である。","https://denkenshokunin.com/riron/riron-r6shimoki-q2/"],["3",2,[6],"ファラデーの法則の大きさは |e| = N × |ΔΦ/Δt| である。直線変化なので変化率は 1 / 0.1 = 10 Wb/s になる。巻数 N = 30 を掛け忘れないことが要点で、負号は向きを表すだけで、大きさを求める計算では使わない。","https://denkenshokunin.com/riron/riron-r6shimoki-q3/"],["4",2,[7],"同じ向きの平行電流は引き合う。右ねじの法則で一方の電流が他方の位置につくる磁界の向きを求め、フレミングの左手の法則で力を求める。AはB側の +x 方向、BはA側の -x 方向になり、作用反作用で向きが逆になることが要点である。","https://denkenshokunin.com/riron/riron-r6shimoki-q4/"],["5",5,[8],"直流定常状態ではコンデンサは開放、コイルは短絡とみなす。L1-R1 と L2-R2 が直列になり、電流は 100 / (20+30) = 2 A になる。コイルのエネルギーは W = LI^2 / 2、コンデンサは各端子電圧から W = CV^2 / 2 で求め、4つを合計する。C1 の電圧は L1-R1 間の電圧、C2 は L2-R2 間の電圧であることに注意する。",null],["6",4,[9],"キルヒホッフの法則で解く。中央の節点で I1 = I2 + I3、左右の閉路で電圧降下の和が電源電圧に等しい式を立てる。抵抗の電圧は RI、電源の向きに注意して連立する。符号が負になれば、定義した向きと逆向きに流れていることを表す。",null],["7",4,[10],"a側の R と、R と Rx の並列部分が直列である。並列合成は R×Rx / (R+Rx) で求める。Rab = R + R×Rx / (R+Rx) = 1.8R と置き、並列部分が 0.8R になることから Rx を求める。直列と並列の見分けが要点である。",null],["8",3,[11],"e1 を基準のフェーザとし、e2 は最大値 √3E で位相が π/2 進んでいる。合成は複素平面で (1, √3) のベクトル和とみなす。大きさは √(1^2 + (√3)^2) = 2 倍、位相は tanθ = √3 / 1 から π/3 進みになることが要点である。",null],["9",3,[12],"まず 50 Hz でのインピーダンスを Z = V / I = 5 Ω と求め、Xc = √(Z^2 - R^2) = 3 Ω を出す。Xc = 1 / (2πfC) は周波数に反比例するので、60 Hz では Xc' = 3 × 50 / 60 = 2.5 Ω になる。Z' = √(R^2 + Xc'^2) から I = 100 / Z' を求める。",null],["10",4,[13],"t = 0 では初期電荷ゼロのコンデンサは短絡とみなし、4 Ω と 12 Ω の並列に 6 Ω を直列にした回路で I0 を求める。定常状態ではコンデンサは開放となり、12 Ω だけの枝に 6 Ω を直列にした回路で I を求める。E は比を取ると消えることが要点である。",null],["11",5,[14],"各選択肢を FET の基本と照合する。接合形と MOS 形、n チャネルと p チャネル、MOS 形のデプレッション形とエンハンスメント形、ゲート電圧による制御は基本事項である。エンハンスメント形はゲート電圧を加えて初めてチャネルができる常閉型である点に注目し、誤った記述を選ぶ。",null],["12",4,[15],"電子は負電荷なので電界と逆向きに動き、陽極側へ進むには電界は y 軸の負向きになる。磁界から受ける力はローレンツ力で、大きさ F = evB のように B に比例する。v と B の外積と負電荷の符号から磁界は z 軸の負向きと決まり、円運動と移動が重なった軌跡はサイクロイドである。","https://denkenshokunin.com/riron/riron-r6shimoki-q12/"],["13",2,[16,17],"図2の負荷線と VCE = 3.0 V の交点から、その点が属する IB の曲線を読み取る。負荷線の横軸切片から VCC = 5 V が分かる。固定バイアス回路では VCC = IB×RB + VBE なので、RB = (VCC - VBE) / IB に VBE = 0.7 V を入れて求める。",null],["14",2,[18],"SI組立単位を基本単位で表して一つずつ照合する。F = C/V、S = A/V、T = Wb/m^2、W = J/s は正しい組み合わせである。磁束は Wb = V・s で、電磁誘導の式 e = -dΦ/dt からも分かる。V/s とした組み合わせが誤りであることに注目する。",null],["15a",2,[19],"Y結線負荷の相電圧は線間電圧 / √3 で、Δ電源の線間電圧は 200 V である。XL = 2πfL ≒ 4 Ω、Z = √(R^2 + XL^2) = 5 Ω になる。Y結線では線電流と相電流が等しいので、I = (200/√3) / 5 で求めることが要点である。","https://denkenshokunin.com/riron/riron-r6shimoki-q15/"],["15b",2,[19],"力率1の条件は、負荷の遅れ無効電力とコンデンサの進み無効電力が等しいことである。QL = 3×I^2×XL、Δ結線のコンデンサは線間電圧 200 V がかかるので QC = 3×V^2×2πf×C になる。QL = QC と置いて C を求める。Y結線と間違えると3倍ずれることに注意する。","https://denkenshokunin.com/riron/riron-r6shimoki-q15/"],["16a",3,[20,21],"検流計に電流が流れない平衡状態では、検流計の両端の電位が等しい。左端を基準に、上側経路の電流と R1 による電圧降下、下側経路の電流と R2 による電圧降下を求め、両端電位が等しい条件で等置する。Rac = Rbc = 3 kΩ を入れて Rx を求める。",null],["16b",4,[20,21],"下側の電流計は検流計ではなく電源回路の電流計なので、ブリッジが平衡でも 0 にはならない。平衡時は上側経路に 6 / (3+3+3) mA、下側経路に 6 / (2+Rx+3) mA が流れ、電流計の指示はその合計になる。Rx には (a) の値を用いることが要点である。",null],["17a",3,[22,23],"x = d のとき、2つのコンデンサは並列接続である。C1 = ε×A1 / d、C2 = ε×A2 / d をそれぞれ求めて合計し、Q = (C1+C2)×V0 に V0 = 1000 V を代入する。面積と間隔の単位をそろえることが要点である。",null],["17b",2,[22,23],"スイッチを開いた後は、2つの電極に蓄えられた合計電荷 Q は保存される。x を増やすと C2 = ε×A2 / x が減り、共通電圧 V = Q / (C1+C2) が上がる。x = 3.0×10^-3 m での V を計算し、そのとき左側の空隙で放電が生じたことから、その V が絶縁破壊電圧になる。",null],["18a",2,[24,25],"理想的なオペアンプの特徴を一つずつ照合する。アナログ IC であること、反転・非反転の2入力と1出力、入力端子間の電圧だけを増幅すること、増幅度が非常に大きいことは正しい。入力インピーダンスは大きく、出力インピーダンスは小さいので、大小を逆にした記述が誤りである。",null],["18b",1,[24,25],"直流ではコンデンサは開放とみなし、帰還抵抗だけを見る。図1は非反転増幅回路で、Vo1 = (1 + 100/10) × Vi1 になる。図2は反転増幅回路で、Vo2 = -(200/30) × Vi2 になる。符号と抵抗比の取り違えに注意し、それぞれの値を求めることが要点である。",null]],"20240818":[["1",5,[4,5],"界面では電束密度Dが連続し、D = εE である。固体は比誘電率6で空気より大きいため、同じDに対して固体側の電界Eは小さくなる。電位の傾きがEに等しいことから、固体側では等電位線の間隔が広がり、空気側では狭くなる。電極に平行な等電位線の分布でこの疎密を比べると、公式の正解の図形に至る。",null],["2",4,[6],"導体球表面の電界は E = Q / (4π ε0 a^2) である。表面電界が空気の絶縁耐力Emに達したときが帯電の限界と考え、E = Em と置く。Qについて解くと Q = 4π ε0 a^2 Em となり、選択肢の形と一致する。電荷は球表面に分布し、外部の電界は中心の点電荷と等しいことを用いる。",null],["3",2,[7],"各量の単位をSIで点検する。インダクタンスは H = Wb/A、磁界の強さは A/m、磁気抵抗は A/Wb = 1/H、透磁率は H/m である。磁束は Wb = V・s であり、V/s ではない。したがって単位記号の組合せが誤っているのは磁束の選択肢である。",null],["4",2,[8],"無限長直線導体の磁界の強さは H = I / (2π r) である。点Pは導体Aより外側にあり、電流の向きが逆のため、AとBによる磁界はPで打ち消し合う方向になる。大きさが等しい条件 1.2 / 0.3 = 3 / (0.3 + l) を立てて解くと l = 0.45 m になる。距離はPから各導体までの距離を用いることに注意する。",null],["5",1,[9],"2つの電源を含む回路なので、節点電圧法を用いる。下側の共通線を基準とし、左側と右側の節点電圧を未知数として、各節点で電流の和が零になる式を立てる。Rの両端の電圧差からRに流れる電流Iを求め、P = I^2 R で消費電力を計算すると約0.28 W になる。電源の向きと抵抗値の対応に注意する。",null],["6",1,[10],"キルヒホッフの電圧則を2つの閉路に適用する。Rに流れる0.3 Aは既知なので、6 Ωと1 Ωの電圧降下を各閉路の電流の関係から表す。3 V、4 V、9 Vの電源の向きに注意して、閉路ごとに電圧の和が零になる式を立て、未知数であるRについて解くと約2.0 Ω になる。",null],["7",3,[11],"R2から見た電源側の等価抵抗を求める。電池の内部抵抗rとR1は、R2の端子から見ると並列になるため、等価抵抗は rR1/(r+R1) である。最大電力の条件は負荷抵抗が電源側の等価抵抗に等しいことなので、R2 = rR1/(r+R1) のときにR2のジュール熱が最大になる。電力をR2の式で表し、微分して求めても同じ条件が得られる。",null],["8",3,[12],"LC直列共振周波数は f = 1 / (2π sqrt(LC)) である。回路AはLとC、回路Bは2LとCなので、fB = fA / sqrt(2) となり fB < fA である。AとBを直列にすると合成インダクタンスは3L、合成静電容量はC/2 になるため、fAB = fA / sqrt(3/2) となる。大小を比べると fB < fAB < fA になる。",null],["9",2,[13],"ひずみ波の電力は、同じ次数の電圧と電流の積の平均の和である。次数の異なる成分の積は平均すると零になる。各次数について P = (Vm Im / 2) cosφ を用いる。基本波は位相差30度、第3高調波は電圧が-30度、電流が+30度で位相差60度である。両者を加えると約1.08 kW になる。",null],["10",3,[14],"閉じる直前は定常状態で、コンデンサに電流は流れず、コイルの電流も零である。コンデンサ電圧は1 Vに充電されている。スイッチを閉じた直後、コンデンサは1 Ωを通して放電し、放電電流は1 Aから始まる。スイッチ電流はコイル電流とコンデンサ放電電流の和であり、コイル電流は1 Aへ指数関数的に近づく。両者の和は初め1 Aで、一旦1 Aを超えてから1 Aに収束する。",null],["11",4,[15],"バイポーラトランジスタはベース電流でコレクタ電流を制御する電流制御素子、FETはゲート電圧でドレーン電流を制御する電圧制御素子である。選択肢のうち、両者の制御量を逆に述べたものが誤りである。入力インピーダンスはFETの方が高く、静電気への耐性はバイポーラの方が強いなど、他の選択肢の対応を確認すると、誤っている選択肢が一つに絞れる。",null],["12",2,[16],"電子が電界から得るエネルギーは、電荷と電位差の積 eV である。運動エネルギー (1/2) m v^2 = eV と置く。vについて解くと v = sqrt(2eV/m) になる。電界の強さEではなく電位差Vを用いること、速度の式では2が分子に入ることに注意する。",null],["13",3,[17],"直列回路のインピーダンスは r + jωL である。アドミタンスを求めると、実部は r / (r^2 + (ωL)^2) になる。並列等価回路の抵抗Rpはこの実部の逆数である。rがωLに比べて十分小さいと近似し、分母のr^2を無視すると Rp = (ωL)^2 / r になる。",null],["14",3,[18],"各計器の用途を点検する。クランプメータは1本の電線をクランプして磁界から電流をはかる。電子電圧計は内部抵抗が大きく、ホイートストンブリッジは抵抗を精密に測定できる。接地抵抗計は接地電極と大地間の抵抗、絶縁抵抗計は配線や機器の絶縁抵抗をはかる。用途が入れ替わっている選択肢を除くと、正しい記述が残る。",null],["15a",4,[19],"v = 500 sin(1000t) に対し、i = -50 cos(1000t) = 50 sin(1000t - 90度) と書き直す。電流が電圧より90度遅れているため、素子はコイルである。インピーダンスの大きさは |Z| = 500/50 = 10 Ω で、コイルでは |Z| = ωL である。ω = 1000 として L = 10/1000 = 10 mH になる。",null],["15b",3,[19],"(a)で求めたコイルのインダクタンスと電流の最大値50 Aを用いる。コイルに蓄えられるエネルギーは W = (1/2) L i^2 である。電流が最大のときにエネルギーが最大になるため、Wmax = (1/2) x 0.01 x 50^2 = 12.5 J になる。電圧の最大値ではなく電流の最大値を用いることに注意する。",null],["16a",4,[20,21],"並列接続では各電流計に同じ電圧がかかるため、指示値の比は各計器の内部抵抗の逆比に等しい。現在の指示値は90 A、40 A、35 Aで合計165 Aである。最も先に最大目盛に達するのは、指示値が最大目盛に最も近い電流計Iである。電流計Iが100 Aに達するとき、全体は165 x (100/90) = 約183 A になる。",null],["16b",5,[20,21],"(a)と同じ並列接続では、共通の電圧のもとで各電流計の指示値は(a)の指示値の比に比例して増減する。全体の電流150 Aを、90:40:35の比で分けると、電流計Iは約81.8 A、IIは約36.4 A、IIIは約31.8 A になる。比の順序を対応する電流計と取り違えないようにする。",null],["17a",5,[22,23],"端子b、c、d間の3 μFずつのコンデンサはΔ結線である。コンデンサのΔ-Y変換は、インピーダンス Z = 1/(jωC) で抵抗のΔ-Y変換の式を用いて行う。3辺が等しいため、Y側のインピーダンスはΔ側の1/3になる。インピーダンスが1/3になることは静電容量が3倍になることに相当し、C = 9 μF になる。抵抗の場合と逆になる点に注意する。",null],["17b",3,[22,23],"(a)のY変換を用いると、端子aからYの中心までの経路は、9 μFと9 μFの直列で4.5 μFの経路と、18 μFと9 μFの直列で6 μFの経路の並列になる。並列合成は10.5 μFである。これと中心から端子dまでの9 μFが直列になるため、合成静電容量は 1/(1/10.5 + 1/9) = 約4.8 μF になる。",null],["18a",2,[24,25],"信号波より高い周波数の搬送波に信号波を含ませるのが変調であり、受信側では変調された信号から信号波の成分だけを取り出す。基本的な変調方式に用いる搬送波は正弦波である。変調された信号から元の信号波を取り出す操作は復調又は検波という。空欄をこの順に当てはめると、公式の正解の組合せになる。",null],["18b",5,[24,25],"図1では信号波の電圧がトランジスタのベースに加えられる。図2では、v1は図2(c)の一定振幅の高周波波形である搬送波、v2は図2(a)の低周波波形である信号波、v3は図2(b)の振幅が信号波で変化する変調波である。変調波の包絡線の最大振幅と最小振幅から、変調度 m = (最大-最小)/(最大+最小) を計算すると約33%になる。",null]],"20240324":[["1",1,[4,5],"一定電圧Vが加わる平行平板では、電界はE=V/d、極板間の電位分布もVと間隔だけで決まり、比誘電率εrには依存しない。静電容量はC=ε0 εr S/dでεrに比例し、蓄えられるエネルギーはW=(1/2)CV^2、電荷はQ=CVなので、ともにεrに依存する。よって誤っているのは電界と電位分布に関する記述である。",null],["2",1,[6,7],"同符号の電荷なので反発力が働く。クーロンの法則からF=Q×3Q/(4πε0 d^2)=3Q^2/(4πε0 d^2)。力の釣合いと糸の幾何条件からdの式を導く。接触すると合計4Qが等分され各2Qとなり、電荷の積は3Q^2から4Q^2へ増えるため反発力が大きくなり、釣合いの距離dは増加する。",null],["3",4,[8],"強磁性体は透磁率が大きく磁束が通りやすいため、周囲の磁束は強磁性体の内部を通るようになる。中空にすると内部の中空部分に外部磁界がほとんど及ばなくなる。強磁性体で囲んで磁界の影響を遮ることを磁気遮へいという。静電遮へいと混同しないことがポイントである。",null],["4",2,[9],"直線電流のつくる磁界はB=μ0 IA/(2πr)。ループのAに近い辺は距離d、遠い辺は距離d+aで、電流の向きがAと反対のため近い辺は斥力、遠い辺は引力になる。辺の長さaを掛けて差し引くと、F=μ0 IA IB a/(2π)×(1/d-1/(d+a))=μ0 IA IB a^2/(2πd(d+a))となり、近い辺の斥力が勝って+x方向になる。",null],["5",5,[10],"全電流5Aと100Vから全体の抵抗は100/5=20Ω。10Ωと直列のため、50ΩとRの並列部分は10Ω。並列の合成から1/R=1/10-1/50よりR=12.5Ω。並列部分の電圧は5×10=50V。Rの電力はP=V^2/R=50^2/12.5=200Wになる。",null],["6",4,[11],"重ね合わせの理で考える。21Vだけを残すと、6Ωと10Ωの並列に5Ωが直列となり、分圧で6Ωの電圧を求める。14Vだけを残すと、6Ωと5Ωの並列に10Ωが直列となり、分圧で求める。両方の寄与を足すと12Vになる。残さない電源は短絡して考える。",null],["7",5,[12],"電流から各状態の全体抵抗を求める。開いたとき100/2.0=50ΩでR1+R2=50Ω。②側ではR2が短絡され100/5.0=20ΩよりR1=20Ω、よってR2=30Ω。①側ではR1とR2とrの並列の直列で100/2.5=40Ωとなり、R2とrの並列が20Ω。1/20=1/30+1/rからr=60Ωになる。",null],["8",2,[13],"直列共振ではXL=XCで、電源電圧は抵抗だけに加わる。共振時のコイル電圧と電源電圧の比がQ値で、Q=VL/V=314/1=314。またQ=ω0 L/Rである。ω0=Q R/L=314×0.5/0.01=15700 rad/s。周波数f=ω0/(2π)≈2.5kHzになる。",null],["9",2,[14],"ひずみ波の電力は、同じ次数の電圧と電流の積だけが平均電力になる。基本波はP1=(100×20/2)cos(π/6)。第3高調波は電圧の位相が-π/6、電流の位相が+π/6で位相差はπ/3となり、P3=(50×10√3/2)cos(π/3)。異なる次数の積は平均すると0になる。P1+P3≈1.08kWである。",null],["10",5,[15],"放電回路の時定数はτ=RCで、Cに比例する。コンデンサ電圧はvC=E exp(-t/RC)で、Rが大きいほど緩やかに減る。t=τではvC=E/e≈0.368Eになる。時刻t=0の電流はi=E/Rで決まり、Cの値には関係しない。ここが誤りの記述を見分けるポイントである。",null],["11",1,[16,17],"FETはゲート電圧のつくる電界で多数キャリアの流れを制御する素子で、接合形とMOS形に分かれる。図記号はゲートの矢印がチャネル側へ向いていることから、接合形のnチャネルFETと読み取る。ドレインやソースの電圧ではなくゲート電圧で制御する点がポイントである。",null],["12",5,[18,19],"電子は電荷-q=-eで、電界はx軸負方向なので、力はF=(-e)×(-E)=+eEとなり、運動方程式はm0 a=eE。aは一定だから等加速度運動で、速度v=atは時間の一次関数、走行距離x=(1/2)at^2は二次関数になる。運動エネルギー(1/2)m0 v^2はv^2に比例するため、時間の2乗で増加する。",null],["13",3,[20],"全体の電圧増幅度はvo/vi=0.4V/0.4mV=1000倍。増幅器1が10倍なので、増幅器2は1000/10=100倍。電圧利得[dB]は20 log10(増幅度)で、20 log10 100=40dB。電力利得の10 log10と混同しないことがポイントである。",null],["14",5,[21],"各単位を基本単位や他の組立単位に直して確認する。F=C/V、W=J/s、S=A/V、T=Wb/m^2はいずれも正しい。WbはV・sであり、V/sではない。したがって、WbをV/sと表した組合せが誤りである。単位の定義を一つずつ照合する。",null],["15a",3,[22,23],"Y結線では相電圧Vp=210/√3 V、線電流は相電流に等しい。インピーダンスの大きさは|Z|=Vp/I=(210/√3)/(14/√3)=15Ω。力率80%から、R=0.8|Z|、X=|Z|×√(1-0.8^2)=0.6|Z|となる。よってX=9Ωになる。",null],["15b",4,[22,23],"(a)で得たR=12Ω、X=9Ω、|Z|=15Ωを使う。Δ結線では各相に線間電圧√3×200Vが加わる。全消費電力は抵抗分だけなので、P=3×(線間電圧^2/|Z|^2)×Rで求めると約19.2kWになる。Δでは相電圧ではなく線間電圧を用いる点に注意する。",null],["16a",4,[24,25],"電流計は負荷Rと直列に接続されているため、電流計を流れる電流はその指示値I1そのものである。抵抗での電力損失はP=I^2 Rの形で、電流計の内部抵抗Raを用いてP=I1^2 Raとなる。電圧計の内部抵抗Rvや電源電圧Eはこの損失の式には入らない。",null],["16b",5,[24,25],"電圧計は電源電圧V1を示し、電流計と負荷は直列のため、測定値V1 I1は負荷の真の電力I1^2 Rに電流計の損失I1^2 Raを加えたものになる。誤差率は(測定値-真値)/真値=Ra/R=4/320=1.25%で、最も近い1.2%になる。",null],["17a",5,[26,27],"Δ-Y変換はインピーダンスで考える。Δの各辺のインピーダンスをZΔとすると、等価なYの各枝はZY=ZΔ/3になる。コンデンサのインピーダンスは1/(jωC)なので、容量は逆数の関係からCY=3CΔになる。CΔ=3μFよりC=9μFである。抵抗の変換式をそのまま容量に当てはめないこと。",null],["17b",3,[26,27],"(a)のY変換で、b,c,dから中心点へ各9μFがつながる。a-b間9μFとb-中心間9μFの直列は4.5μF、a-c間18μFとc-中心間9μFの直列は6μFで、この2経路は中心点で並列になるため、a-中心間は4.5+6=10.5μF。さらに中心-d間9μFと直列にすると、(10.5×9)/(10.5+9)=約4.8μFになる。",null],["18a",4,[28,29],"動作点Pでは図2からVgs=-1.8V、Id=1.8mAを読み取る。ゲートはRGを通して接地されゲート電流は流れないため、ゲート電位は0Vである。ソース電位はId RSだけ上がるため、Vgs=-Id RSとなる。よってRS=1.8V/1.8mA=1kΩになる。",null],["18b",1,[28,29],"ソース接地増幅回路の小信号等価回路では、出力は電流源gm viがRDとRLの並列に流れる形になる。電圧増幅度の大きさは|Av|=gm×(RD//RL)で、RD//RL=5kΩ//2.5kΩ≈1.67kΩ、gm=6mSより約10倍になる。反転増幅であるが、選択肢の値は大きさで比較する。",null]],"20230820":[["1",4,[4,5],"並列接続なので両コンデンサとも電圧V0、間隔dが共通である。E = V/dよりE1 = E2 = V0/dとなり、誘電率にはよらない。次にD = εE、ε = ε0εrよりD1 = ε0εr1 V0/d、D2 = ε0εr2 V0/d。さらにC = ε0εr S/d、Q = CVよりQ1 = ε0εr1 S V0/d、Q2 = ε0εr2 S V0/dとなり、組合せは(4)になる。","https://denken-ou.com/rironr5-1-1/"],["2",5,[6],"各記述を電気力線の基本性質と照らして点検する。電気力線の本数はQ/εで電荷に比例し誘電率に反比例すること、互いに交差しないこと、等電位面と直交すること、密度が電界の強さを表すことはいずれも正しい。一方、静電界中に置かれた導体内部の電界は0であり、表面の電界と等しくはない。したがって誤っているものは(5)である。","https://denken-ou.com/rironr5-1-2/"],["3",2,[7],"磁気抵抗RmはRm = 起磁力/磁束で定義され、具体的にはRm = l/(μS) = l/(μ0 μr S)と表される。よって磁路の長さlに比例し、断面積Sと比透磁率μrには反比例する。単位はH^-1である。これらと比べると「断面積に比例する」とした記述だけが逆であり、誤っているものは(2)である。","https://denken-ou.com/rironr5-1-3/"],["4",3,[8],"各記述を順に点検する。ソレノイド内部の磁界H = NI、導体に働く力F = BIlで電流に比例すること、フレミングの左手の法則で親指が力の向きを示すこと、磁気回路と電気回路の対応はいずれも正しい。平行導体間に働く力は単位長さ当たりF = μ0 I1 I2/(2π r)で、距離rに反比例しrの2乗には反比例しない。よって誤りは(3)である。","https://denken-ou.com/rironr5-1-4/"],["5",1,[9],"R = 10Ωの両端の節点電圧をVa、Vbとして節点方程式を立てるのが要点である。左側の60V・40Ω・40Ωの部分と右側の80V・60Ω・60Ωの部分について連立すると、Vaは約33.3V、Vbは35Vとなる。Rを流れる電流は(Va - Vb)/10で大きさ約0.17Aとなり、消費電力P = I^2 Rは約0.28Wで(1)に最も近い。","https://denken-ou.com/rironr5-1-5/"],["6",5,[10],"5Ωの抵抗は電流源と並列な枝にあることに注目する。共通節点の電圧をVと置くと、3Ωを流れる電流は(4 - V)/3、5Ωを流れる電流はV/5と書ける。上向き2Aの電流源を含めてキルヒホッフの電流則を立てると(4 - V)/3 + 2 = V/5となり、V = 6.25Vが得られる。3Ωの電流は(4 - 6.25)/3 = -0.75で、大きさは0.75Aとなり(5)である。","https://denken-ou.com/rironr5-1-6/"],["7",3,[11],"抵抗の温度変化はR2 = R1{1 + α(T2 - T1)}で表される。温度差は120 - 20 = 100℃、温度係数α = 0.005/℃なので、抵抗は1 + 0.005 x 100 = 1.5倍になる。電源の起電力が一定で内部抵抗を無視できるため、電流I = E/Rは1/1.5倍、すなわち約0.67倍になる。したがって電流は約33%減少し、(3)である。","https://denken-ou.com/rironr5-1-7/"],["8",3,[12,13],"RLC直列共振では誘導性リアクタンスと容量性リアクタンスが等しくなって打ち消し合い、インピーダンスは抵抗分のみとなって小さく（最小に）なり、大きな電流が流れる。共振周波数より低い周波数では1/(ωC)がωLより大きく容量性となり、電流は電圧より進む。高い周波数ではωLが大きく誘導性となり、電流は電圧より遅れる。よって組合せは(3)である。","https://denken-ou.com/rironr5-1-8/"],["9",3,[14],"RL直列回路の力率はcosφ = R/|Z|、ただし|Z| = sqrt(R^2 + XL^2)である。条件R/XL = 1/sqrt2よりXL = sqrt2 Rと置くと、|Z| = sqrt(R^2 + 2R^2) = sqrt3 Rとなる。よってcosφ = R/(sqrt3 R) = 1/sqrt3となり、数値は約0.58で(3)に最も近い。","https://denken-ou.com/rironr5-1-9/"],["10",4,[15],"コイルの端子電圧はv = L di/dtで、その大きさは電流波形の傾きdi/dtの絶対値に比例する。図2の各区間の傾きを比べると、上昇区間は1.0mA/5ms、下降区間は0.5mA/5ms、最後の下降区間は0.5mA/2msとなり、最後が最大でdi/dt = 0.25A/sである。よって|v|の最大値は5 x 0.25 = 1.25Vとなり、(4)である。","https://denken-ou.com/rironr5-1-10/"],["11",5,[16,17],"ホール効果は、磁界中でキャリアがローレンツ力を受けて偏る現象として考える。p形半導体では正孔の偏りにより電極1側に正電荷、電極2側に負電荷が分布する。n形半導体ではキャリアが電子となるため、生じる電界の方向はp形と反対になる。ホール電圧の大きさはVH = RH B I/dの形で表される。以上の組合せは(5)である。","https://denken-ou.com/rironr5-1-11/"],["12",5,[18],"異なる2種類の金属で閉回路を作り、二つの接合点を異なる温度に保ったときに生じる現象を思い出すのが要点である。この場合は温度差に応じた起電力が生じ、熱電対の原理となっている。この現象はゼーベック効果と呼ばれる。ペルチエ効果は接合部に電流を流したときの吸熱・発熱の現象なので当てはまらない。よって組合せは(5)である。","https://denken-ou.com/rironr5-1-12/"],["13",5,[19],"コレクタ接地増幅回路（エミッタホロワ）の特徴を整理する。電圧増幅度は約1で、入力インピーダンスが大きく、出力インピーダンスが小さいため、緩衝増幅器として使われる。また、この回路はひずみが小さいことが特徴である。したがって「増幅回路内部で発生するひずみが大きい」とした(5)が誤っている記述である。","https://denken-ou.com/rironr5-1-13/"],["14",3,[20],"二電力計法では三相電力P = W1 + W2で求めるが、各電力計の符号に注意する。電力計W2は一度逆振れしており、電圧端子の極性を反転して得た指示25Wは、元の接続では-25Wの寄与を意味する。よってP = 490 + (-25) = 465Wとなり、(3)に最も近い。単純に490 + 25 = 515Wとしない点が要点である。","https://denken-ou.com/rironr5-1-14/"],["15a",2,[21],"端子a、cに単相電源を接続しb端子は開放として、a-c間の合成抵抗を求める。Δ結線部分は、Rの枝とR + Rの直列枝が並列になるため2R/3となる。これにa側とc側の線路抵抗R/2がそれぞれ直列に入るので、全体の抵抗はR/2 + 2R/3 + R/2 = 5R/3である。消費電力P = V^2/R全体 = 100^2/(5R/3) = 200WよりR = 30Ωとなり、(2)である。","https://denken-ou.com/rironr5-1-15/"],["15b",4,[21],"(a)で求めたR = 30Ωを用いる。平衡三相回路なのでΔ結線をY結線に変換すると、負荷は1相当たりR/3となり、線路抵抗R/2と合わせて1相の抵抗はR/2 + R/3 = 5R/6となる。相電圧は線間電圧200Vをsqrt3で割った値として1相分の電力を求め、それを3倍する（またはP = sqrt3 VL ILを用いる）と、全消費電力は約1.6kWとなり(4)である。","https://denken-ou.com/rironr5-1-15/"],["16a",5,[22,23],"電圧計の内部抵抗による負荷効果を利用し、定電流Iが一定であることを連立させる。測定IではI = 101/R + 101/15000、測定IIではI = 99/R + 99/10000と書ける。両式を等しいと置くと(101 - 99)/R = 99/10000 - 101/15000となり、これを解くとRは約632Ωとなる。よって(5)に最も近い。","https://denken-ou.com/rironr5-1-16/"],["16b",2,[22,23],"(a)で求めたR（約632Ω）を用い、定電流I = V/R + V/Rvの関係で求める。例えば測定Iの値を用いるとI = 101/632 + 101/15000となり、約0.160 + 0.0067 = 約0.17Aが得られる。測定IIの99.00Vと10kΩを用いて計算しても同じ値になることを確認でき、答えは(2)である。","https://denken-ou.com/rironr5-1-16/"],["17a",4,[24,25],"コンデンサAは誘電体を厚さ方向に重ねた直列構造なので、各層で電束密度Dが共通になる。E = D/εより電界は誘電率に反比例し、EA1:EA2:EA3 = 1/2:1/3:1/6 = 3:2:1となるためEA1が最大である。各層の電圧の和がVである条件、EA1 x d/6 + EA2 x d/3 + EA3 x d/2 = Vにこの比を代入すると、最大値は9V/(5d)となり、組合せは(4)である。","https://denken-ou.com/rironr5-1-17/"],["17b",2,[24,25],"蓄積エネルギーはW = (1/2) C V^2で表され、両コンデンサとも加わる電圧Vが同じなので、エネルギーの比は静電容量の比CA/CBに等しい。Aは直列合成によりCA = 18/5 x ε0 S/d、Bは並列合成によりCB = (1/3 + 1 + 3) ε0 S/d = 13/3 x ε0 S/dとなる。よって比は(18/5)/(13/3)となり、約0.83で(2)に最も近い。","https://denken-ou.com/rironr5-1-17/"],["18a",2,[26,27],"変調度mは包絡線の最大振幅Amaxと最小振幅Aminを用いて、m = (Amax - Amin)/(Amax + Amin)で求める。図1からAmax = 3a/2、Amin = a/2と読み取れるので、m = (3a/2 - a/2)/(3a/2 + a/2) = a/(2a) = 0.5となる。なお搬送波の振幅は(Amax + Amin)/2 = aである。よって答えは(2)である。","https://denken-ou.com/rironr5-1-18/"],["18b",2,[26,27],"直線検波では、CとRの並列回路によって搬送波成分を取り除き、信号波である包絡線の成分を取り出すことが求められる。信号波の周波数に対しては合成インピーダンスがほぼ抵抗Rとなり信号成分が残る（ある）こと、搬送波の周波数に対しては1/(ωC)が小さくなって合成インピーダンスが十分小さく、搬送波成分がなくなることが必要である。よって組合せは(2)である。","https://denken-ou.com/rironr5-1-18/"]],"20230326":[["1",4,[4],"電気力線の本数は電荷を誘電率で割った値に比例し、正電荷から出て負電荷に入る。図で球Aから出る力線は無限遠へ向かうものと球Bへ入るものを合わせて16本、球Bに入る力線は8本で、Bから出る線はない。QA = 16ε0 が16本に対応するので、Bは8本入ることから QB = -8ε0 となる。",null],["2",1,[5],"電気力線は正電荷から出て負電荷に入り、高電位側から低電位側へ向かう。図では導体球に入る力線より、球から下側極板へ出る力線の方が多いので、差し引き球から力線が出ており Q > 0。球がない場合の中心（球の位置）の電位は上下の中点で0であり、正電荷によって電位は上がるが上側極板の電位 E よりは低いので、0 < U < E となる。",null],["3",4,[6],"直線電流が作る磁界の向きは、小磁針の N極 が指す向きである。磁針を磁界の向きに沿って動かすと導体を中心とする同心円状の線が得られ、これに矢印を付けたものが磁力線である。磁界の強さは H = I/(2πr) の形で電流の大きさに比例し、導体からの距離に反比例する。よって（ア）N極、（イ）同心円状、（ウ）磁力線、（エ）距離の組合せになる。",null],["4",3,[7],"与えられた式で導体1組当たりの力を求めると F = 2I^2/r x 10^-7 = 2 x 7^2/0.1 x 10^-7 = 9.8 x 10^-5 N/m で、同方向電流なので引力である。各導体は他の2本から同じ大きさの力を受け、正三角形の配置では2力のなす角が60度になるため、合力は 2F cos30° = √3 F ≒ 1.70 x 10^-4 N/m となる。",null],["5",3,[8],"3Ωの抵抗を流れる電流は I = 1.8/3 = 0.6 A で、これが回路全体の電流である。左側の回路は 4Ωと5Ωの直列枝と 8Ωと10Ωの直列枝の並列で、抵抗比が等しいため中央の12Ωの両端は同電位となり電流は流れない。合成抵抗は (9 x 18)/(9+18) = 6Ω。全体の合成は 6+3 = 9Ω なので E = 9 x 0.6 = 5.4 V となる。",null],["6",3,[9],"図1は並列接続で合成容量は 2C、図2は直列接続で C/2。エネルギーは W = (1/2) C0 E^2 で、図1が C E^2、図2が C E^2/4 になる。（3）のように図2へ直列に2個追加すると合成は C/4、エネルギーは C E^2/8 となり図1と等しくならない。一方（1）比4倍、（2）図1が大きい、（4）図2の電圧2倍でエネルギーが4倍になり図1に一致、（5）電荷は Q = CV より CE 対 CE/2 で2倍、はいずれも正しいので、誤っているのは（3）。",null],["7",2,[10],"21℃では抵抗器Aは R1(1+α1) になり、Bは α2 = 0 なので R2 のままである。並列合成は r20 = R1R2/(R1+R2)、r21 = R1(1+α1)R2/(R1(1+α1)+R2) と書ける。変化率 (r21-r20)/r20 = r21/r20 - 1 を整理すると共通部分が消えて、α1R2/(R1+R2+α1R1) となる。",null],["8",1,[11],"波形率は 実効値/平均値、波高率は 最大値/実効値 と定義される。正弦波と比べると、三角波は尖っている分だけ平均値が小さく最大値が大きいので波形率・波高率とも大きくなり、方形波は平らで平均値が大きく最大値が小さいので両率とも小さくなる。よって（ア）平均値、（イ）大きく、（ウ）小さく、（エ）最大値、（オ）大きく、（カ）小さくの組合せになる。",null],["9",2,[12],"左枝のコンデンサ（6Ω）の電圧が12Vなので、左枝の電流は I = 12/6 = 2 A。左枝インピーダンスの大きさは √(8^2+6^2) = 10Ω だから、電源電圧は E = 2 x 10 = 20 V。右枝は √(4^2+3^2) = 5Ω で電流は 20/5 = 4 A。消費電力は抵抗分のみで P = 2^2 x 8 + 4^2 x 4 = 32+64 = 96 W となる。",null],["10",5,[13],"閉じる直前は定常状態で、コンデンサが充電されコイル電流は0である。スイッチを閉じた後は、左側は RL回路としてコイル電流が 1-exp(-t) の形で増え、右側は RC回路として充電されたコンデンサが放電し exp(-t) の形の電流がスイッチ側へ流れる。時定数は L/R = 1 s と CR = 1 s で等しいため、節点での電流の和では過渡分が打ち消し合い、iS = 1 A 一定となる波形になる。",null],["11",5,[14],"可変容量ダイオードは逆電圧で空乏層の幅を変えて静電容量を変化させるので（ア）は逆方向。定電圧ダイオードは逆方向電圧を大きくしたときの降伏現象を利用し、電流が変化しても電圧がほぼ一定に保たれる性質を使うので（イ）も逆方向。レーザダイオードは順方向電流による発光を用いるので（ウ）は順方向。よって組合せは逆方向・逆方向・順方向になる。",null],["12",5,[15],"ローレンツ力は F = |e| v B sinθ で、向きは速度と磁界の外積に電荷の符号を考えて決める。磁界 B に垂直な速度成分は y方向成分 v cos60° なので、F = |e| v B cos60° より v = 1.0x10^-8/(4.0x10^-6 x 1.0x10^-3 x 0.5) = 5.0 m/s。電荷 e が負であるため、力が x軸正向きになるのは速度の y成分が負になる②の向きのときである。よって速さ5.0、向き②の組合せになる。",null],["13",1,[16,17],"発振が持続する条件は、帰還して戻ってくる信号が入力信号と同相で、かつループ一周の利得が1以上であること、すなわち増幅度 A と帰還率 β について Aβ ≧ 1 が成り立つことである。入力と同相の信号を戻す帰還は正帰還である。よって（ア）同相、（イ）Aβ ≧ 1、（ウ）正帰還の組合せになる。",null],["14",5,[18],"標本化の周期の上限が再現したいアナログ量の最高周波数で決まること（標本化定理）、量子化で数値に誤差が生じること、符号化で2進符号などに変換されること、ディジタル量は雑音に強いことは、いずれも正しい記述である。ディジタルオシロスコープは、電圧をアナログ-ディジタル変換した波形データを表示するもので、FFT演算の結果を出力して波形を表示するのではない（FFTは周波数解析のための機能）。よって誤っているのは（5）。",null],["15a",4,[19],"一相分で考える。Y結線負荷の相電圧は線間電圧を √3 で割って 200/√3 V、1相のインピーダンスの大きさは √(6^2+8^2) = 10Ω なので、I1 = (200/√3)/10 ≒ 11.5 A。Δ結線負荷では抵抗 r に線間電圧200Vがそのまま加わるので I2 = 200/r。条件 I1 = I2 より r = 200/11.5 ≒ 17.3Ω となる。",null],["15b",4,[19],"消費電力は抵抗分のみを三相分合計する。Y側は小問(a)の I1 ≒ 11.5 A を使って P = 3 x 6 x I1^2 ≒ 3 x 6 x 11.5^2 ≒ 2.4 kW。Δ側は相電圧200V、抵抗 r ≒ 17.3Ω より P = 3 x 200^2/r ≒ 6.9 kW。両負荷の合計は約 2.4+6.9 = 9.3 kW となる。",null],["16a",5,[20],"並列接続では両電流計の端子電圧が等しいことが条件になる。最大目盛時の電圧は A1 が 50 x 0.8x10^-3 = 0.040 V、A2 が 100 x 0.32x10^-3 = 0.032 V。小さい方の0.032Vが上限となり、このとき A2 は最大目盛100、A1 は 0.032/(0.8x10^-3) = 40 まで測れる。よって並列で測定できる最大値は 100+40 = 140 となる。",null],["16b",3,[20],"両電流計を同時に最大目盛にするには、A1に最大目盛の電流が流れたときの端子電圧 0.040 V が、A2と抵抗 R の直列枝にも加わるようにする。A2枝には最大目盛の電流が流れるので、枝全体の抵抗は 0.040/100 = 0.40x10^-3Ω でなければならない。ここから A2 の内部抵抗 0.32x10^-3Ω を引くと、R = 0.08x10^-3 = 8x10^-5Ω となる。",null],["17a",4,[21],"二つの導体球の間の力は F = k Q1 Q2 / r^2 と書けるので、比例定数は k = F r^2/(Q1 Q2) で求められる。数値を代入すると k = 6x10^-5 x 0.3^2/(2x10^-8 x 3x10^-8) = 9x10^9 N・m^2/C^2 となる。これはクーロンの法則の比例定数 1/(4πε0) に相当する値である。",null],["17b",4,[21],"大きさの等しい導体球同士を接触させると電荷は半分ずつに分かれる。球Cを球A（2x10^-8 C）に接触させると A、C はともに 1x10^-8 C になり、次にCを球B（3x10^-8 C）に接触させると B、C はともに 2x10^-8 C になる。Aからの距離を x とすると、Cの釣合いは k・1・2/x^2 = k・2・2/(0.3-x)^2 となり、(0.3-x)/x = √2 より x = 0.3/(1+√2) ≒ 0.124 m となる（電荷の単位は10^-8 Cで共通なので約分できる）。",null],["18a",4,[22,23],"重ね合わせの理で直流分と交流分を分けて考える。直流分は入力を0とし、コンデンサを開放として分圧すると VB = 12 x 2/(14+2) = 1.5 V。交流分は直流電源を短絡し、結合コンデンサのインピーダンス 1/(ωC) = 10Ω が 2kΩ などに比べて十分小さいので、入力電圧がほぼそのままベースに現れ、振幅は Ai = 100 mV、入力と同相で初期位相は 0 になる。よって（ア）1.5、（イ）100、（ウ）0 の組合せになる。",null],["18b",4,[22,23],"直流分は小問(a)の VB = 1.5 V と VBE = 0.7 V から VE = 1.5-0.7 = 0.8 V、IE = 0.8/(0.8kΩ) = 1 mA ≒ IC とし、VC = 12 - 5kΩ x IC = 12-5 = 7 V。交流分は VBE が一定なので VE の交流振幅は VB と同じ100mV、コレクタ電流の交流振幅は 0.1/(0.8kΩ) となり、コレクタ側では ΔVC = -5kΩ x ΔIC で大きさ約0.6V、符号が反転して位相は π になる。よって VC = 7 V、AC = 0.6 V、θC = π の組合せになる。",null]],"20220821":[["1",3,[4],"電圧Vが一定に保たれる点が要点である。C = εS/d, Q = CV だからQはεに比例して増える。一方、電界は E = V/d でεによらず一定なので、εが大きいほどEが小さくなるとする(3)が誤り。D = εE = Q/S、静電エネルギー W = (1/2)CV^2 はSに比例することも併せて確認する。","https://denken-ou.com/rironr4-1-1/"],["2",3,[5],"各辺の電荷間力の大きさはクーロンの法則 F = Q1Q2/(4πε0 r^2) で全て等しく、これをFとする。-1Cには2つの+1Cから引力が60°をなして働き、合力は F2 = 2F cos30° = √3 F。正電荷では斥力と引力の合力がFと等しくなり F1 = F。よって F2/F1 = √3 となる。","https://denken-ou.com/rironr4-1-2/"],["3",2,[6],"2-3接続は磁束が強め合う和動接続なので合成は L = L1 + L2 + 2M。86 = 40 + 10 + 2M より M = 18 mH。結合係数は k = M/√(L1L2) = 18/√(40×10) = 18/20 = 0.90 となる。kが1を超える選択肢はあり得ない点も目安になる。","https://denken-ou.com/rironr4-1-3/"],["4",3,[7],"誘導起電力 e = Blv には、磁界にも導体にも垂直な速度成分だけが効く。速度0.5 m/sのうち磁界に垂直な面内成分は v sin60° = 0.5×(√3/2) ≒ 0.433 m/s。よって e = 0.02×0.5×0.433 ≒ 0.0043 V = 4.3 mV となる。磁界に平行な成分は寄与しない。","https://denken-ou.com/rironr4-1-4/"],["5",2,[8],"まず図1から R2 = 100/5 = 20 Ω、電源電圧 V = 5×(1+20) = 105 V を求める。図2では R2とR3の並列が 20×5/(20+5) = 4 Ω となり、全抵抗は5 Ω、全電流は21 A。並列部の電圧は84 Vだから I3 = 84/5 = 16.8 A（分流の式でも同じ）。","https://denken-ou.com/rironr4-1-5/"],["6",3,[9],"直列充電では合成容量は (4×2)/(4+2) = 4/3 μF で、各コンデンサの電荷は共通で Q = (4/3)×6 = 8 μC。並列接続後は同極同士なので総電荷は 8+8 = 16 μC、合成容量は 4+2 = 6 μF。電荷保存より V = 16/6 = 8/3 V となる。","https://denken-ou.com/rironr4-1-6/"],["7",1,[10],"回路は左右対称で、1Ωと2Ωの比が両側とも等しくブリッジが平衡するため、中央の2Ωには電流が流れず取り除いて考えられる。すると (1+2)Ωの2並列で Rxを除く合成は1.5 Ω。これとRxの並列が0.6 Ωだから 1/0.6 = 1/1.5 + 1/Rx を解き Rx = 1.0 Ω。","https://denken-ou.com/rironr4-1-7/"],["8",2,[11],"Sを閉じるとLが短絡され消費電力は P = E^2/R。Sを開くとRL直列で I = E/√(R^2+(2πfL)^2)、P' = I^2 R。P' = P/2 の条件から R^2+(2πfL)^2 = 2R^2、すなわち 2πfL = R となり L = R/(2πf) が得られる。","https://denken-ou.com/rironr4-1-8/"],["9",4,[12],"電流が最大になるのは直列共振のときで、条件は ωL = 1/(ωC)、つまり ω = 1/√(LC)。このときコイルのリアクタンスは ωL = √(L/C) = √(0.2/(20×10^-6)) = 100 Ω。同じ電流が流れるので電圧比は VL/VR = ωL/R = 100/5 = 20 倍。","https://denken-ou.com/rironr4-1-9/"],["10",3,[13],"抵抗の消費量は過渡現象前後の静電エネルギーの差で求める。初期は W1 = Q1^2/(2C1) = 0.3^2/(2×0.004) = 11.25 J。終了後は電荷保存で共通電圧 V = 0.3/(0.004+0.002) = 50 V、W2 = (1/2)(C1+C2)V^2 = 7.5 J。差は 3.75 J で、Rの値にはよらない。","https://denken-ou.com/rironr4-1-10/"],["11",5,[14],"n形半導体のキャリヤは電子で多数キャリヤだから(ア)は多数。ゲートに逆バイアスをかけるとpn接合の空乏層が広がりチャネルの幅は減少し(イ)、通路が狭くなるのでドレーン電流も減少する(ウ)。ゲート電圧で電流を制御するのでFETは電圧制御形(エ)。組合せは(5)になる。","https://denken-ou.com/rironr4-1-11/"],["12",2,[15],"運動エネルギーは K = (1/2)mv^2 で速さの2乗に比例する。質量が同じなら v は √K に比例するので、エネルギーが400 eVから100 eVへ1/4になると速さは1/2になる。よって 1.19×10^7 × √(100/400) = 5.95×10^6 m/s。eVからJへの換算は比では消える。","https://denken-ou.com/rironr4-1-12/"],["13",5,[16,17],"非反転入力 v+ は、E=5Vと出力voutと接地が10kΩ、20kΩ、10kΩを介してつながる節点なのでミルマンの定理で求める。vout=5Vのとき v+ = 3 V、vout=0Vのとき v+ = 2 V で(ア)は2〜3。反転入力がこれを上回る3Vで出力は5→0V(イ)、下回る2Vで0→5V(ウ)。しきい値が行き帰りで違う特性はヒステリシス(エ)。","https://denken-ou.com/rironr4-1-13/"],["14",1,[18],"指針の振れの大きさで測定量を読む方法が偏位法で、指示計器がその例。既知量を測定量と平衡させ、検出器が零を示したときの既知量から読む精密な方法が零位法。その代表例は平衡条件で抵抗を測るホイートストンブリッジである。よって(ア)偏位、(イ)零位、(ウ)ホイートストンブリッジの(1)。","https://denken-ou.com/rironr4-1-14/"],["15a",4,[19],"線電流の大きさが等しいので三相の式が使える。皮相電力は S = √3×200×7.7 ≒ 2.67 kVA。Q = √3 VI sinθ より sinθ = 1600/(√3×200×7.7) ≒ 0.6。力率は cosθ = √(1-sin^2θ) = √(1-0.36) = 0.8 となる（P = √(S^2-Q^2) から P/S でも同じ）。","https://denken-ou.com/rironr4-1-15/"],["15b",2,[19],"抵抗のΔ結線をΔ-Y変換すると各相分は、a相側が 20×20/(20+20+60) = 4 Ω、他相は 20×60/100 = 12 Ωずつになる。有効電力は(a)より P = Q cosθ/sinθ ≒ 2.13 kW で、線電流が等しいため P = (R+4+12+12)×7.7^2 と書ける。これを解くと R ≒ 8 Ω。","https://denken-ou.com/rironr4-1-15/"],["16a",2,[20],"平衡時は検流計が零で、CとHが同電位になる点を使う。まずRdとReの分圧でG(0V)から見たBの電位は、Reの電圧降下6V分だけ低く -6 V。Hは3Vの電源で +3 V だからCも +3 V。すべり抵抗全体には12Vがかかり、BからCまでの降下は9Vで、これが Rbc/Rab = 18/Rab の分圧に当たるので Rab = 18×12/9 = 24 kΩ。","https://denken-ou.com/rironr4-1-16/"],["16b",1,[20],"(a)と同じく平衡時はCとHが同電位。Rd=2kΩ、Re=22kΩの分圧ではReの降下が 12×22/24 = 11 V となり、Bの電位は -11 V。Rab = 24 kΩ、Rbc = 12 kΩ なのでBからCまでの降下は 12×(12/24) = 6 V、Cの電位は -11+6 = -5 V。よって Ex = -5 V となる。","https://denken-ou.com/rironr4-1-16/"],["17a",4,[21],"直列なので両コンデンサの電荷は等しい。C1の電圧が80VならC2は 120-80 = 40 V で、Q = C1×80 = C2×40 より C2 = 2C1。一方 C = εS/d で、距離は等しく面積はC1が2倍、C2には誘電体があるので C2/C1 = εr/2。これが2だから εr = 4 となる。","https://denken-ou.com/rironr4-1-17/"],["17b",2,[21],"(a)で得た関係 C2 = 2C1 を使う。C1 = 30 μF なら C2 = 60 μF。直列の合成容量は抵抗の並列と同じ形で C = C1C2/(C1+C2) = (30×60)/(30+60) = 20 μF となる。","https://denken-ou.com/rironr4-1-17/"],["18a",3,[22,23],"各図のベース側ループにキルヒホッフの電圧則を当てはめる。①はREの降下を含むので、エミッタ抵抗と分圧でベース電圧が決まる図3。②はVCCから抵抗RのIBによる降下だけを引いた形で図1。③はRの降下に加えてRCのIEによる降下も含むので、ベース抵抗がコレクタ側につながる図2。組合せは(3)。","https://denken-ou.com/rironr4-1-18/"],["18b",4,[22,23],"帰還の有無で図を対応させる。(ア)帰還がなくhFEの増加がそのままICの増加になる安定度の悪い回路は固定バイアスの図1。(イ)VBがほぼ一定に保たれREの帰還で安定するが分圧電流などで損失が大きい回路は図3。(ウ)IC増加→RCの降下増加→Rの電圧減少→IB減少という帰還が働く回路は図2。よって(4)。","https://denken-ou.com/rironr4-1-18/"]],"20210822":[["1",1,[4,5],"極板間電圧Vが一定で極板間隔も同じため、2つの誘電体内の電界E = V/dは等しい。電気力線の本数は電界の大きさに比例するので比は1。電束密度は D = εE なので、断面積が等しいとき電束の総数の比は誘電率の比 εr1/εr2 になる。電束の総和は、ガウスの法則により極板の電荷Qそのものに等しい。よって(ア)1、(イ)εr1/εr2、(ウ)Qとなり(1)が正解。","https://nousen.blog/denken-kakomondl/"],["2",3,[6],"クーロンの法則 F = Q1Q2/(4πεr^2) を使う。電荷と距離は変わらず、媒質が真空(ε = ε0)から比誘電率2の液体(ε = 2ε0)に変わるため、分母のεが2倍になり静電力は1/2倍になる。電荷の符号は変わらないので力の向き(引力か斥力か)も変わらない。よって(3)が正解。","https://nousen.blog/denken-kakomondl/"],["3",4,[7],"強磁性体は透磁率が非常に大きく、磁束が通りやすい性質をもつ。磁界中に置くと周囲の磁束は強磁性体の内部に集中して通るようになる。中空にしておくと磁束は壁の強磁性体側を回り、中空部分には外部磁界の影響がほとんど及ばない。このように強磁性体で周囲を囲んで磁界の影響を遮ることを磁気遮へいという。よって(ア)通りやすい、(イ)内部、(ウ)磁気遮へいとなり(4)が正解。","https://nousen.blog/denken-kakomondl/"],["4",4,[8],"磁石のN極を近づけるとコイルを左向きに貫く磁束が増える。レンツの法則により、誘導電流はその増加を妨げる右向きの磁束を作る向き、すなわち図の②の向きに流れる。磁束鎖交数の変化は巻数×磁束変化で、200 × 10mWb = 200 × 0.01 = 2Wb。誘導起電力の大きさは e = 変化量/時間 = 2/0.5 = 4V。よって(ア)②、(イ)2、(ウ)4となり(4)が正解。","https://nousen.blog/denken-kakomondl/"],["5",1,[9],"異なる金属の2つの接合点に温度差を与えると起電力が発生する現象はゼーベック効果で、この起電力を熱起電力という(電流を流したとき接合点で吸熱・発熱が起こる現象はペルチェ効果で、逆の関係にある)。熱電対では温度の高いほうの接合点を温接点、低いほうを冷接点といい、熱起電力の大きさから温度を測る。よって(ア)ゼーベック、(イ)熱、(ウ)温、(エ)冷となり(1)が正解。","https://nousen.blog/denken-kakomondl/"],["6",2,[10],"各状態で合成抵抗と必要電圧 V = IR を上限(100A、20V)と比べる。両スイッチ閉: R2、R3が短絡され合成0.1Ω、100Aで10Vとなり定電流を維持できる。SW1開: 合成0.2Ω、100Aで20Vとちょうど上限に達するが定電流100Aを維持できる。SW2も開: 合成1.0Ωとなり100Aには100Vが必要で上限を超えるため定電圧モード20Vに移り、I = 20/1.0 = 20Aに下がる。よって波形はt2で100Aから20Aへ下がる(2)が正解。","https://nousen.blog/denken-kakomondl/"],["7",4,[11],"最大電力供給の条件を使う。電池n個の直列では起電力の合計は nE、内部抵抗の合計は nr になる。負荷の消費電力が最大になるのは可変抵抗 R が電源側の抵抗と等しいとき、すなわち R = nr のときである。そのときの電流は I = nE/(R + nr) = nE/(2nr) = E/(2r) となる。よって(4)が正解。","https://nousen.blog/denken-kakomondl/"],["8",5,[12],"波形図から電圧を読み取る。最大値は100√2 V、立上りでゼロを横切るのは ωt = π/4 の点なので、v = 100√2 sin(ωt - π/4) と書ける。周波数50Hzより ω = 2πf = 100π rad/s。負荷は抵抗だけなので電流は電圧と同位相で、最大値は 100√2/5 = 20√2 A。よって i = 20√2 sin(100πt - π/4) となり(5)が正解。","https://nousen.blog/denken-kakomondl/"],["9",1,[13],"共振条件 ωL = 1/(ωC) を前提に各記述を吟味する。(a)直列共振ではLとCの電圧は大きさが等しく逆位相で打ち消し合うが、個々の端子電圧は0ではなく電源電圧より大きくなり得るので誤り。(b)並列共振でもLとCには大きさが等しく逆位相の電流が流れており、流れないわけではないので誤り。(c)直列共振の電源電流は V/R、並列共振でも電源が供給するのはRを流れる分だけで V/R となり、両者は等しいので正しい。よって(1)が正解。","https://nousen.blog/denken-kakomondl/"],["10",4,[14,15],"RL直流回路の過渡現象 iL = (V/R)(1 - e^(-Rt/L)) を使う。図2では最終値が3Aなので、R = 1Ωのとき V = 3Vと分かる。R = 2Ωに変えると最終値は V/R = 3/2 = 1.5Aに半減し、時定数 τ = L/R も半分になって立上りは速くなる。よって最終値1.5Aへ速く近づく波形の(4)が正解。なお初期の傾き V/L はRによらず同じである点も波形選びの手掛かりになる。","https://nousen.blog/denken-kakomondl/"],["11",2,[16],"各選択肢を基本事項と照らす。(1)SiとGeは単元素、InPとGaAsは化合物半導体であり記述が逆で誤り。(3)不純物を加えるとキャリヤ濃度が変わり抵抗率も変化するので誤り。(4)光や熱でも電子・正孔対は発生するので誤り。(5)ドリフト電流は電界の大きさに比例するので誤り。(2)キャリヤ濃度に勾配があると拡散が起こり、拡散電流の大きさは濃度勾配にほぼ比例する、が正しい。よって(2)が正解。","https://nousen.blog/denken-kakomondl/"],["12",3,[17],"等速直線運動になる条件は、電子に働く力がつり合うことである。電界から受ける力の大きさは eE。磁界中を運動する電子が受けるローレンツ力の大きさは evB で、磁束密度は B = μ0H と表される。両者がつり合う条件 eE = evμ0H から e を消去すると v = E/(μ0H) が得られる。質量mは条件に現れない。よって(3)が正解。","https://nousen.blog/denken-kakomondl/"],["13",1,[18],"等価回路の出力側を見る。入力電圧 vi はそのままゲート・ソース間電圧 vgs に等しい。電流源 gm・vgs の電流は、並列接続された rd と RL に流れて出力電圧 vo を作るので、vo の大きさは gm・vgs・(rd と RL の並列抵抗) となる。rd が RL に比べて十分大きいため並列抵抗はほぼ RL に等しく、電圧増幅度 Av = |vo/vi| はほぼ gm・RL と近似できる。よって(1)が正解。","https://nousen.blog/denken-kakomondl/"],["14",5,[19],"ブリッジの平衡条件から求める式を立てる。検流計に電流が流れないとき R1/R2 = Rx/R3 が成り立つので、Rx = R1・R3/R2 と表される。積と商で表される量の誤差率は、各要素の誤差率の和・差になる(微小誤差の伝搬)。よって Rx の誤差率は ε1 + ε3 - ε2 = 0.01 + 0.02 - (-0.01) = 0.04 となる。よって(5)が正解。","https://nousen.blog/denken-kakomondl/"],["15a",2,[20,21],"変流器の二次電流をまず求める。変流比20:5より、一次電流10Aに対する二次電流は 10 × 5/20 = 2.5A。a相とc相の二次側は極性をそろえて並列に接続され、電流計には両二次電流のベクトル和が流れる。平衡三相では Ia + Ib + Ic = 0 の関係から、Ia と Ic の和は -Ib に等しく、その大きさは一相分と同じ10A相当、二次側では2.5Aになる。よって指示値は2.50Aで(2)が正解。","https://nousen.blog/denken-kakomondl/"],["15b",1,[20,21],"一相分で考える。平衡三相負荷の全消費電力は P = 3I^2R と書けるので、6000 = 3 × 10^2 × R より R = 20Ωが得られる。Y結線の相電圧は線間電圧を√3で割って 400/√3 ≒ 231V、一相のインピーダンスの大きさは 231/10 ≒ 23.1Ω。リアクタンスは三平方の関係 X = √(|Z|^2 - R^2) = √(23.1^2 - 20^2) ≒ 11.5Ωとなる。よって(1)が正解。","https://nousen.blog/denken-kakomondl/"],["16a",4,[22,23],"電力損失は、損失を出す素子に流れる電流とその抵抗から求める。電流計には指示値 I1 の電流がそのまま流れ、内部抵抗は Ra である。抵抗に流れる電流による損失は P = I^2R の形で計算するので、電流計の電力損失は I1^2・Ra となる。電圧計は電流計と並列側にあり、その内部抵抗 Rv は電流計の損失には関係しない。よって(4)が正解。","https://nousen.blog/denken-kakomondl/"],["16b",5,[22,23],"測定値と真値の違いがどこから出るかを考える。電圧計は電流計と負荷の直列接続の両端の電圧 V1 を測っているため、測定値 V1・I1 = I1^2(R + Ra) となり、電流計の損失分だけ大きくなる。真値は I1^2・R なので、誤差率は (測定値 - 真値)/真値 = Ra/R = 4/320 = 0.0125、すなわち約1.2%となる。よって(5)が正解。","https://nousen.blog/denken-kakomondl/"],["17a",4,[24,25],"コンデンサAは誘電体の直列接続とみる。各層で極板に垂直な電束密度 D は共通なので、電界は E = D/ε により誘電率に反比例し、EA1 > EA2 > EA3 となる。電圧条件 V = EA1・(d/6) + EA2・(d/3) + EA3・(d/2) に E の比(Dを共通として 1/2 : 1/3 : 1/6)を入れると D が求まり、最大の電界は EA1 = 9V/(5d) となる。よって(4)が正解。","https://nousen.blog/denken-kakomondl/"],["17b",2,[24,25],"両コンデンサとも印加電圧Vが同じなので、蓄積エネルギーの比は静電容量の比に等しい(W = CV^2/2)。Aは直列合成で CA = (18/5)ε0S/d = 3.6ε0S/d。Bは並列合成で CB = ε0/d × (2・S/6 + 3・S/3 + 6・S/2) = (13/3)ε0S/d ≒ 4.33ε0S/d。よって比は 3.6/4.33 ≒ 0.83 となる。よって(2)が正解。","https://nousen.blog/denken-kakomondl/"],["18a",4,[26,27],"ベース電圧を分圧で求める。ベース電流による低下を概算で無視すると VB = 9 × 3.0/(6.8 + 3.0) ≒ 2.76V。エミッタ電圧は VE = VB - VBE = 2.76 - 0.6 = 2.16V、エミッタ電流は IE = VE/1.4kΩ ≒ 1.54mA。hFE = 100 と大きいので IC はほぼ IE と等しく、コレクタ電圧は VC = 9 - IC × 2.1kΩ ≒ 9 - 3.2 = 5.8V ≒ 6Vとなる。よって(4)が正解。","https://nousen.blog/denken-kakomondl/"],["18b",4,[26,27],"図2は2つのコンデンサとコイルによるコルピッツ形発振回路とみる。発振周波数は共振条件 f0 = 1/(2π√(LC)) で決まり、Cには2つの1μFコンデンサの直列合成 0.5μF を使う。L = 5μHを代入すると f0 = 1/(2π√(5×10^-6 × 0.5×10^-6)) ≒ 1.0×10^5 Hz、すなわち約100kHzとなる。よって(4)が正解。","https://nousen.blog/denken-kakomondl/"]],"20200913":[["1",3,[4],"平等電界では電位は電界方向の距離だけで決まる。まず W = q(V_C - V_A) より V_C - V_A = 14/2 = 7 V。図では A→B は電界と逆向きに 1.0 m、B→C は電界向きに 0.3 m（0.4 m は垂直成分で無関係）なので正味 0.7 m。よって E = 7/0.7 = 10 V/m。V_BA = E x 1.0 = 10 V となり (3)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["2",2,[5],"電気力線は正電荷から出て負電荷に入るので、電気力線で直接つながる2本の円柱は必ず異符号になる。①は +Q とする。図で ①-③ 間に束があるので ③は -Q、②-③ 間に束があるので ②は +Q、①-④ がつながるので ④は -Q。組合せは +Q, +Q, -Q, -Q で (2)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["3",3,[6],"導体の電磁力は F = I l B sinθ。辺 AB, CD は磁束密度 B0 と平行で力は 0。辺 BC, DA は B0 と直角で F = I h B0 を受け、電流が逆向きのため力も逆向きで偶力になる。合力は 0 で平行移動せず、偶力のモーメントは M = F x h = I h^2 B0 [N・m] となり (3)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["4",4,[7],"磁力線と磁束線の区別が要点。磁力線の密度が表すのは磁界の強さ H [A/m]、磁束線の密度が表すのが磁束密度 B [T] で、両者は B = μH で結ばれる。m [Wb] の磁極からは磁束線が m 本、磁力線が m/μ 本出ることも確認する。B を磁力線の密度とする記述が誤りで (4)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["5",4,[8],"抵抗は R = ρL/S。長さ L = 1 km は共通なので ρ/S を比べる。各値を計算すると A 約 0.99 Ω、B 0.50 Ω、C 1.47 Ω、D 約 0.78 Ω。銀は抵抗率が最小でも断面積が最小で抵抗は最大になる。大きい順は C > A > D > B で (4)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["6",2,[9],"R2 と R3 は並列、その合成 6x2/(6+2) = 1.5 Ω が R1 と直列。直列部分は電流共通で P = I^2 R、並列部分は電圧共通で P = V^2/R を使う。並列では抵抗の小さい R3 の方が R2 より消費電力が大きく、全電流が流れる R1 が最大になる。順序は P1 > P3 > P2 で (2)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["7",1,[10],"非平衡ブリッジの枝電流はテブナンの定理で求める。開放電圧は与えられた S 開放時の 1 V がそのまま E0 = 1 V。内部抵抗は電源を短絡して見て R0 = 1x4/(1+4) + 2x3/(2+3) = 0.8 + 1.2 = 2.0 Ω。S を閉じると I = E0/(R0+8) = 1/10 = 0.10 A で (1)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["8",4,[11],"まず |Z| = V/I = 10/0.1 = 100 Ω。容量リアクタンスは X_C = 1/(2πfC) = 1/(2π x 1000 x 2x10^-6) 約 79.6 Ω。直列 RC では Z = √(R^2 + X_C^2) なので R = √(Z^2 - X_C^2) = √(100^2 - 79.6^2) 約 60.5 Ω で (4)。単純な引き算はしない。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["9",2,[12,13],"ω^2 LC = 1 は ωL = 1/(ωC) の共振条件。直列回路 A は電流が共通で電源電圧と同相、V_L は電流より 90°進み上向き、V_C は 90°遅れ下向きで大きさが等しい。並列回路 B は電圧が共通、I_C は電圧より 90°進み上向き、I_L は 90°遅れ下向き。この組合せが (2)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["10",2,[14],"破線左側をテブナン等価回路に直す。開放電圧は分圧で E0 = 10 x 1/(3+1) = 2.5 V、内部抵抗は電源短絡で R0 = 3x1/(3+1) = 0.75 Ω。時定数は τ = R0 C = 0.75 x 1 = 0.75 s、最終値は電流が 0 になるので v(∞) = E0 = 2.5 V。組合せは (2)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["11",1,[15],"可変容量ダイオードは逆方向電圧で使う。pn 接合でキャリヤがほとんどない領域は空乏層。逆電圧を大きくすると空乏層の幅 d は広くなり、平行板とみて C = εS/d なので静電容量は小さくなる。電圧で容量を変え共振周波数を選ぶ無線通信の同調回路などに用いる。組合せは (1)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["12",5,[16],"紫外光でのみ箔が閉じた点から光電効果と判断する。光電効果は光の振動数が限界振動数を超えたときだけ電子が飛び出す現象で、強度では決まらない。温度上昇がほとんどない条件なので熱電子ではない。電子が放出されて電荷が減り箔が閉じることを述べる記述が正しく (5)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["13",5,[17],"図1は非反転（正相）増幅で電圧増幅度は A = 1 + R_F/R_S。ボルテージホロワで A = 1 にするには R_F = 0（短絡）または R_S = ∞（開放）が必要。R_S = 0, R_F = ∞ とすると A は 1 にならず無限大側になるので、その組合せを述べる記述が誤りで (5)。他の記述は式と理想オペアンプの性質で確認する。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["14",1,[18],"各原理の対応を確認する。超音波は圧電現象、温度はゼーベック効果（熱電対）、圧力はピエゾ抵抗効果、磁気はホール効果が対応し適切。ファラデーの電磁誘導は磁束変化による起電力で光の検出原理にはならない。光検出は光電効果や光起電力などを使う。よって不適切な組合せは (1)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["15a",2,[19],"Δ結線の抵抗を Y 換算すると R_Y = 9/3 = 3 Ω。1相インピーダンスは Z = 3 + j4 で |Z| = 5 Ω。相電圧は 200/√3 約 115.5 V なので線電流は 115.5/5 約 23.1 A。Δの相電流は線電流の 1/√3 なので I_ab = 23.1/√3 約 13.3 A で (2)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["15b",3,[19],"電力計は W = V_bc x I_a x cos(位相差)。V_bc は大きさ 200 V で a 相電圧より 90°遅れ。a 相電流はインピーダンス角 θ = tan^-1(4/3) 約 53.1°遅れて大きさ約 23.1 A。位相差は 90 - 53.1 = 36.9°で cos は約 0.8。W = 200 x 23.1 x 0.8 約 3700 W = 3.7 kW で (3)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["16a",4,[20,21],"直動式電圧計は内部を流れる電流で振れる。最大目盛電流は V1 が 150/18000 約 8.33 mA、V2 が 300/30000 = 10 mA。直列では電流が共通なので小さい方の 8.33 mA が上限。このとき V1 は 150 V（満目盛）、V2 は 8.33mA x 30kΩ = 250 V。合計 400 V が測定最大で (4)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["16b",2,[20,21],"両方を満目盛にすれば 150+300 = 450 V になる。満目盛電流の差は 10 - 8.33 = 1.67 mA。この差を逃がすため電流の小さい V1 に抵抗を並列に接続する。抵抗には 150 V がかかるので R = 150/(1.67x10^-3) 約 90 kΩ。これに V2 を直列接続する組合せで (2)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["17a",5,[22,23],"平行板内の電界は E = V/d。印加電圧が同一なら電界は厚さ d に反比例し、比誘電率や絶縁破壊電界は関係しない。図の厚さは ① 4.0 mm、② 1.0 mm、③ 0.5 mm なので電界は ③ > ② > ① の順となり (5)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["17b",2,[22,23],"E = V/d を変形すると絶縁破壊電圧は V = 絶縁破壊電界 x 厚さ。図の値で計算すると ① 10 x 4.0 = 40 kV、② 20 x 1.0 = 20 kV、③ 50 x 0.5 = 25 kV。大きい順は ① > ③ > ② で (2)。破壊電界だけでなく厚さとの積で比べる。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["18a",3,[24,25],"コレクタ側の直流負荷線は V_CC = I_C R2 + V_CE、すなわち I_C = (V_CC - V_CE)/R2。V_CC = 12 V、R2 = 1 kΩ、動作点 V_CE = 6 V を入れると I_C = (12-6)/1 = 6 mA。出力特性図で (6 V, 6 mA) を通る曲線を読むと I_B = 30 μA で (3)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"],["18b",3,[24,25],"ベース電流は動作点 30 μA を中心に振幅 10 μA で 20〜40 μA に振れる。負荷線と出力特性から、I_B = 40 μA で I_C = 8 mA となり V_CE = 12 - 8x1 = 4 V、I_B = 20 μA で I_C = 4 mA となり V_CE = 12 - 4x1 = 8 V。V_CE は 6 V を中心に 4〜8 V なので出力の最大値（振幅）は 2.0 V で (3)。","https://shikaku-dojo.lb-product.com/denken3/kakomon/denken3-2020-riron"]],"20190901":[["1",2,[4],"点電荷 Q から距離 r の点の電位は V = Q/(4πε0 r)。A-B間の電位差は |V_AB| = (Q/(4πε0))×|1/r_A - 1/r_B|（r_B は P-B間距離）で比べる。各実験で括弧内を計算すると (a)1/2-1/3=1/6、(b)1-1/3=2/3、(c)2-2/3=4/3、(d)1-2/3=1/3 となり、最小は(a)、最大は(c)の組合せになる。",null],["2",3,[5],"直列接続のコンデンサは電荷が共通で、極板面積が同じなら電束密度 D が共通になる。E = D/(ε0εr) より、各コンデンサの電圧は V_i = E_i d_i、枝全体で合計10 kV。左枝は εr=3 でそろっているため E は3個とも等しく、E×(2+3+5)mm = 10 kV から E_A = 1.0 kV/mm。中枝も εr=2 でそろい、E×(4+6)mm = 10 kV から E_B = 1.0 kV/mm。",null],["3",2,[6],"H はコイル電流に比例する（H = NI/l）ので、電流最大の点は H が最大のループ先端の点2。最大磁束密度は誘導起電力の式 E = 4.44 f N Φm の関係から V/f に比例する。V一定で f が下がると Φm とループは大きくなり、f一定で V が下がると小さくなる。電流（Hの振幅）が一定なら f が変わってもループの形・面積はほぼ変わらない。",null],["4",5,[7],"アンペアの周回積分（磁界の式）H = NI/l で磁界の強さを求めると H = 8000×0.1/0.2 = 4000 A/m。透磁率は B = μH の関係から μ = B/H = 1.28/4000 = 3.2×10^-4 H/m。断面積 S は磁束 Φ = BS を使う場合の量で、この計算では不要。",null],["5",5,[8],"まず回路を整理する。上側は 60Ω と (20+20+20)Ω の並列で合成30Ω、下側の 4+6+10Ω と直列なので全体は50Ω、全電流は I = 100/50 = 2 A。上側の各枝には1 Aずつ流れる。各点の電位を電源の一端から電圧降下 RI を順に引いて求めると V_A = 80 V、V_B = 60 V、V_D = 8 V、V_C = 20 V となり、|V_AD| = 72 V、|V_BC| = 40 V。",null],["6",5,[9],"電流計の示す全電流5 Aが10Ωを流れるので、その電圧降下は 5×10 = 50 V。並列部分の電圧は 100-50 = 50 V。50Ωの電流は 50/50 = 1 Aだから、Rの電流はキルヒホッフの電流則より 5-1 = 4 A。よって R の消費電力は P = VI = 50×4 = 200 W。",null],["7",4,[10],"直流の定常状態では、コンデンサは開放（電流ゼロ）、コイルは短絡（抵抗ゼロ）とみなす。したがって C と直列の R1 の枝には電流が流れず、電流が流れるのは L と直列の R2 の枝と R3 の枝だけになる。電源電流は I = V/R2 + V/R3 = V / (1/(1/R2 + 1/R3)) と表せる。",null],["8",3,[11],"重ね合わせの理で直流分と交流分に分ける。直流ではコンデンサが開放となり、電流は R のみで I_d = E_d/R = 10 A。交流では R と C が並列で、電流は E_a/R = 10 A と E_a/Xc = 10 A（位相90°差）。電源電流の交流分実効値は sqrt(10^2+10^2) = 14.1 A。直流分と交流分は2乗和の平方根で合成し、I = sqrt(10^2 + 14.1^2) = 17.3 A。","https://shirasusolo.net/dennkenn/theoretical-subjects/post-24163/"],["9",3,[12],"並列回路なのでアドミタンス Y = 1/R + j(ωC - 1/(ωL)) を使い、I = V|Y| で比べる。共振角周波数は ω0 = 1/sqrt(LC) = 10 krad/s で ω2 と一致し、このときサセプタンスが消えて I2 は最小（V/R のみ）。ω1 = 5 では 1/(ωL) が大きく、ω3 = 30 では ωC が大きく、いずれも |Y| が増え、計算すると I2 < I1 < I3 の順になる。",null],["10",2,[13],"RC放電回路の時定数は τ = CR = 100×10^-6 × 1×10^3 = 0.1 s。抵抗で消費されるエネルギーの総量は、最初にコンデンサに蓄えられていた静電エネルギーに等しく、W = (1/2)CV^2 = 0.5×100×10^-6×(1×10^3)^2 = 50 J。十分時間が経てば全量が熱として消費される。",null],["11",1,[14],"空欄の順に考える。(ア) pn接合を1つだけ使う素子はダイオードで、太陽電池も同じ pn接合構造。(イ) 光で対になって生まれるのは電子と正孔（ホール）で、電子はn形側、正孔はp形側へ分かれる。(ウ) 負荷をつないで電力を外へ取り出すと、その分だけセル内部で熱に変わるエネルギーが減るので、温度は低くなる方向。組合せはダイオード・正孔・低くなる。",null],["12",1,[15],"一様電界中で点電荷が受ける力は F = qE、運動方程式 ma = qE から加速度は a = qE/m。初速度0の等加速度運動では移動距離 x = (1/2) a t^2。中心までの距離 x = d/2 を代入すると d/2 = (1/2)(qE/m) t^2 となり、t^2 = md/(qE)、すなわち t = sqrt(md/(qE)) が得られる。",null],["13",5,[16],"負帰還増幅回路全体の増幅度は A_f = A_v/(1 + A_v β)。分母が1より大きいので全体の利得は帰還なしの場合より低下する。これが正しい記述。他は、帯域幅は広くなる、利得は安定する、ひずみ・雑音は減少する、1/βへの近似は A_v β が1より十分大きいとき、が正しい向き。",null],["14",2,[17],"種類ごとに、駆動トルクの原理から使える回路（直流専用・交流専用・両用）とJIS記号を照合する。空心電流力計形は固定コイルと可動コイルの電流の積に比例するトルクで動き、電流の向きが同時に反転してもトルクの向きは変わらないため交流・直流の両用になり、記号は2つのコイルを十字形に組み合わせた形。これが一致する組合せを選ぶ。",null],["15a",5,[18,19],"影像法（鏡像法）で考える。接地された導体平面の上側の電界は、点電荷 +Q と、平面に対して対称な位置に置いた影像電荷 -Q がつくる電界と等しい。電気力線は +Q から出て、導体表面（等電位面）には垂直に入り、表面の負の誘導電荷で終わる。平面を突き抜ける力線や、表面に斜め・平行に入る図は除外でき、この様子に合うものを選ぶ。",null],["15b",3,[18,19],"問題文の与え方を使う。高さ x の位置で受ける吸引力は、点Oに固定した -Q/4 の電荷とのクーロン力 F(x) = (1/(4πε0))×(Q×(Q/4))/x^2 = Q^2/(16πε0 x^2)。仕事は力の積分 W = ∫(h→z) F(x) dx で、∫ dx/x^2 = (1/h - 1/z) となるから、W = (Q^2/(16πε0))(1/h - 1/z) と表せる。",null],["16a",3,[20,21],"負荷は各相とも R, L, C の並列で、中心点を共通にしたY結線として一相分で考える。相電圧は 200/sqrt(3) ≒ 115 V。一相のアドミタンスは Y = 1/R - j/(ωL) + jωC = 0.1 - j0.1 + j0.05 = 0.1 - j0.05 S、|Y| ≒ 0.112 S。線電流（=相電流）は I = 115×0.112 ≒ 13 A。",null],["16b",4,[20,21],"有効電力を消費するのは抵抗だけなので、一相分は P1 = V_相^2/R = (200/sqrt(3))^2/10 ≒ 1333 W。三相分は3倍して P = 3×1333 ≒ 4000 W = 4.0 kW。別解として P = sqrt(3)×V_線×I×cosθ（cosθ = 0.1/0.112 ≒ 0.89）でも同じ値になる。LとCは無効電力のやり取りだけで有効電力は消費しない。",null],["17a",5,[22,23],"図1はpチャネルとnチャネルのMOSFETを組み合わせたCMOSインバータ（NOT回路）で、入力0→出力1、入力1→出力0の真理値表になる。2入力NANDの出力は NOT(A・B)。(イ) 両入力を共通にすると NOT(入力) になり一致。(ロ) 一方を「0」に固定すると出力は常に1で不一致。(ハ) 一方を「1」に固定すると NOT(入力) になり一致。よって (イ) と (ハ)。",null],["17b",2,[22,23],"マルチバイブレータの3分類で対応づける。外部入力がなく、CRと2つのNOT（NANDの両入力短絡）で互いに反転を繰り返す (ニ) は無安定マルチバイブレータで、連続発振する性質Iに対応。CRを持たず、2つのNANDを交差結合した (ヘ) は双安定マルチバイブレータで、0/1を保持する記憶の性質IIに対応。(ホ) は入力1つの単安定でどちらにも当たらない。",null],["18a",1,[24,25],"二重積分形の動作を順に追う。第1期間は入力 Vx を一定時間 T1 だけ積分するので、出力は面積に比例し V_m = k V_x T1（ア）。第2期間は -V_r を積分し、出力の大きさは傾き kV_r で減るので、減少分は k V_r (t - T1)（イ）。出力が0に戻る条件 k V_x T1 = k V_r T2 から V_x = (T2/T1) V_r（ウ）。クロック周期 T_s は周波数の逆数なので、動作周波数に反比例する（エ）。",null],["18b",4,[24,25],"(a)で得た関係 V_x = (T2/T1) V_r を使う。同じクロックで数えているので、時間の比はパルス数の比に等しく、T2/T1 = N2/N1 = (2.0×10^3)/(1.0×10^3) = 2。よって V_x = 2×V_r = 2×2.0 = 4.0 V。積分器の定数 k やクロック周期は比を取ると消えるのが二重積分形の特徴。",null]],"20180902":[["1",1,[4,5],"クーロンの法則 F = Q1Q2/(4π ε0 d^2) を使う。同符号なので反発力で、Qと3Qより F = 3Q^2/(4π ε0 d^2)。力の釣合い F^2+(mg)^2=T^2 と F/T = d/(2l) から T を消すと係数 k = 16π ε0 l^2 mg/(3Q^2) が得られる。接触後は電荷が 2Q ずつに再配分され積は 3Q^2 から 4Q^2 へ増えるので反発力が増し距離 d は増加する。",null],["2",1,[6],"極板間電圧 V を一定として電束密度 D の連続性を使う。誘電体中は E = D/(ε0 εr) で空気中より弱く、V = E_air(d0-d1)+E_diel d1 = 一定より E_air は挿入前 V/d0 より強くなる。導体中は E=0 なので実質の空気層は d0-d2 となり E_air = V/(d0-d2) でやはり強くなる。よって両方とも強くなる。",null],["3",4,[7],"点磁荷の磁界 H = m/(4π μ0 r^2) を各極について使う。r=2 m、m=1×10^-4 Wb、μ0=4π×10^-7 より1極分は約1.58 A/m。点AではBからの磁界とCからの磁界の鉛直成分が打ち消し合い、水平成分が加わるため合成は 2×1.58×cos60° = 1.58 A/m となる。正三角形の角度をベクトル図で確認するのが要点。",null],["4",4,[8,9],"円形ループ軸上の磁界はビオ・サバールの法則より H(x) = I a^2 / (2(a^2+x^2)^(3/2)) と表せる。x の偶関数で符号は x の正負によらず一定（電流の向きで決まる +x 向き）、x=0 で最大 I/(2a)、|x| が大きいほど単調に減少して 0 に近づく。よって原点で最大の左右対称な山形で負にならないグラフを選ぶ。",null],["5",1,[10],"P = I^2 R より許容電流は I = sqrt(P/R)。Aは sqrt((1/4)/100)=50 mA、Bは sqrt((1/8)/200)=25 mA。直列では同じ電流が流れるので小さい方の 25 mA が許容電流。直列の最大電圧は 25 mA×300 Ω=7.5 V。並列では各抵抗の最大電圧 sqrt(PR) が A、B とも 5 V なので最大 5 V。比は 7.5/5=1.5 倍。",null],["6",2,[11],"直列接続なので合成抵抗は和になり、R = E/I を各実験に使う。I: Ra+Rb = 1.4/0.056 = 25 Ω、II: Rb+Rc = 1.4/0.035 = 40 Ω、III: Ra+Rc = 1.4/0.040 = 35 Ω（mAはAに直す）。3式の和の半分が Ra+Rb+Rc = 50 Ω なので、Rb = 50-35 = 15 Ω と求まる。","https://shirasusolo.net/dennkenn/kakomon/kakomon-riron-03/"],["7",1,[12],"スイッチ開放時は定電流源の 2 A がそのまま R を流れるので IR = 2 A。閉じると IR が2倍の 4 A になる条件を使う。R の端子電圧を V とすると V = 4R、r を流れる電流は (E-V)/r = 10-V、節点の電流則より (10-V)+2 = 4。これに V=4R を代入すると 12-4R=4 となり R = 2 Ω が得られる。",null],["8",1,[13],"負荷の力率 1/√2（誘導性）より負荷インピーダンスの抵抗分とリアクタンス分は等しく位相角は 45°。直列の R と ωL も R = ωL より抵抗分とリアクタンス分が等しい。したがって回路全体のインピーダンスの位相も 45° で、電源電圧 V1 と負荷電圧 V2（電流に対して 45°）は同じ位相になり位相差は 0° になる。ベクトル図で両電圧の向きが揃うことを確認する。",null],["9",3,[14],"並列共振として L と C のサセプタンスが打ち消す条件 ωL = 1/(ωC)、すなわち ω = 1/sqrt(LC) を使う。L=2 H、C=1.5 F より ω = 1/√3 rad/s、f = ω/(2π) = 1/(2√3 π) Hz。このとき並列部は抵抗 1 Ω のみが残り、直列の 1 Ω と合わせて合成 2 Ω、電流は 10/2 = 5 A で最小となり、純抵抗回路なので電源電圧と同相になる。",null],["10",1,[15],"RC直列回路の過渡現象で時定数は τ = CR で与えられ、充電電流は i = (E/R) exp(-t/(CR)) の形で減衰する。ここでは回路の抵抗は電源の内部抵抗 0.5 Ω のみ、C = 1 F なので τ = 0.5×1 = 0.5 s。起電力 10 V や初期電荷は時定数には影響しない点に注意する。",null],["11",3,[16],"各素子の基本性質を1つずつ確認する。(1)順方向で電子はカソード側からアノード側へ移動するので逆の記述。(2)LEDは順電圧で発光するので逆電圧は誤り。(4)バリキャップは逆電圧が大きいほど空乏層が広がり静電容量は小さくなる。(5)サイリスタは4層構造だが端子はアノード・カソード・ゲートの3端子。残る(3)MOSFETの電圧制御形という記述が正しい。",null],["12",5,[17],"ローレンツ力 F = evB（向きはフレミングの左手、電子は電荷が負なので正電荷と逆）を使う。速度が磁界と垂直なとき力は常に速度と垂直で大きさ一定、evB = mv^2/r より等速円運動になり、周期は T = 2πr/v = 2πm/(eB)。x方向の初速度では軌跡は a の向きに曲がる。磁界と平行に放出すると力は 0 なので等速直線運動になる。",null],["13",3,[18,19],"図1は vi > E の区間だけ入力波形が現れ、vi < E では vo = E に固定される下側クリッピングである。各回路についてダイオードを導通時 0 V・遮断時 0 A として導通条件を vi と E で比べる。直列形では導通時に vo = vi、遮断時に負荷側が E に保たれるか、並列形では導通時に vo = E になるかを追うと、この波形になるのは (a) と (d) の組合せになる。",null],["14",5,[20],"各単位を基本関係式から換算して照合する。F: Q = CV より C/V、W: P = W/t より J/s、S: コンダクタンスは抵抗の逆数より A/V、T: 磁束密度 B = Φ/S より Wb/m^2、はいずれも正しい。Wb はファラデーの法則 e = dΦ/dt より Φ の単位は V・s であって V/s ではない。よって誤っているのは Wb と V/s の組合せである。",null],["15a",4,[21],"S1を閉じた回路は Eb と Ec の2電源と R1 の閉路になる。R1 にかかる電圧は Eb - Ec のフェーザ差で、実効値が等しく位相が 2π/3 ずれる2ベクトルの差の大きさは √3 倍、すなわち |Eb-Ec| = √3×100 ≒ 173 V になる。よって I1 = 173/R1 = 173/10 ≒ 17.3 A。線間電圧の大きさが √3×相電圧になることを使うのが要点。",null],["15b",4,[21],"S2を閉じた回路は Ea、Eb、Ec と R2 が入る閉路としてフェーザで電圧を合成する。各起電力は大きさ 100 V、位相が 2π/3 ずつずれるので、接続の向きをそろえて和を取ると R2 にかかる電圧の大きさは 200 V になる。電流は 200/20 = 10 A、消費電力は P = I^2 R2 = 10^2×20 = 2000 W（P = V^2/R で計算してもよい）。",null],["16a",3,[22,23],"ベース電流を無視できるのでベース電圧は分圧で決まる。VB = VCC × R2/(R1+R2) = 10×82/(18+82) = 8.2 V。エミッタ電圧は VE = VB - VBE = 8.2-0.7 = 7.5 V。エミッタ電流を 1 mA にしたいので RE = VE/IE = 7.5 V / 1 mA = 7.5 kΩ と求まる。分圧→VBEを引く→オームの法則、の順に進める。",null],["16b",2,[22,23],"交流等価回路でベース側から見たインピーダンスは hie + (1+hfe)RE。hie = 2.5 kΩ、hfe = 100、RE = 7.5 kΩ より 2.5 + 101×7.5 ≒ 760 kΩ。入力インピーダンスはこれとバイアス抵抗の並列 R1R2/(R1+R2) = 18×82/100 ≒ 14.8 kΩ との並列合成なので、小さい側にほぼ決まり約 15 kΩ になる。",null],["17a",3,[24,25],"誘電体と空気の境界で電束密度 D が連続することから ε0 E_air = ε0 εr E_diel、すなわち E_diel = E_air/4 を使う。V0 = E_diel×4d + E_air×d = 2 E_air d より E_air = V0/(2d)、誘電体中の電位降下は E_diel×4d = V0/2。したがって電位は x=4d で V0/2 まで緩やかに下がり、空気層で急に 0 まで下がる折れ線のグラフを選ぶ。",null],["17b",3,[24,25],"問(a)と同じ関係 V0 = E_air d (1 + 4/εr) を使う（D の連続性から E_diel = E_air/εr）。V0 = 10 kV、d = 1 mm、E_air = 2.5 kV/mm を代入すると 10 = 2.5×1×(1+4/εr) より 1+4/εr = 4、4/εr = 3 となり εr = 4/3 ≒ 1.33 が得られる。単位は kV と mm でそろえて計算するのが要点。",null],["18a",5,[26],"電圧計は内部抵抗 Rv が R と並列になるので、指示値は定電流 I を並列合成抵抗に流した電圧になる。測定I: 101.0 = I × (R×15000/(R+15000))、測定II: 99.00 = I × (R×10000/(R+10000))。2式の比を取ると I が消え、101/99 = 1.5×(R+10000)/(R+15000) という R だけの式になり、これを解くと R ≒ 632 Ω が得られる。",null],["18b",2,[26],"R ≒ 632 Ω を使って測定Iに戻る。150 V端子（内部抵抗 15 kΩ）との並列合成抵抗は R×15000/(R+15000) ≒ 606 Ω。定電流源の電流 I はこの合成抵抗の両端電圧が指示値 101.0 V になる電流なので、オームの法則より I = 101.0/606 ≒ 0.17 A。測定II（99.00 V、10 kΩとの合成約 595 Ω）で検算しても同じ値になる。",null]],"20170903":[["1",2,[4],"電気力線の基本性質を1つずつ照合する。電気力線は正の電荷から出て負の電荷へ入り、途中で分岐・交差せず、その密度が電界の強さを、接線の向きが電界の向きを表し、同じ向きの線同士は反発し合う。(2)は出る側と入る側が逆になっているので、これが誤った記述になる。",null],["2",2,[5],"C = εS/d、V = Ed、Q = CV、W = (1/2)CV^2 を使う。電界 E が共通なので、間隔 d の A・B の電圧は Ed、間隔 2d の C は 2Ed。容量比 A:B:C = 1:2:1/2 から接続前の電荷とエネルギーの総和を求める。電源を外した後の並列接続では電荷の総和が保存され、合成容量で共通電圧が決まる。再度 W = (1/2)CV^2 の総和を計算し、接続前で割ると約0.91倍になる。",null],["3",2,[6],"直列接続の合成インダクタンスは、磁束が強め合う向きでは L1+L2+2M、弱め合う向きでは L1+L2-2M になる点に注目する。図1と図2はこの和と差に当たり、L1 = L2 = L なので 2L+2M = 2.0 H、2L-2M = 1.2 H と立式できる。2式を足すと 4L = 3.2 より L = 0.8 H、引くと 4M = 0.8 より M = 0.2 H が得られる。",null],["4",5,[7],"BH曲線は横軸が磁界の強さ H [A/m]、縦軸が磁束密度 B [T] の図として読む。縦軸との交点 a は H = 0 でも残る磁気、すなわち残留磁気の大きさ、横軸との交点 b は保磁力を表す。交流で1周期たどる際のヒステリシス損はループの面積に比例する。永久磁石には残留磁気と保磁力がともに大きい材料が適するので、組合せは(5)になる。",null],["5",3,[8],"まず同電位の点を整理する。図の左右の縦線は電源の下側の線と同電位であり、上の 5 Ω は両端が同電位どうしを結ぶため、電流の計算からは外して考えられる。20 Ω を通る電流は、中央の節点から左右の 10 Ω を並列に通る経路へ流れるので、合成抵抗は 20 + (10×10)/(10+10) = 25 Ω。よって I = E/R = 25/25 = 1.0 A となる。",null],["6",5,[9],"直流の定常状態ではコンデンサは開放、コイルは短絡（抵抗分のみ）として扱う。電流は E から L1・R1・L2・R2 の直列路を流れ、I = E/(R1+R2) = 100/50 = 2 A。C1 の電圧は R1 部分の電圧 40 V、C2 の電圧は R2 部分の電圧 60 V。あとは W = (1/2)LI^2 と W = (1/2)CV^2 を4素子分計算して合計すると約1.52 J になる。",null],["7",1,[10],"右側から順に合成する。(1+1) Ω と 2 Ω の並列が 1 Ω、その 1 Ω と直列の 1 Ω と 2 Ω の並列が 1 Ω となり、R1 = 1 Ω と合わせて全抵抗は 2 Ω、I = 12/2 = 6 A で 4 A より大きい。R1 の通常の電流は下から上向きなので、電子の流れは逆の上から下。電力量の比は時間で約分でき、I^2×R1/(E×I) = 36/72 = 0.5。放熱量は周囲との温度差にほぼ比例する。以上から(1)となる。",null],["8",5,[11],"並列抵抗の合成値を Rp とすると、全インピーダンスの大きさは |Z| = E/I = 100/20 = 5 Ω。Z = Rp + j4 なので Rp = √(5^2 - 4^2) = 3 Ω。一方、R1 と R2 は同じ電圧がかかり、電流比 I1:I2 = 1:3 から抵抗比は逆比で R1:R2 = 3:1。Rp = (R1×R2)/(R1+R2) = 3 Ω と連立させると R2 = 4 Ω、R1 = 12 Ω が得られる。","https://denken.joho.info/riron/h29-riron-kakomon-kaisetsu/"],["9",3,[12],"ひずみ波は周波数成分ごとに分けて考える。各成分は直交するので、実効値は I = √[(6/√2)^2 + (2/√2)^2] = √20 A のように2乗和の平方根で求める。平均電力は P = R×I^2 = 5×20 = 100 W。成分ごとに R×(最大値/√2)^2 を計算して足し合わせても同じ結果になる点が要点である。","https://shirasusolo.net/dennkenn/theoretical-subjects/post-24163/"],["10",1,[13],"コイルの電流は急には変わらない点が鍵である。閉じた瞬間はコイル電流が 0 A のままなのでコイルは開放とみなせ、電流は R1 と R2 の直列路だけを流れ、R1 の電流は E/(R1+R2)。定常状態ではコイルが短絡となり R2 の両端電圧は 0 V になるため、R1 の電流は E/R1 だけになる。この組合せが(1)である。","https://denken.joho.info/riron/h29-riron-kakomon-kaisetsu/"],["11",2,[14],"pn接合の性質によるものかどうかを1つずつ切り分ける。整流作用は pn接合の順・逆方向特性そのもので、太陽電池は接合部での光起電力、発光ダイオードは順方向注入時の再結合発光を利用する。一方、ホール効果は磁界中のキャリヤの偏り、表皮効果は導体内の電流分布、圧電効果は結晶のひずみ、超伝導は別現象であり pn接合によるものではない。よって全て正しい組合せは(2)である。",null],["12",5,[15],"放電の流れに沿って埋める。石英ガラス管の両端にあるのは磁極ではなく電極、封入ガスは酸素や窒素ではなく希ガスである。電子は陰極から出て電界で加速され、希ガス原子をイオン化し、生じた正イオンが陰極に衝突してさらに電子をたたき出すことで放電が持続する。管内面に蛍光物質を塗って紫外線を可視光に変えるようにしたものが蛍光ランプなので、組合せは(5)になる。",null],["13",3,[16,17],"まず直流負荷線の切片から電源電圧を読む。負荷線は VCE 軸と 9 V、IC 軸と 3 mA で交わるので VCC = 9 V。次に VCE = 4.5 V の縦線と負荷線の交点（動作点）を探すと、その点は IB = 6 μA の特性曲線上にあり、IC は約1.5 mA である。固定バイアスでは RB = (VCC - VBE)/IB で、VBE を無視できるので RB = 9/(6×10^-6) = 1.5×10^6 Ω = 1.5 MΩ となる。",null],["14",5,[18],"有効数字の規則で各式を検算する。加減算は小数位の粗い方に合わせるので (1) は 2.7 V が正しく、乗除算は有効桁数の少ない方に合わせるので (2) は 0.56 Ω 程度が正しい。(3) は Q = It で 1.4×3.9×10^-3 = 5.5×10^-3 C となり指数が違う。(4) は単位を A にそろえる必要がある。(5) は W = (1/2)CV^2 = 0.5×2.4×0.5×0.5 = 0.3 J で、単位・桁数ともに正しい。",null],["15a",3,[19],"交流ブリッジの平衡条件は「対向する辺のインピーダンスの積が等しい」ことである。まず R1 と C1 の並列部のインピーダンスを求めると、Z1 = (R1×1/(jωC1))/(R1 + 1/(jωC1)) = R1/(1 + jωC1R1) となる。この辺と未知の Z が対向し、他の2辺が R2 と R3 なので、平衡条件は Z1×Z = R2R3、すなわち空欄には R1/(1 + jωC1R1) が入り、(3)となる。",null],["15b",4,[19],"(a) の平衡式を Z について解くのが出発点である。Z = R2R3/Z1 = (R2R3/R1)×(1 + jωC1R1) = R2R3/R1 + jωC1R2R3 と整理できる。Z = R + jX と置くと、実部 R = R2R3/R1 は正の値、虚部 X = ωC1R2R3 も ω・C1・抵抗がいずれも正なので正の値になる。したがって測定できる範囲は R > 0、X > 0 で、(4)が正しい。",null],["16a",3,[20,21],"平衡三相なので一相分で計算する。Y結線の相電圧は V/√3 = 200/√3 V、XL = 2πfL = 2π×50×0.005 = 約1.57 Ω、1相のインピーダンスの大きさは √(R^2 + XL^2) = 約5.24 Ω。相電流は約22 A となり、有効電力は P = 3×I^2×R = 約7.28×10^3 W、力率は cosθ = R/|Z| = 5/5.24 = 約0.95。よって組合せは(3)である。","https://denken.joho.info/riron/h29-riron-kakomon-kaisetsu/"],["16b",4,[20,21],"力率1の条件は、全体の無効分が0になることとして立てる。Δ結線のコンデンサは Y 換算すると1相当たり 3C になる点が要点である。Y負荷1相のアドミタンス 1/(R + jωL) の虚部（遅れ分）の大きさは ωL/(R^2 + ω^2L^2) で、これをコンデンサ側の進み分 ω×3C と等置すると、3ωC = ωL/(R^2 + ω^2L^2)、すなわち C = L/[3(R^2 + ω^2L^2)] となり、(4)が得られる。","https://denken.joho.info/riron/h29-riron-kakomon-kaisetsu/"],["17a",2,[22,23],"断面積が同じで漏れ磁束がない直列磁気回路では、磁束 Φ が共通なので磁束密度 B = Φ/S も全区間で同じになる。H = B/μ だから、H は透磁率に反比例し、空隙では H = H0、鉄心1では H/H0 = 1/μr1 = 1/2000、鉄心2では 1/μr2 = 1/1000 の段差状になる。x = 0 から時計回りに鉄心1（200 mm）、空隙、鉄心2（98 mm）、空隙の順に区間を並べ、鉄心2の段が鉄心1より高い図を選ぶと(2)になる。",null],["17b",2,[22,23],"アンペアの周回積分の式 NI = ΣHl を磁路全体に適用する。空隙は2か所あるのでその項は H0×2δ、鉄心部は (a) の比を使って H1 = H0/2000、H2 = H0/1000 と置ける。NI = H0×(l1/2000 + l2/1000 + 2δ) に H0 = 2×10^4 A/m、I = 1 A、各長さを m 単位で代入すると、括弧内は約2.198×10^-3 m となり、N = 約44が得られる。これ以上で条件を満たすので最小巻数は44である。",null],["18a",4,[24,25],"図1は非反転増幅回路である。理想オペアンプでは反転入力端子の電圧が vi と等しくなる（イマジナルショート）ことを使い、出力は R と αR による分圧の逆の関係から求める。電圧増幅度は vo/vi = 1 + αR/R = 1 + α となる。これを 3 にするには 1 + α = 3、すなわち α = 2 であり、(4)が正しい。",null],["18b",2,[24,25],"図2は直列RCと並列RCからなるウイーン形の帰還回路で、発振周波数は帰還回路の位相が0になる条件から決まる。2組の R と C が等しい場合、その条件は ω = 1/(CR)、すなわち f = 1/(2πCR) となる。R = 5 kΩ、C = 0.1 μF を代入すると f = 1/(2π×5×10^3×0.1×10^-6) = 約318 Hz = 約0.3 kHz となり、(2)が最も近い。",null]],"20160904":[["1",4,[4,5],"点電荷の電位 V = Q/(4π ε0 r) を重ね合わせる。Aからの距離を r1、Bからの距離を r2 とすると V = 0 の条件は 2/r1 - 1/r2 = 0、すなわち r1 = 2 r2 である。距離の比が一定の点の軌跡は円（アポロニウスの円）となり、x軸上では原点を通る。原点を通り B を囲む円の図を選ぶ。",null],["2",4,[6],"端効果を無視した平行板間は一様電界で、E = V/d と場所によらず一定であり、電位は距離に対して直線的に変化する。等電位面は電界と直交するので極板に平行、電気力線は極板に垂直になる。よって b、c、d が正しく、電位が反比例するとした a は誤りで、組合せは b, c, d である。","https://shirasusolo.net/dennkenn/kakomon/kakomon-riron-10/"],["3",2,[7],"ビオ・サバールの法則 dH = I dl sinθ/(4π r^2) を使う。直線部分はその延長線が点 P を通るため sinθ = 0 で寄与しない。半円部分は θ = 90 度で距離が常に r なので、長さ πr について積分すると H = I × πr/(4π r^2) = I/(4r) となる。",null],["4",2,[8],"鉄は透磁率が大きく磁気抵抗が小さいので、磁束は空気中より鉄中を通りやすい経路を選ぶ。中空球では磁束が球殻の鉄中へ回り込み、内部空間へ入る磁束は少なくなり、点 A の磁束密度は極めて低くなる。このように強磁性体で内部を磁界から守る作用を磁気遮へいという。",null],["5",2,[9],"同一電池 4 個の並列では起電力は E = 9 V のままで、合成内部抵抗は r/4 = 0.1/4 = 0.025 Ω になる。負荷電流は I = E/(R + r/4) = 9/(0.5 + 0.025) = 約 17.1 A で、負荷の消費電力は P = I^2 R = 約 17.1^2 × 0.5 = 約 147 W となる。",null],["6",1,[10],"右端から合成する。150 + 200 = 350 Ω と 100 Ω の並列は約 77.8 Ω で、これに 150 Ω を加えた右側は約 227.8 Ω になる。分流の考え方を 2 か所の分岐に順に適用すると、I2/I1 は 200/(200 + 227.8) × 100/(100 + 350) = 約 0.10 となり、E の値は比には影響しない。","https://denken.joho.info/riron/h28-riron-kakomon-kaisetsu/"],["7",3,[11],"並列の 2 個は合成容量 2 μF で、これと直列の 1 μF が同じ電荷 Q をもつ。Q = CV より各部の電圧は容量に反比例し、直列 1 個の電圧は並列部の 2 倍になる。最も大きな電圧がかかる直列側を 500 V にすると並列部は 250 V で、全電圧 Vm = 500 + 250 = 750 V が上限となる。",null],["8",5,[12],"各法則の比例関係と指の対応を 1 つずつ確認する。オームの法則は I が V に比例、クーロンの法則は電荷の積に比例し距離の 2 乗に反比例、ジュールの法則は熱量が I^2 と R に比例、フレミング右手は親指が運動・人さし指が磁界の向きである。これらと異なる記述を除くと、磁束変化を妨げる向きとするレンツの法則の記述が残る。",null],["9",5,[13],"全体のインピーダンスを Z = R + jωL1 + jωL2/(1 - ω^2 L2 C) と書く。並列共振は分母が 0 の条件 1 - ω2^2 L2 C = 0 から ω2 = 1/√(L2 C) = 2.5×10^4 rad/s。直列共振は虚部が 0 の条件から ω1 = √((L1 + L2)/(L1 L2 C)) = 約 3.1×10^4 rad/s となる。","https://denken.joho.info/riron/h28-riron-kakomon-kaisetsu/"],["10",5,[14],"放電では時定数 τ = CR で、vC = E exp(-t/τ) と減衰する。τ が大きいほど変化は緩やかで、t = τ では exp(-1) = 約 0.368 倍になる。放電電流は充電時と逆向きなので抵抗電圧の極性も逆になる。一方、切換え直後の電流は i = -E/R で C にはよらないため、C に関係するとした記述が誤りである。","https://denken.joho.info/riron/h28-riron-kakomon-kaisetsu/"],["11",2,[15],"真性半導体は熱や光で電子・正孔対が増えると導電率が上がる、すなわち抵抗率は温度上昇とともに下がる負の温度係数をもつ点が金属と異なる。価電子 3 個のホウ素を加えると正孔が多数の p 形、n 形では自由電子が多数、不純物半導体の導電率は真性より大きく金属より小さい、電流の向きは正孔の移動方向と同じ、という他記述と照らす。",null],["12",2,[16],"本文の I = vq/Δl を F = BIΔl sinθ へ代入すると Δl が消えて F = qvB sinθ が得られ、向きは電流の受ける力と同じフレミングの左手の法則で決める。電子は負電荷なので電流と逆向きに動き、鉛直下向きの B 中を水平に進むと前方に対して右向きの力を受け、力は常に向きと直交するため速さ一定の円運動になる。",null],["13",3,[17],"電圧利得 40 dB は倍率で 10^(40/20) = 100 倍である。等価回路では vo = hfe ib × RL'、vi = hie ib なので利得は hfe RL'/hie = 100。これに hfe = 100、RL' = 1 kΩ を入れると hie = 1 kΩ が得られ、ib = vi/hie = 10 mV/1 kΩ = 10 μA となる。",null],["14",2,[18],"ディジタル計器の基本を確認する。A-D 変換には二重積分形が使われること、量子化は連続量を段階値で近似すること、数字表示は読み取り間違いが少ないこと、オートレンジは値が不明なときに便利なことはいずれも成り立つ。一方、ディジタルオシロスコープは波形を記憶できるため周期性のない信号も測定でき、その記述が誤りである。",null],["15a",1,[19],"断線前は Δ 負荷を Y 変換して 1 相 r/3 Ω とし、線路の r と合わせると相電流は V/(4r) になる。断線後は c-a 間の単相回路として、Δ 部を r と 2r の並列に整理すると全抵抗は 8r/3 Ω、全電流は 3V/(8r) で、図の枝はその 1/3 を分流するので V/(8r)、すなわち断線前の 0.50 倍になる。","https://denken.joho.info/riron/h28-riron-kakomon-kaisetsu/"],["15b",3,[19],"断線した b 相側の抵抗には電流が流れず電圧降下がないため、×印の負荷側の電位は Δ 部の b 頂点の電位、すなわち a-c 間の中点電位に等しい。電源側の電位は b 端子の電位そのもので、両者の差は一辺 V の正三角形の高さにあたる。よって電圧は (√3/2) V = 約 0.87 V となる。","https://denken.joho.info/riron/h28-riron-kakomon-kaisetsu/"],["16a",2,[20,21],"電圧降下法の測定値は R = V/I で求める。有効数字 4 桁で R = 50.00/1.600 = 31.25 Ω となる。絶対誤差は測定値と真の値の差の大きさなので、|31.25 - 31.21| = 0.04 Ω である。計器の内部抵抗の影響は無視できるとされている点にも注意する。",null],["16b",3,[20,21],"(a) で得た絶対誤差 0.04 Ω を使う。百分率誤差は絶対誤差を真の値で割り、100 倍したもので、0.04/31.21 × 100 = 約 0.128 %、すなわち約 0.13 % となる。真の値で割るのか測定値で割るのかを取り違えないことが要点である。",null],["17a",3,[22,23],"平行板コンデンサは C = εA/d を使う。x = d のとき左は C1 = εA1/d = 約 8.85×10^-12 F、右は面積が 10 倍で C2 = 約 8.85×10^-11 F、並列なので合計は約 9.74×10^-11 F になる。合計電荷は Q = CV0 = 9.74×10^-11 × 1000 = 約 9.7×10^-8 C である。",null],["17b",2,[22,23],"スイッチを開いた後は合計電荷 Q が保存され、2 つのコンデンサは並列のまま共通電圧をもつ。x = 3.0×10^-3 m では右の容量が C = εA2/x = 約 2.95×10^-11 F に減り、合計は約 3.84×10^-11 F になる。共通電圧 V = Q/C = 約 9.7×10^-8/3.84×10^-11 = 約 2.5×10^3 V で、これが左側の破壊電圧である。",null],["18a",2,[24,25],"変調波の包絡線から最大振幅 Amax = 3a/2、最小振幅 Amin = a/2 を読む。搬送波振幅は (Amax + Amin)/2 = a、信号波振幅は (Amax - Amin)/2 = a/2 と表せるので、変調度 m = 信号波振幅/搬送波振幅 = (a/2)/a = 0.5 となる。",null],["18b",2,[24,25],"直線検波では出力に信号波成分が現れ、搬送波成分が取り除かれることが求められる。C と R の並列合成インピーダンスは、周波数の低い信号波に対しては C のリアクタンス 1/(ωC) が大きくほぼ R となり、周波数の高い搬送波に対しては十分小さくなければならない。よって信号波はあり、搬送波はなくなる、小さく、の組合せになる。",null]],"20150906":[["1",2,[4],"C = εS/d、Q = CV、E = V/d を使う。Q一定でdを大きくするとCは減り、V = Q/C は増える。一方 E = V/d = Q/(εS) となりdに依存しないのでEは変わらない。したがって「Eは上昇する」が誤り。またV一定ならE = V/d は減り、Q = CV は減る。",null],["2",2,[5],"平行平板では C = ε0 A/l。電界は E = V/l、V = Q/C より E = Q/(ε0 A) でlに無関係。エネルギーは W = Q^2/(2C) = Q^2 l/(2ε0 A)。電源を外したのでQ一定で、lを増やすとWが増える、つまり外力が仕事をする関係から引力が働く、と判断する。",null],["3",1,[6],"強磁性体は比透磁率が1より非常に大きい。(イ)は μ = B/H が最大となる点を図から読む。曲線の急な部分、例えば H = 200 A/m で B ≒ 1.5 T と読めば μmax ≒ 1.5/200 = 7.5×10^-3 H/m。(ウ)は μr = μmax/μ0 = 7.5×10^-3/(4π×10^-7) ≒ 6.0×10^3。点P以降Bがほぼ一定になる現象は磁気飽和である。",null],["4",5,[7],"右側から順に解くのが要点。各60Ωの電圧降下は両側の電位差で求める。右端は降下15-10=5Vで電流5/60 A、よって R3 = 10/(5/60) = 120Ω。中段は降下30-15=15Vで電流0.25A、R2の電流は0.25-5/60となり R2 = 90Ω。左段は降下90-30=60Vで電流1A、R1の電流は1-0.25=0.75Aとなり R1 = 30/0.75 = 40Ω。","https://denken.joho.info/riron/h27-riron-kakomon-kaisetsu/"],["5",5,[8,9],"ファラデーの法則 e = -dΦ/dt で考える。頂点Pが境界を通過した後、磁界内に入る三角形の面積は時間の2次式で増え、Φの増加率は時間に比例して大きくなる。符号はレンツの法則と図の正方向の定義から負になる。よって e(t) は時刻Tから0 → -Bud へ直線的に変化し、辺QRが入り切る T+w/u で0に戻る波形を選ぶ。",null],["6",2,[10],"まず E/I = 100/30 Ω が開閉どちらでも合成抵抗になる。Sを閉じるとR1とR2が並列になり、電流は抵抗に反比例して10Aと20Aに分かれ、両端電圧は80V、残りの20VがR3とR4の並列部にかかる。Sを開いたときも各部の電流配分が変わらない条件（ブリッジ平衡 R1/R2 = R3/R4 の関係）から R3 = 2Ω、R4 = 1.0Ω が得られる。","https://denken.joho.info/riron/h27-riron-kakomon-kaisetsu/"],["7",4,[11],"各記述を公式と比べる。(4)が誤りで、並列抵抗の合成は 1/R = 1/R1 + 1/R2、つまり合成抵抗の逆数が逆数の和であり、合成抵抗そのものが逆数の和ではない。他は正しく、直流定常ではコンデンサは開放（電流ゼロ）、理想コイルは短絡（電圧ゼロ）、抵抗は R = ρl/S、並列コンデンサは C = C1 + C2 である。",null],["8",1,[12],"有効電力は抵抗でのみ消費されるので P = R I^2 で求める。直列回路なので抵抗を流れる電流も回路電流と同じ5Aである。P = 10×5^2 = 250 W。リアクタンスXの値は不要で、力率を別途求める必要もない点が要点。","https://denken.joho.info/riron/h27-riron-kakomon-kaisetsu/"],["9",1,[13],"容量性分圧では Xc = 1/(ωC)、つまり電圧は容量に反比例して分担される点を使う。C3とC4の直列は90μF、これとC2=900μFの並列は990μFで、C1=10μFと直列になる。下側への分圧比は (1/990)/(1/10+1/990) = 1/100。さらにC4への分圧比は (1/900)/(1/100+1/900) = 1/10。両者の積は1/1000になる。",null],["10",2,[14,15],"初期値と定常値から波形を決める。RL回路はコイル電流が急変できないので、i は0から E/R へ指数的に増加し、vr = Ri も同形、vl = E - vr は E から0へ減衰する。RC回路は初期電荷ゼロなので、i は E/R から0へ減衰し、vr も同形、vc は0から E へ増加する。この組合せを選ぶ。","https://denken.joho.info/riron/h27-riron-kakomon-kaisetsu/"],["11",4,[16,17],"半導体レーザの基本用語を当てはめる。p形層とn形層に挟まれた発光する層は活性層である。図で+電極がp形側なので流すのは順電流で、活性層で自由電子が正孔と再結合して発光する。反射鏡間に閉じ込められた光で同じ波長の光が多量に生じるのは誘導放出によるもので、この3つの組合せを選ぶ。",null],["12",5,[18,19],"x方向の運動方程式から解く。加速度の大きさは a = eE/m、偏向板の通過時間は t = l/v なので、出口でのx方向速度は u = a t = elE/(mv)。通過後は直進し、偏向板中心から蛍光面までの距離がdなので、変位はほぼ X = (u/v) d = eldE/(mv^2) となる（l << d の近似を用いる）。",null],["13",1,[20],"コレクタ損失の定義が誤りである。コレクタ損失はコレクタ電流とコレクタ・エミッタ間電圧の積 Pc = Ic × Vce であり、コレクタ・ベース間電圧との積ではない。他の記述（損失が大きいと発熱で破壊のおそれ、A級の電源効率は50%以下、B級は無信号時に電流が流れず無駄が少ない、C級は高周波電力増幅に使用）は正しい。",null],["14",2,[21],"整流形計器は絶対値の平均に反応し、目盛は正弦波の波形率（約1.11）を掛けて実効値表示にしてある点を使う。図の波形は1周期20msのうち10msだけ8V、残りは0なので平均値は 8×(10/20) = 4.0 V。指示値は 1.11×4.0 ≒ 4.44 V。波形自体の実効値とは別物であることに注意する。",null],["15a",4,[22,23],"電位差計（零位法）の考え方を使う。実験Iより E0 がすべり抵抗全体30Ωに200mAを流している。実験IIで検流計が零のとき、Exの枝には電流が流れず、Ex は a-c間の電圧降下とつり合う。a-c間の抵抗は長さに比例して 30×(4.5/15) = 9Ωなので、Ex = 0.2×9 = 1.8 V となる。",null],["15b",5,[22,23],"図2では電池Exが、すべり抵抗のa-b全体（30Ω）と自身の内部抵抗rの直列回路に接続される。電流が50mAなので Ex = I(30 + r) の関係に (a) の Ex = 1.8 V を入れると、1.8 = 0.05×(30 + r)、30 + r = 36 より r = 6.0Ω。平衡時には電流が流れなかったExも、図2では内部抵抗で電圧降下が起きる点が要点。",null],["16a",5,[24,25],"コンデンサのΔ-Y変換は、インピーダンス 1/(jωC) で考えるため抵抗の場合と逆になる。等価条件は端子間容量を等しく置くことで確かめられる。Δでは端子間が 3 + (3×3)/(3+3) = 4.5μF、Yでは2辺の直列で C/2。これらが等しい条件 C/2 = 4.5 から C = 9.0μF、つまりYの各辺はΔの3倍の容量になる。",null],["16b",3,[24,25],"(a) の変換で b-c-d 間を各辺9μFのYに置き換える。a側からは、9μF（a-b間）とYのb側9μFの直列が4.5μF、18μF（a-c間）とYのc側9μFの直列が6μFとなり、この2つが並列で10.5μF。最後にYのd側9μFと直列になるので、C0 = (10.5×9)/(10.5+9) ≒ 4.8μF。直列は逆数の和、並列は和、の使い分けが要点。",null],["17a",2,[26,27],"平衡三相として1相分で考える。ω = 100π、XL = ωL = 100π×16×10^-3 ≒ 5Ω。線間電圧の実効値は 100√6/√2 = 100√3 V、Y負荷の相電圧はその1/√3で100V。相電流は 100/|5+j5|、力率は 5/|5+j5| = 1/√2。三相電力は P = 3×相電圧×相電流×力率 = 3 kW となる。","https://denken.joho.info/riron/h27-riron-kakomon-kaisetsu/"],["17b",2,[26,27],"コンデンサはΔ結線なので、Y換算すると1相当たり3Cが相電圧に並列に入る。相電圧を基準にすると、線電流 ia が線間電圧 ea より30°遅れるのは、相電流が相電圧と同相になる場合に対応する。つまりRL枝電流の遅れ無効分を、コンデンサの進み電流 ω(3C)×相電圧 がちょうど打ち消す条件からCを求め、C ≒ 1.1×10^-4 F が得られる。","https://denken.joho.info/riron/h27-riron-kakomon-kaisetsu/"],["18a",1,[28,29],"オペアンプの理想特性を順に当てはめる。増幅するのは2つの入力信号の差動成分である。入力インピーダンスが極めて大きいため、入力端子電流はほぼ零とみなしてよい。一方、出力インピーダンスは非常に小さいため、出力端子電圧は負荷による影響を受けにくい。この組合せが正解になる。",null],["18b",5,[28,29],"2段とも反転増幅回路で、利得は -Rf/R1。1段目は -100/20 = -5、2段目は -90/30 = -3、全体は (-5)×(-3) = 15倍になる。よって Vo = 0.5×15 = 7.5 V。電圧利得[dB]は Av = 20 log10 15 ≒ 20×1.176 ≒ 24 dB（log10 15 = log10 3 + log10 5、log10 5 = 1 - log10 2 = 0.699 を使う）。","https://kwglab.com/wp-content/uploads/opeamp1_202100403.pdf"]],"20140907":[["1",4,[4],"導体内は等電位で電界は零なので、電圧V0がかかるのは誘電体の部分だけ（厚さ d/2＋d/4＝3d/4）である。誘電体内の電界は一様だから E＝V0÷(3d/4)＝4V0/(3d)。導体の電位は、接地したBから誘電体 d/4 分だけ上がった値なので E×(d/4)＝V0/3 となり(4)。比誘電率2は電束密度には効くが、電圧が与えられた本問の電位配分には影響しない点が要点である。",null],["2",5,[5],"導体内の自由電子の移動で考える。負の帯電体Aを近づけると、Aに近い側cでは電子が遠ざけられて正電荷が現れ、反対側dには押し出された電子が集まって負電荷が現れる。導体でこのように両端に異符号の電荷が現れる現象を静電誘導という。よって(ア)正、(イ)負、(ウ)静電誘導の組合せ(5)。絶縁体で起こる誘電分極や、内部の電界を消す静電遮へいと区別する。",null],["3",5,[6],"磁気回路のオームの法則 Φ＝F/Rm、Rm＝l/(μS) で各記述を点検する。(1)〜(4)はこの式どおりで、Rmは断面積と透磁率に反比例し、単位は H^-1 である。(5)は対応関係が誤りで、起磁力Fは電気回路の起電力（電圧）に、磁束Φが電流に対応する。起磁力を電流に対応させた(5)が誤っている。",null],["4",1,[7],"無限直線電流の磁界 H＝I/(2πr)（rは導体からの距離）を使う。点(x,y)では、Ixによる磁界の大きさは Ix/(2π|y|)、Iyによる磁界は Iy/(2π|x|) で、向きはともにxy平面に垂直である。打ち消すには、向きが逆になる象限（xとyが同符号）で大きさが等しいことが必要で、Ix/|y|＝Iy/|x| より y＝(Ix/Iy)x。これが(1)である。",null],["5",3,[8],"定常状態では電流は流れず、点bにつながる3枚の極板は孤立しているので、その電荷の合計は初期値0のまま保存される。aを基準にbの電位をVと置き、各枝についてキルヒホッフの電圧則から各コンデンサの電圧をVと電源電圧（20V、10V）で表し、Q＝CV の符号付きの和＝0と置く。10、20、10μFを代入して解くと V＝2.5V となり(3)。抵抗の分圧のように考えないことが要点である。",null],["6",3,[9],"まず全体から逆算する。合成抵抗は E/I＝10V/10mA＝1kΩ。直列の100Ωが2個あるので並列部分は 1000−200＝800Ω、その電圧は 800Ω×10mA＝8V。I1＋I2＝10mA、I1/I2＝1/2 より I2＝20/3 mA。よって R2＝8V÷(20/3 mA)＝1.2kΩ で(3)。並列では電流比が抵抗の逆比になることも確認できる。",null],["7",5,[10],"並列部分 R2//R3＝10×15/(10＋15)＝6Ω、全抵抗は 5＋6＝11Ω、R1の電流は 2/11 A。P1＝I^2 R1＝(2/11)^2×5。一方、R3の電圧は並列部の電圧 (2/11)×6 V なので P3＝V^2/R3 で求める。両者の比 P1/P3 は約2.1となり(5)。電力は P＝I^2R＝V^2/R の使い分けが要点である。",null],["8",5,[11],"並列共振の問題として、アドミタンス Y＝1/(R＋jωL)＋jωC と書く。ω＝2π×50、ωLは約314Ω。電源電流 I＝|Y|V が最小になるのは、Yの虚部（サセプタンス）が0になるようにCを調整したときで、このときYは実部だけとなり電流は電圧と同相、すなわち力率は1になる。よって(5)。『虚部ゼロ＝力率1』が判断の軸である。",null],["9",5,[12],"直列共振周波数 f＝1/(2π√(LC)) を3通り比べる。回路Bは 2LC なので fB＝fA/√2。直列接続では Lは L＋2L＝3L、Cは直列合成で C/2 となり、LCの積は (3L)(C/2)＝1.5LC、fAB＝fA/√1.5。分母の√の大小を比べると fB＜fAB＜fA となり(5)。",null],["10",5,[13],"力率は cosθ＝R/Z＝P/S が正しい形である。(1)平均値 2Em/π、(2)周期 T＝2π/(100π)＝0.02s＝20ms、(3)リアクタンスの大小による位相の進み遅れ、(4)共振で Z＝R、はいずれも正しい。(5)は後半が誤りで、cosθ＝P/S であるべきところを S/P と逆にしている。よって誤りは(5)。",null],["11",4,[14,15],"RC過渡現象として、切り替えごとに最終値と時定数 CR を確認する。t1でS1を閉じると左側電源の向きに充電され、vは0からEへ指数関数的に近づく。十分経過した後の t2 でS2側に切り替えると、右側電源は逆向きに接続されているため、vはEから−Eへ同じ時定数で移っていく。0→E→−E と変化する波形が(4)である。",null],["12",4,[16],"各素子の動作原理で点検する。誤りは(4)で、定電圧（ツェナー）ダイオードが利用するのは順方向の特性ではなく、逆電圧を加えたときの降伏現象であり、逆電圧がほぼ一定に保たれる特性を使う。(1)逆バイアス時の少数キャリヤによる微小電流、(2)太陽電池、(3)発光ダイオード、(5)可変容量ダイオードの記述は原理どおりである。",null],["13",4,[17],"理想オペアンプの2条件、バーチャルショート（V−＝V＋）と入力電流ゼロを使う。V＋＝5Vより V−＝5V。入力抵抗20kΩを流れる電流は (5−3)/20k＝0.1mA で、この電流は入力端子に入らず全て帰還抵抗10kΩを流れる。よって Vout＝V−＋10k×0.1mA＝5＋1＝6V となり(4)。","https://denken-ou.com/rironh26-13/"],["14",2,[18],"電力計の指示は P＝V I cosφ（φは電圧コイルの電圧と電流コイルの電流の位相差）で決まる。負荷は抵抗だけの平衡Δ負荷で力率1、線電流は1.73A。ベクトル図を描くと、c相電流に対して c−a間電圧は30°ずれることが分かる。よって P＝200×1.73×cos30°≒300W となり(2)。三相全電力 √3×200×1.73＝600W の半分になる点も目安になる。",null],["15a",4,[19],"皮相電力 S＝VI＝300×12.5＝3750 VA をまず出す。電力の三角形 S^2＝P^2＋Q^2 より Q＝√(S^2−P^2)＝√(3750^2−2250^2)＝3000 var。負荷は誘導性なので遅れ無効電力3000 var で(4)。2250-3000-3750 は 3-4-5 の比になっており、素早く検算できる。",null],["15b",3,[19],"無効電力Qはコイル分だけが担う。コイルの電流 IL は Q＝E×IL より 3000/300＝10A。よって X＝E/IL＝300/10＝30Ω。または Q＝E^2/X を X について解いても同じく30Ωとなり(3)。抵抗は R＝E^2/P＝40Ω と出るが、本問では不要である。",null],["16a",1,[20,21],"平衡三相は一相分で計算する。相電圧は線間電圧/√3＝200/√3 V。抵抗とコイルは並列なので、P＝3×V^2/R＝3×(200/√3)^2/1＝40kW、Q＝3×V^2/X＝3×(200/√3)^2÷(4/3)＝30kvar。組合せは(1)。線間電圧をそのまま相電圧として使わないことが要点である。","https://denken-ou.com/rironh26-16/"],["16b",1,[20,21],"コイルを2/3Ωに変えると無効電力が増えるので、増えた分をコンデンサの進み無効電力で補い、全体のQを図1と同じ30kvarに保つ。新しいコイルの Q は 3×(200/√3)^2÷(2/3)＝60kvar だから、コンデンサ全体で Qc＝30kvar が必要。Δ結線では Qc＝3×(線間電圧)^2×ωC、ω＝2π×50 を代入して解くと C≒800μF となり(1)。","https://denken-ou.com/rironh26-16/"],["17a",1,[22,23],"異符号電荷の引力はクーロンの法則 F＝qAqB/(4πε0 r^2) で、Bには上向き（Aの向き）に働く。下向きの重力は mB g。初速度ゼロのBが上昇を始める条件は上向きの力が勝つこと、すなわち qAqB/(4πε0 r^2)＞mB g で(1)。力の式は r^2 に反比例し、位置エネルギーの式（rに反比例）と混同しないこと。",null],["17b",2,[22,23],"エネルギー保存で考える。引力の位置エネルギーは U＝−qAqB/(4πε0 r)（無限遠で0）。Bが無限遠まで逃げ切らず途中で引き返せるのは全エネルギーが負のとき、つまり初めの運動エネルギー (1/2)mB vB^2 が |U| 未満のときである。よって (1/2)mB vB^2＜qAqB/(4πε0 r) となり(2)。",null],["18a",4,[24,25],"降圧チョッパ（スイッチング電源）の各部の働きで点検する。誤りは(4)で、リプルを抑えたまま L や C を小さくするにはスイッチング周期を短く（周波数を高く）するのが原則であり、周期を長くすると電流・電圧の変動幅はむしろ大きくなる。(1)Lのエネルギーの出し入れ、(2)ダイオードの還流、(3)Cの平滑、(5)トランジスタによるスイッチ実現は正しい。",null],["18b",2,[24,25],"コイルの電圧は v＝L dI/dt で決まる。オン期間はコイルに E−Vo がかかるので ΔI1＝(E−Vo)TON/L。オフ期間はダイオード還流でコイル電圧が −Vo となり ΔI2＝Vo TOFF/L。定常では ΔI1＝ΔI2 だから (E−Vo)TON＝Vo TOFF を解いて Vo＝E×TON/(TON＋TOFF)。組合せは(2)である。",null]],"20130901":[["1",1,[4],"電圧が一定に保たれている点が要点。電界は E = V/d で極板間隔と電圧だけで決まり、電位分布も同様に εr によらない。一方、静電容量は C = ε0 εr S/d、電荷は Q = CV、蓄積エネルギーは W = (1/2)CV^2 で、いずれも C を通じて εr に依存する。したがって εr に依存しないはずの a、b が誤った記述で、組合せは(1)。",null],["2",3,[5],"クーロンの法則 F = (1/(4πε0))・Q1Q2/r^2 を各電荷に適用し、合力が0になる条件を立てる。Bに働く力の釣合いからは QA と QC の大きさが等しいこと、Aに働く力の釣合い（Bは距離 r、Cは距離 2r で力は1/4）からは QB = -QC/4 の関係が得られる。符号まで含めて解くと QB = -1×10^-6 C、QC = 4×10^-6 C となり、Cに働く力も同時に0になる。よって(3)。",null],["3",3,[6],"各記述を公式と照らして判定する。(3)が誤りで、2本の平行導体間に働く力は単位長さ当たり F = μ0 I1 I2/(2πd) と導体間距離 d に反比例し、距離の2乗には反比例しない（反対向きの電流では反発力になる）。他は、ソレノイド内部の磁界 H = NI、電磁力 F = BIl の比例関係、フレミング左手の法則で親指が力の向き、磁気回路と電気回路の対応、いずれも正しい。よって(3)。",null],["4",2,[7],"直線導体 A の作る磁束密度は B = μ0 IA/(2πx)（xは A からの距離）。ループ B の上下の辺に働く力は互いに打ち消し合い、左右の辺だけが残る。A に近い辺（距離 d）は電流が逆向きで反発力 μ0 IA IB a/(2πd)、遠い辺（距離 d+a）は同方向で吸引力 μ0 IA IB a/(2π(d+a))。その差は μ0 IA IB a^2/(2πd(a+d)) で、反発側が大きいため +x 方向の力になる。よって(2)。",null],["5",5,[8],"合成抵抗で考える。回路全体の抵抗は V/I で、並列合成抵抗は和分の積 RR_x/(R+R_x)。両者を等しいと置いて RR_x/(R+R_x) = V/I とし、R_x について解くと R_x = VR/(IR - V) が得られる。分流の式 I = V/R + V/R_x から変形しても同じ結果になる。よって(5)。","https://denken.joho.info/riron/h25-riron-kakomon-kaisetsu/"],["6",1,[9],"節点方程式（キルヒホッフの電流則）で R の両端の電圧を求めるのが要点。下側の線を基準に左右の節点電圧を VA、VB と置くと、6VA - 4VB = 60、-6VA + 8VB = 80 となり、VA = 33.3 V、VB = 35 V が得られる。R = 10 Ω を流れる電流は (VA - VB)/10 = -0.167 A（負号は想定と逆向き）、消費電力は P = I^2 R = 0.167^2 × 10 ≒ 0.28 W。よって(1)。",null],["7",3,[10],"まず50 Hz の条件から容量性リアクタンスを逆算する。|Z| = V/I = 100/20 = 5 Ω、R = 4 Ω なので X_C = √(5^2 - 4^2) = 3 Ω。X_C = 1/(2πfC) は周波数に反比例するから、60 Hz では X_C = 3 × 50/60 = 2.5 Ω になる。新しいインピーダンスは √(4^2 + 2.5^2) = 4.72 Ω で、電流は I = 100/4.72 ≒ 21.2 A。よって(3)。",null],["8",2,[11],"等電位になる点を見抜くのが要点。中央の横方向の導線と縦の導線により、40 Ω の下端、上辺の 10 Ω の右端、50 Ω の上端はいずれも電源の負側と同電位になり、右側の部分には電流が流れない。実質的に働くのは 5 Ω と、互いに並列になった 40 Ω と上辺の 10 Ω だけである。合成抵抗は 5 + (40×10)/(40+10) = 13 Ω となり、I = 5/13 ≒ 0.38 ≒ 0.4 A。よって(2)。",null],["9",5,[12,13],"並列回路なので合成電流は I = {1/R + j(ωC - 1/(ωL))}V と書ける。条件 ωL = 2/(ωC) より ωC = 2/(ωL) を代入すると虚部は +1/(ωL) になる。さらに R >> ωL より 1/R は 1/(ωL) に比べて無視でき、I ≒ jV/(ωL)、すなわち電流は電圧より約90°進む。ベクトル図はウ、時間波形は電流が電圧より先に最大値に達するカの組合せで(5)。","https://denken.joho.info/riron/h25-riron-kakomon-kaisetsu/"],["10",4,[14],"抵抗電圧は V_R = RV/√(R^2 + (2πfL - 1/(2πfC))^2) と表せる。R > 0、V ≠ 0 のため V_R = 0 になるのは分母が無限大になるときだけである。f = 0 では容量性リアクタンス 1/(2πfC) が無限大、f → ∞ では誘導性リアクタンス 2πfL が無限大となり、いずれも電流が0になる。なお共振周波数では逆に V_R は最大になる。よって(4)。","https://denken.joho.info/riron/h25-riron-kakomon-kaisetsu/"],["11",5,[15],"原子番号から価電子数を読み取る。Si は4価の元素で、P（原子番号15）と As（同33）は最外殻電子が5個の5価元素である。4価の Si に5価元素を加えると、共有結合に余った電子が自由電子となり、電子が多数キャリアの n 形半導体になる。このように電子を供給する不純物はドナーと呼ばれる。よって（ア）5、（イ）n、（ウ）ドナーで(5)。",null],["12",4,[16,17],"コイル電流は急に変化できないことを軸に、各時刻の電圧を押さえる。閉じた直後はコイルが開放同然で、v(0) は 30 V を 10 Ω と 20 Ω で分圧した 20 V、その後、時定数 τ = L/(10//20) = 3 ms で0へ減衰する。15 ms（= 5τ）ではほぼ定常状態でコイル電流は 30/10 = 3 A。開いた直後はこの 3 A が 20 Ω を逆向きに流れて v = -20×3 = -60 V となり、τ = L/20 = 1 ms で減衰する。よって(4)。","https://denken.joho.info/riron/h25-riron-kakomon-kaisetsu/"],["13",5,[18],"帯域幅の定義が誤り。(5)の CR 結合増幅回路で帯域幅とは、中域の増幅度から 3 dB 低下するまでの周波数範囲のことであり、6 dB ではない。他は、電流帰還バイアスの動作点安定化、エミッタ接地回路の出力逆位相、コレクタ接地（エミッタホロワ）の電圧増幅度ほぼ1・高入力インピーダンス・低出力インピーダンス、ベース接地回路の電流増幅度ほぼ1、いずれも正しい。よって誤りは(5)。",null],["14",5,[19],"ディジタル直流電圧計の入力抵抗に関する(5)が誤り。ディジタル計器はアナログ指示計器より入力抵抗が高く、被測定回路から計器へ流れ込む電流は指示計器に比べて小さくなり、回路への影響が小さい。他の、交流電圧計の入力変換＋A-D変換方式、コンピュータへの測定結果の取り込み、マルチメータの多機能性、周波数計のパルス計数方式は正しい。よって(5)。",null],["15a",4,[20,21],"1相分に直して計算する。コイルのリアクタンスは X_L = 2πfL = 2π×50×7.96×10^-3 ≒ 2.5 Ω、1相インピーダンスは Z^2 = 6^2 + 2.5^2 = 42.25。Y負荷の相電圧は線間電圧 200 V の 1/√3 倍なので、三相有効電力は P = 3×(200/√3)^2×6/42.25 = 200^2×6/42.25 ≒ 5680 W。よって(4)。","https://denken.joho.info/riron/h25-riron-kakomon-kaisetsu/"],["15b",1,[20,21],"力率1の条件は、電源から見た無効電力が0になることとして立てる。負荷の遅れ無効電力は Q_L = 200^2×2.5/42.25 ≒ 2367 var。Δ結線のコンデンサ1個には線間電圧 200 V がそのままかかるので、進み無効電力は Q_C = 3×200^2×ωC（ω = 2π×50）。Q_C = Q_L と置いて C について解くと C ≒ 6.28×10^-5 F。よって(1)。","https://denken.joho.info/riron/h25-riron-kakomon-kaisetsu/"],["16a",3,[22,23],"波形の目盛りを読む。1周期は横軸10 div を占め、掃引時間 2 ms/div より周期 T = 10×2 = 20 ms、周波数は f = 1/T = 50 Hz。振幅は縦軸5 div で、垂直感度 5 V/div（プローブの減衰比は1対1）より V_m = 5×5 = 25 V、正弦波の実効値は V = V_m/√2 = 25/√2 ≒ 17.7 V。よって組合せは(3)。",null],["16b",4,[22,23],"力率は電圧と電流の位相差の余弦で決まる。電圧は v = V_m sin ωt、電流 i = 25cos(ωt - π/3) を sin に直すと i = 25sin(ωt - π/3 + π/2) = 25sin(ωt + π/6) となり、電流は電圧より π/6（30°）進んでいる。位相差は30°なので力率は cos30° = 0.866、すなわち86.6 %。よって(4)。",null],["17a",1,[24,25],"帯電した金属球の外部の電界は、電荷 Q が中心に集まった点電荷の電界と同じになる。点電荷による電界の強さは E = Q/(4πε0 r^2) で、球表面では中心からの距離が半径 r に等しい。空気の比誘電率が1.0なので、誘電率は ε0 のまま使える。よって(1)。",null],["17b",3,[24,25],"(a)の式 E = Q/(4πε0 r^2) に、空気の絶縁破壊の強さ E = 3×10^6 V/m と r = 0.01 m を代入し、Q について解く。Q = 4πε0 r^2 E = 4π×8.854×10^-12×(0.01)^2×3×10^6 ≒ 3.3×10^-8 C。これより大きい電荷では表面の電界が空気の絶縁破壊の強さを超えてしまう。よって(3)。",null],["18a",5,[26,27],"各記述を回路の動作と照らして判定する。（ア）NOT IC の動作には電源が必要（図では省略されているだけ）で誤り。（イ）発振周期は時定数 C R1 に比例するので、R1 を大きくすると周期が長くなり発振周波数は低くなるため誤り。（ウ）R2 は NOT1 の入力に流れ込む電流を制限するための素子で正しい。よって誤・誤・正の組合せ(5)。",null],["18b",2,[26,27],"コンデンサの端子間電圧は連続的にしか変化しない点と、下側端子が NOT2 の出力に直結している点が要点。NOT の出力が反転すると下側端子の電位が電源電圧分だけ跳ぶため、VC は 0 を横切って負側まで振れる。その後は R1 を通る充放電によって時定数 C R1 の指数関数状に変化し、傾きは次第に緩やかになる。この特徴を備えた波形は(2)。",null]],"20120909":[["1",3,[4],"電荷保存を使う。並列接続後の共通電圧は V = Q合計 / C合計 で、C合計 = 4+2 = 6 μF。図1は同極性なので Q合計 = 2+4 = 6 μC となり V1 = 6/6 = 1 V。図2は逆極性なので上側極板の電荷は 2-4 = -2 μC、大きさ 2 μC から |V2| = 2/6 = 1/3 V。よって電圧比 |V1/V2| = 1 / (1/3) = 3 になる。","https://shirasusolo.net/dennkenn/theoretical-subjects/post-24411/"],["2",4,[5],"直列に重なった層として見る。電束密度 D は各層で共通で、電界は E = D/ε なので、誘電率の大きい固体誘電体の中では電界が弱くなる。電圧 V0 は一定で、挿入によって静電容量は C1 > C0 となり、極板の電荷（D）が増えて空気部分の電界は強くなる。位置 P は A から d/4 の空気層の先にあるので、A からの電位降下が増えて P の電位は低下し（(1) は正しい）、位置 Q では誘電体内の電位降下が小さいため Q の電位は挿入前より上昇する（(2) は正しい）。固体誘電体を導体に変えると導体内は等電位で電界は 0 となり、空気部分の長さは 3d/4 だけになるので C2 > C0 である（(5) は正しい）が、位置 P の電位は A からの電位降下がさらに増えて低下するのであって上昇はしない。よって誤っているものは (4) である。","https://denken-ou.com/rironh29-2/"],["3",5,[6],"自己インダクタンスは L = μSN^2 / l で表されるので、巻数の2乗に比例し、磁路の長さ l に反比例する。相互インダクタンスは M = k√(L1L2) で、漏れ磁束が多くなるほど結合係数 k が小さくなり M も小さくなる。最大値は k = 1 のとき √(L1L2) である。直列接続の合成は和動接続で L1 + L2 + 2M となり、合計値より大きくなる。以上から (5) を選ぶ。",null],["4",1,[7],"平行な無限長導体間に働く力は、単位長さ当たり F = μ0 I1 I2 / (2π r) [N/m] を使う。μ0 = 4π×10^-7、I1 = 10 A、r = 0.2 m、F = 1×10^-6 N/m を代入すると、1×10^-6 = (4π×10^-7 × 10 × I) / (2π × 0.2) = 1×10^-5 I となり、I = 0.1 A が得られ、(1) を選ぶ。",null],["5",2,[8],"ノートンの定理で考える。I は a-b 短絡電流に等しい。a-b を短絡すると R2 と R3 が並列になり、分流の考え方で短絡電流を求めると I = R2 E / (R1R2 + R2R3 + R3R1) となる。G は電圧源 E を短絡して a-b から見たコンダクタンスで、合成抵抗は R3 + R1R2/(R1+R2) なので、その逆数から G = (R1 + R2) / (R1R2 + R2R3 + R3R1) となり、(2) を選ぶ。","https://denken.joho.info/riron/kirchhoff-laws-dc-circuit-theorems/"],["6",4,[9],"まず R1 と R2 は並列で、両端の電圧は共通である。R1 の電圧は V = I1 R1 = 0.1 × 20 = 2 V なので、R2 の電流は 2 / 10 = 0.2 A = 200 mA、R3 を流れる電流は 100 + 200 = 300 mA となる。R3 の電圧は 0.3 × 40 = 12 V で、電源電圧は E = 2 + 12 = 14 V。R4 は電源に直接並列なので I4 = E / R4 = 14 / 30 ≒ 0.467 A = 467 mA となり、(4) を選ぶ。","https://denken.joho.info/riron/dc-series-parallel-resistor-circuit-resistance-current-voltage-division/"],["7",3,[10],"直列共振では XL = 2πfrL と XC = 1/(2πfrC) が等しくなり、Z = √(R^2 + (XL - XC)^2) が最小の R になって大きな電流が流れる。fr より低い周波数では XC > XL で容量性となり、電流の位相は電圧より進む。高い周波数では XL > XC で誘導性となり、電流は電圧より遅れる。よって (ア)小さく (イ)大きな (ウ)容量性 (エ)進んだ (オ)誘導性 (カ)遅れた の (3) を選ぶ。","https://denken.joho.info/riron/h24-riron-kakomon-kaisetsu/"],["8",4,[11],"皮相電力は S = EI = 200 × 10 = 2000 VA。電力の三角形 S^2 = P^2 + Q^2 から有効電力は P = √(S^2 - Q^2) = √(2000^2 - 1200^2) = 1600 W。抵抗の消費電力は P = I^2 R なので、R = P / I^2 = 1600 / 10^2 = 16 Ω となり、(4) を選ぶ。別解として XL = Q / I^2 = 12 Ω、Z = E / I = 20 Ω から R = √(Z^2 - XL^2) でも同じになる。",null],["9",3,[12,13],"RL直列回路の過渡現象として区間ごとに見る。時刻 t1 で S1 を閉じると左側の RL 直列回路となり、電流 i は 0 から時定数 L/R で指数関数的に増えて定常値 E/R に達する。時刻 t2 では十分に時間が経過し、左のコイルは定常状態で両端電圧が 0（短絡とみなせる）。この状態で S2 を閉じても右側の RL 枝の両端電圧は 0 のままなので右枝には電流が流れず、電源電流は E/R のまま一定に保たれる波形を選ぶ。","https://denken.joho.info/riron/h24-riron-kakomon-kaisetsu/"],["10",1,[14],"リアクタンス XL = 2πfL、XC = 1/(2πfC) を各周波数で求める。f = 10 Hz では XL = 5 Ω、XC = 5 Ω となり並列共振で L と C のサセプタンスが打ち消し合うため、並列部分は R2 = 30 Ω のみとみなせ、R1 を流れる電流は V/(20+30) = V/50。f = 10 MHz では XL は非常に大きく XC はほぼ 0 となり並列部分はほぼ短絡されるため、電流はほぼ V/20。よって電流比は (V/50)/(V/20) = 0.4 になる。",null],["11",3,[15],"各選択肢を IC の分類・構成の定義と照らして判定する。CMOS は Complementary MOS の略で、pチャネル MOSFET と nチャネル MOSFET を相補的に組み合わせて構成される。したがって「nチャネル MOSFET のみを用いる」とする記述が誤りである。他の選択肢は、MOS IC、構造によるモノリシック IC とハイブリッド IC の分類、アナログ IC、ハイブリッド IC の構成についての記述として確認する。",null],["12",2,[16,17],"磁界中の電子に働く電磁力 F = Bev（ローレンツ力）を円運動の向心力と等しく置くのが要点。図で力 FA が円の中心向きになるのは、磁界が紙面のおもてから裏へ向かう場合である。Bev = m0 v^2 / r を r について解くと r = m0 v/(eB)。周期は T = 2πr/v にこの r を代入して T = 2π m0/(eB)、角周波数は ω = 2π/T = eB/m0 となる。",null],["13",5,[18,19],"ダイオードを理想化し、入力電圧 V の正負で場合分けする。V > 0 ではダイオードが順方向で導通して両端電圧が 0 となり、負荷 R2 は短絡されるので I = V/R1 と傾きが大きい。V < 0 ではダイオードに逆電圧がかかり電流 0（開放）となるので、R1 と R2 の直列回路となり I = V/(R1+R2) = V/(3R1) と傾きが小さい。原点で折れ曲がり、正側が急で負側が緩やかなグラフを選ぶ。",null],["14",2,[20],"可動コイル形計器の原理を確認する。この計器は永久磁石の磁界中でコイルに働くトルクを利用し、指示はコイル電流の平均値（直流の値）に比例する直流用計器であり、交流の実効値を直接示すものではない。したがって「電流の実効値に比例するトルクを利用」とする記述が誤りである。整流形計器は整流して交流を測る感度のよい計器、二電力計法では負荷の力率によって一方の電力計の指針が逆に振れることがある点も併せて確認する。",null],["15a",5,[21],"合成静電容量から順に追う。並列部分は 2+4 = 6 μF で、これと 3 μF の直列合成は (3×6)/(3+6) = 2 μF。全電荷は Q = CV = 2 μF × 300 V = 6×10^-4 C で、直列部分ではこの電荷が並列部分全体の電荷に等しい。並列部分の電圧は 6×10^-4 / 6 μF = 100 V となるので、4 μF のコンデンサの電荷は Q = CV = 4 μF × 100 V = 4×10^-4 C である。",null],["15b",4,[21],"電界の強さは E = V/d で比べる。各コンデンサは極板の面積と誘電体が同じなので、C = εS/d より極板間隔 d は静電容量に反比例し、d の比は 3 μF : 4 μF で 4 : 3 になる。各コンデンサの電圧は、(a) の計算過程から 3 μF が 200 V、4 μF（並列部分）が 100 V。よって電界の比は (200/100) × (d の逆比 3/4) = 2 × 3/4 = 3/2 となる。",null],["16a",4,[22],"Δ結線の電源を等価な Y 結線に直し、一相分で解く。線間電圧 200 V に対する相電圧は 200/√3 V で、位相は -π/6 となる。負荷インピーダンスは Z = 5√3 + j5 = 10∠(π/6) Ω。線電流 I1 は相電圧を Z で割って、I1 = (200/√3 ∠-π/6) / (10∠π/6) ≒ 11.55∠-π/3 A となる。線間電圧をそのまま相電圧としないことが要点である。","https://denken.joho.info/riron/h24-riron-kakomon-kaisetsu/"],["16b",5,[22],"Δ結線電源の内部を流れる相電流 Iab と線電流 I1 の関係を使う。対称三相では線電流は相電流の √3 倍で位相が π/6 遅れる、すなわち I1 = √3 × Iab∠-π/6 の関係がある。(a) で求めた I1 = 11.55∠-π/3 を代入して Iab について解くと、Iab = (I1/√3)∠+π/6 ≒ 6.67∠-π/6 A となる。大きさの √3 倍と位相のずれをセットで扱う。","https://denken.joho.info/riron/h24-riron-kakomon-kaisetsu/"],["17a",3,[23],"倍率器は電圧計と直列に接続し、フルスケール電流を変えずに電圧を分担させる抵抗である。電圧計のフルスケール電流は 1 V / 1000 Ω = 1 mA。最大目盛 15 V でもこの電流が流れるので全体の抵抗は 15 V / 1 mA = 15 kΩ になる。よって倍率器の抵抗は Rm = 15 kΩ - rv 1 kΩ = 14 kΩ。公式 Rm = (倍率 - 1) × rv（倍率は 15）を使っても同じ結果になる。",null],["17b",2,[23],"電圧計の抵抗を負荷として回路に入れることが要点で、倍率器込みの電圧計の抵抗は rv + Rm = 15 kΩ である。測定点の電圧を Vm として節点方程式を立てると、(16 - Vm)/10k + (4 - Vm)/30k = Vm/15k となり、これを解くと Vm ≒ 8.7 V が得られ、この Vm がそのまま電圧計の指示になる。電圧計を理想的な無限大抵抗として扱うと誤る。",null],["18a",4,[24,25],"図2の動作点 P の座標を読むと、Vgs = -1.8 V、Id = 1.8 mA である。接合形 FET の自己バイアス回路ではゲート電流がほぼ 0 で RG には電圧降下がなく、ソース抵抗 RS の電圧降下によって Vgs = -Id × RS の関係が成り立つ。よって RS = |Vgs| / Id = 1.8 V / 1.8 mA = 1 kΩ となる。",null],["18b",1,[24,25],"図3の小信号等価回路から読む。コンデンサ CS により RS は交流的に短絡され、出力側では電流源 gm vi が RD と RL の並列抵抗に流れる。その合成抵抗は RD//RL = (5×2.5)/(5+2.5) ≒ 1.67 kΩ。電圧増幅度の大きさは Av = gm × (RD//RL) = 6 mS × 1.67 kΩ ≒ 10 となる（出力は入力と逆相だが、問われているのは大きさである）。",null]],"20110904":[["1",3,[4],"電束と電気力線の区別が要点である。電荷 Q [C] から出る電束の総数は Ψ = Q で、周囲の物質の誘電率 ε によらない。一方、電気力線の総数は Q/ε と表され ε に依存する。したがって、両方とも ε によって異なるとする (3) が誤りである。他の選択肢は、電気力線が導体表面に垂直、導体内部は等電位で電界が零、電荷は表面に分布する、といった導体の性質と整合する。",null],["2",2,[4],"平行平板コンデンサは C = εS/d なので、極板間距離を 1/2 にすると C は2倍の 16 μF になる。電源を外しているので電荷 Q は一定で、Q = CV = 8×10^-6 × 1000 = 8×10^-3 C。エネルギーは電荷一定のときに使う形 W = Q^2/(2C) で計算すると、W = (8×10^-3)^2/(2×16×10^-6) = 2 J となる。よって (2) である。",null],["3",5,[5],"磁界中の電流が流れる導体に働く電磁力の向きは、フレミングの左手の法則（電動機の法則）で決まる。大きさは F = BIL sinθ で、電流の方向が磁界と平行（θ = 0）なら sinθ = 0 で力は零、直角（θ = 90°）なら最大になる。また F は電流 I の1乗に比例する。よって、左手・零・最大・1乗の組合せである (5) が正しい。",null],["4",2,[6],"正方形コイルの中心の磁界は、問題文の有限長直線導体の式 H = I/(4πr) × (cosθ1 + cosθ2) を4辺分合計する。中心から各辺までの距離は r = a/2、角度は θ1 = θ2 = 45° なので、H1 = 4 × I/(4π(a/2)) × √2 = 2√2 I/(πa) ≒ 0.90 I/a。円形コイルの中心は H2 = I/(2 × (a/2)) = I/a。したがって比 H1/H2 ≒ 0.90 で (2) である。",null],["5",2,[7],"21℃では抵抗器Aは R1(1 + α1) になり、Bは α2 = 0 なので R2 のままである。並列抵抗 r = R1R2/(R1 + R2) の形で r20 と r21 をそれぞれ作り、変化率 (r21 - r20)/r20 を計算すると、共通因子が約分されて α1 R2/(R1 + R2 + α1 R1) となる。よって (2) である。温度変化が1℃だけであることと、Bの抵抗が変わらないことがポイントである。",null],["6",4,[8],"まず電源から見た合成抵抗は 200 V / 25 A = 8 Ω である。次に Va = Vb の条件は、2つの直列枝の分圧比が等しいことなので、r/(16 + r) = R/(8 + R) より r = 2R が得られる。この関係と、並列合成 (16 + r)(8 + R)/(24 + r + R) = 8 Ω を同時に満たす組合せは r = 8.0 Ω、R = 4.0 Ω（枝は 24 Ω と 12 Ω で、その並列が 8 Ω）である。よって (4) である。",null],["7",4,[9],"Rx と R2 の並列部分について分流の考え方を使うと、Rx に流れる電流は I = E R2 / {R1(R2 + Rx) + R2 Rx} と書ける。条件1（R1 = 90 Ω、R2 = 6 Ω）と条件2（R1 = 70 Ω、R2 = 4 Ω）で I と E が等しいので、分母を R2 で割った形を等しいと置くと 90 + 16Rx = 70 + 18.5Rx となり、Rx = 8 Ω が得られる。よって (4) である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["8",3,[10],"誘導性負荷の電流 37.5 A を力率で分解する。有効分は 37.5 × 0.6 = 22.5 A、無効分（遅れ）は sinθ = 0.8 より 37.5 × 0.8 = 30 A である。並列に接続した抵抗 R の電流 IR は電圧と同相で有効分に加わるので、合成電流 50 A に対して (22.5 + IR)^2 + 30^2 = 50^2 が成り立ち、IR = 17.5 A。したがって R = 140/17.5 = 8.0 Ω で (3) である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["9",2,[11],"RC直列回路では、電源電圧と電流の位相差 θ に対して tanθ = Xc/R の関係がある。θ = π/3 [rad] なので Xc = R tan(π/3) = 1000√3 ≒ 1732 Ω。さらに Xc = 1/(2πfC) より C = 1/(2π × 1000 × 1732) ≒ 9.2×10^-8 F = 0.092 μF となる。よって最も近い (2) である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["10",3,[12,13],"コンデンサの端子電圧はスイッチ切り換えの前後で連続することに注目する。①側で定常状態に達したとき、コンデンサは 2E [V] に充電されている。②側へ切り換えた直後も電圧は 2E のままで、②側の電源 E との差 E [V] が抵抗 R にかかるので、図の矢印方向に i(0) = (2E - E)/R = E/R が流れる。その後は時定数 CR で指数関数的に減衰し、定常では 0 になる。よって (3) の波形である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["11",1,[14],"p形基板上に n形のソース・ドレーンが作られた構造で、ゲートにしきい値以上の正の電圧 VGS を加えると、基板表面近くの正孔が押しのけられて除去され、電子が集まって反転層、すなわち電子の薄い層であるチャネルができる。VGS を上昇させるとチャネルが強くなり、ドレーン電流 ID は増加する。チャネルを流れるキャリアが電子であるため、これは nチャネル MOSFET である。よって (1) の組合せである。",null],["12",5,[15],"電界は x軸の負の向きなので、成分で表すと -E である。電子の電荷は -e だから、受ける力は F = (-e) × (-E) = +eE となり x軸の正方向で、運動方程式は m0 a = eE となる。a が一定の等加速度運動なので、初速度を零とすると速度 v = at は時間の一次関数、走行距離は (1/2)at^2 で二次の関数、運動エネルギー (1/2)m0 v^2 は時間の2乗に比例して増加する。よって (5) の組合せである。",null],["13",1,[16],"スイッチSが開いているとき、トランジスタ Tr のベースには抵抗 R2 を介して電源 VCC から正の電圧が加わるので、Tr はオンになっている。このときベース電圧 Vb は VCC より低く、電流 i は右向きに流れてコンデンサ C を充電する。次にSを閉じると C の左端が接地され、Cの電圧の連続性によってベース電圧は瞬時に負へ振れる。このとき i は左向きに流れ、C は放電を始め、その後ベース電圧は負から正へ変化していく。よって (1) の組合せである。",null],["14",3,[17],"各量の単位を基本式から確かめる。インダクタンスは誘導起電力の式 e = L di/dt から、単位は V・s/A である。磁束の単位 Wb = V・s なので、これを使うと Wb/A と表される。したがって Wb/V という組合せは誤りである。他の組合せ、導電率 S/m、電力量 W・s（ジュールに等しい）、磁束密度 T、誘電率 F/m はいずれも正しい。よって誤っているものは (3) である。",null],["15a",2,[18,19],"まず Δ接続のコンデンサ C を Y変換すると、インピーダンスが 1/3 になるので1相分の容量は 3C になる。1相分の回路は、コイルの jωL と、抵抗 R と容量 3C の並列部分との直列接続で、その並列部分のインピーダンスは R/(1 + j3ωCR) = {R - j3ωCR^2}/{1 + 9(ωCR)^2} である。力率が1になる条件は全体の虚部が0のことで、ωL = 3ωCR^2/{1 + 9(ωCR)^2} より L = 3CR^2/{1 + 9(ωCR)^2} が得られ、(2) である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["15b",2,[18,19],"力率が1のとき、1相分の合成インピーダンスは実部の R/{1 + 9(ωCR)^2} のみになるので、相電圧 V/√3 から線電流は I = V{1 + 9(ωCR)^2}/(√3 R) となる。並列部分のインピーダンスの大きさは R/√{1 + 9(ωCR)^2} で、その1相分の電圧に √3 を掛けたものが、Δ接続のコンデンサの端子電圧（負荷側の線間電圧）に等しい。計算すると Vc = V√{1 + 9(ωCR)^2} となり、(2) である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["16a",1,[20,21],"コイルに流れる電流は急には変化できないので、スイッチSを閉じた直後も電流は i(0) = 0 のままである。コンデンサの上側の極板が正に充電されているため、放電電流は図の矢印の向き（正の向き）へ流れ始める。回路の抵抗は無視できるので損失がなく振動は減衰せず、0から正の方向へ立ち上がる正弦波状の波形になる。よって (1) である。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["16b",4,[20,21],"最大値はエネルギー保存から求める。(1/2)C V^2 = (1/2)L Im^2 より Im = V√(C/L) = 100 × √(300×10^-6/(30×10^-3)) = 100 × 0.1 = 10 A。周期は LC振動の式 T = 2π√(LC) を使い、T = 2π√(30×10^-3 × 300×10^-6) = 2π × 3×10^-3 s ≒ 18.8 ms。よって最大値 10.0 A、周期 18.8 ms の組合せである (4) が正しい。","https://denken.joho.info/riron/h23-riron-kakomon-kaisetsu/"],["17a",5,[22,23,24,25],"この電力計は電流力計形で、固定コイルに流れる負荷電流による磁界と、可動コイルに流れる電圧に比例した電流との積に比例するトルクが働く。その平均は負荷電力 VIcosφ に比例するので、指針の振れ角 θ は負荷電力に比例する。電流力計形の計器は交流と直流の両方の測定に使える。また誘導性負荷では負荷電流が電圧より位相角 φ だけ遅れるので、電流ベクトルは電圧ベクトルより下向きの ③ のように表される。よって (5) の組合せである。",null],["17b",1,[22,23,24,25],"2電力計法では、各電力計の電圧コイルにかかる線間電圧を相電圧の差で表す。W1については Vac = Va - Vc と与えられているので、W2については Vbc = Vb - Vc となる。ベクトル図から、Vac と Ia のなす角は π/6 - φ、Vbc と Ib のなす角は π/6 + φ と読み取れる。したがって P = P1 + P2 = VI{cos(π/6 - φ) + cos(π/6 + φ)} = VI × 2cos(π/6)cosφ = √3 VIcosφ となり、三相電力に等しくなる。よって (1) の組合せである。",null],["18a",4,[26,27],"直流ベース電流 Ib が十分に小さいとして、ベース電圧は RA と RB の分圧で求める。VB = VCC × RA/(RA + RB) = 12 × 100/(100 + 600) ≒ 1.71 V。エミッタ電圧は VE = VB - Vbe = 1.71 - 0.6 = 1.11 V で、IE = VE/RD ≒ 1.11 mA、IC は IE とほぼ等しいとみなせる。よって Vce = VCC - IC RC - IE RD = 12 - 1.11 × 5 - 1.11 × 1 ≒ 5.3 V となり、最も近い (4) である。",null],["18b",4,[26,27],"図3の入力側では、コンデンサ C1 と入力インピーダンス hie が直列になっている。電圧増幅度は ib の大きさに比例するので、増幅度が式①の値の 1/√2 になるのは、ib が C1 のない場合の 1/√2 になるとき、すなわち C1 のリアクタンスの大きさが hie と等しくなるときである。1/(2πfC1) = hie = 3×10^3 Ω として解くと、f = 1/(2π × 3×10^3 × 10×10^-6) ≒ 5.3 Hz となる。よって (4) である。",null]],"20100905":[["1",2,[4],"点電荷の電位は V = Q'/(4πε0 r) のスカラー和で考える。点Pと各電荷の距離を rA, rB とすると V = (1/4πε0)(4Q/rA - Q/rB) = 0 より 4/rA = 1/rB、すなわち rA = 4 rB が条件になる。ab領域では rA + rB = l を連立して rA = 4l/5。b領域では rA = l + rB を連立して rB = l/3。a領域では rB = l + rA となり条件を満たす解はない。","https://www.instagram.com/p/DZiXM6OBCPT/"],["2",1,[5],"内部電界は E = V/d で決まり、極板間隔 d と加える電圧 V が同じなら、誘電体の有無によらず等しく1倍である。静電容量は C = ε0 εr S/d なので比誘電率に比例し、BはAの4倍になる。蓄えられる電荷は Q = CV で、V が同じなので容量に比例して4倍になる。この組合せが正解(1)に対応する。",null],["3",4,[6],"磁界中を動く導体棒に生じる誘導起電力は e = B l v で、l は棒の有効長0.6 m。e = 6×10^-2 × 0.6 × 4 = 0.144 V となる。回路の抵抗は10 Ω のみなので I = e/R = 0.144/10 = 0.0144 A。電流の向きは、導体棒に生じる起電力の向きから図の矢印と同じ向きになるため、正の値として正解(4)になる。",null],["4",2,[7],"平行導体間にはたらく力はフレミングの左手の法則で考える。まず導体Bの電流が導体Aの位置につくる磁界の向きを右ねじの法則で求め、Aの電流(+y方向)にはたらく力 F = I l × B の向きを調べると +x 方向になる。逆にAがBの位置につくる磁界により、Bには -x 方向の力がはたらく。同方向の平行電流同士は引き合うことと一致し、正解(2)になる。",null],["5",5,[8],"まず12 Ω の抵抗にかかる電圧を P = V^2/R から逆算する。V = √(P R) = √(27×12) = 18 V で、この電圧が抵抗Rにもそのままかかる。30 Ω の電圧は 90 - 18 = 72 V なので、全体の電流は 72/30 = 2.4 A。12 Ω を流れる電流は 18/12 = 1.5 A だから、Rを流れる電流は 2.4 - 1.5 = 0.9 A。よって R = 18/0.9 = 20 Ω となり、正解(5)になる。",null],["6",4,[9],"分圧の式を使う。図1では Vbc = 100 × R2/(R1+R2) = 20 V より R1 = 4 R2 の関係が得られる。図2では b-c間に R2 と150 Ω の並列合成抵抗 R2' = R2×150/(R2+150) を置き、100 × R2'/(R1+R2') = 15 V。これらを連立すると R1 = 250 Ω が得られる。図3で b-c間を短絡すると電流は R2 を通らず R1 のみで決まり、I = 100/R1 = 0.40 A となり、正解(4)になる。",null],["7",3,[10],"3つの RL 直列枝がつながる中点の電位を考えるのが要点。Vab = Vbc = 100∠0° V のため、中点の電位は b 点の電位と等しくなり、b-中点間の枝には電流が流れない。残る a-中点間と中点-c間の各枝には100 V がかかり、電流は 100/|4+j3| = 100/5 = 20 A。各枝の消費電力は I^2 R = 20^2 × 4 = 1600 W で、合計は 3200 W となり、正解(3)になる。",null],["8",4,[11],"直列回路の力率は cosφ = R/√(R^2+X^2) で表す。はじめ cosφ = 1/2 より √(R^2+XL^2) = 2R となり、XL = √3 R が得られる。XC を直列に加えた後は合成リアクタンスが XL-XC になり、遅れのまま cosφ = √3/2 になるには √(R^2+(XL-XC)^2) = 2R/√3、つまり XL-XC = R/√3 が必要。よって XC = √3 R - R/√3 = 2R/√3 となり、正解(4)になる。",null],["9",4,[12],"Y結線の関係式を一つずつ点検する。線間電圧は相電圧の√3倍で Vl = √3 Vp、線電流と相電流は等しく Il = Ip。各相は抵抗負荷なので Ip = Vp/R、すなわち Il = Vp/R が成り立つ。三相電力は1相分の3倍で P = 3 Vp Ip (= √3 Vl Il) と表すべきところ、選択肢(4)は P = √3 Vp Ip としており係数が誤っている。平衡負荷では中性線電流も零になる。誤っているのは(4)。","https://denken.joho.info/riron/three-phase-ac-circuit-current-power-power-factor-improvement/"],["10",5,[13],"コンデンサは初期電荷が零なので、スイッチを閉じた瞬間は端子電圧が零、つまり短絡とみなせる。このとき R3 の枝と R2 が並列になり、合成抵抗は R2 R3/(R2+R3) で、I0 = E/(R1 + R2R3/(R2+R3))。十分時間が経った定常状態ではコンデンサは開放となり、I = E/(R1+R2)。電流比 I0/I = 2 と置いて R3 について解くと R3 = R2(R2-R1)/(R1+R2) が得られ、正解(5)になる。",null],["11",5,[14,15],"ホール効果では、キャリヤがローレンツ力を受けて側面に偏る。p形半導体では正孔が電流の向きに進むため、フレミングの左手の法則で向きを調べると、電極①側に正電荷、電極②側に負電荷が分布する。n形半導体では電子が電流と逆向きに進むため、生じる電界の向きはp形と反対になる。ホール電圧の公式は VH = RH × BI/d なので、(エ)には BI/d が入る。組合せは正解(5)になる。",null],["12",1,[16],"電子放出の名称は、放出のきっかけで区別する。金属を加熱して表面から電子が出る現象は熱電子放出。金属表面の電界強度を十分大きくして常温でも電子を引き出す現象は電界放出。電子を金属などに衝突させて、その表面から新たな電子が放出される現象は二次電子放出。したがって (ア)熱電子、(イ)電界、(ウ)二次電子 の組合せとなり、正解(1)になる。",null],["13",4,[17],"直列回路 r + jωL のアドミタンス Y = 1/(r+jωL) を有理化すると、コンダクタンス成分は G = r/(r^2+(ωL)^2) になる。条件 r << ωL では r^2 を無視でき、G ≒ r/(ωL)^2 と近似できる。並列等価抵抗は Rp = 1/G なので、Rp = (ωL)^2/r となる。直列の小さな抵抗が並列等価では大きな抵抗に変換される点が要点で、正解(4)になる。",null],["14",5,[18,19],"分流器の倍率は、計器側の抵抗と分流抵抗の比で決まる。端子3Aと+を使う場合、+側から見て直接並列になる抵抗 R1 が分流器になる。端子1Aと+を使う場合、分流器は R1+R2 となり、その倍率は (r + (R1+R2))/(R1+R2) = 10/(R1+R2) + 1 の形になる。最大目盛の比(1A、3Aとも計器の0.5Aに対する倍率)の条件から抵抗値が定まり、3Aを最大目盛とする場合の内部抵抗は並列合成で 25/9 mΩ になる。組合せは正解(5)。",null],["15a",2,[20,21],"a-c間に単相100 V を加えると、b線は端子が開放で電流が流れない。Δ結線部分を a-c間から見ると、直接つながる抵抗 R と、残り2つの R の直列 2R との並列になり、合成抵抗は (R×2R)/(R+2R) = 2R/3。これに a線と c線の抵抗 R/2 が2つ直列に加わり、全抵抗は 5R/3。消費電力 P = V^2/R全 = 100^2/(5R/3) = 200 W と置くと R = 30 Ω が得られ、正解(2)になる。","https://denken.joho.info/riron/three-phase-ac-circuit-current-power-power-factor-improvement/"],["15b",4,[20,21],"(a)で求めた R = 30 Ω を使う。対称三相回路は1相分で考え、Δ結線負荷をY結線に換算すると1相あたり R/3 になり、線路抵抗 R/2 と直列で1相の抵抗は R/2 + R/3 = 5R/6 = 25 Ω。相電圧は線間電圧を√3で割った 200/√3 V なので、全消費電力は P = 3 × (200/√3)^2 / 25 = 1600 W = 1.6 kW となり、正解(4)になる。","https://denken.joho.info/riron/three-phase-ac-circuit-current-power-power-factor-improvement/"],["16a",3,[22,23],"交流の電力量計は、電圧コイルと電流コイルの磁束が回転円板に渦電流を生じさせ、その電磁力で円板を回転させる誘導形計器である。接続は、電圧コイルを負荷と並列に、電流コイルを負荷と直列に入れるのが原則で、図の端子では ac、de、bf とつなぐ。永久磁石は回転円板に回転速度に比例する制動トルクを与え、回転速度が負荷の電力に比例するようにする。よって (ア)誘導形、(ウ)制動トルク で、正解(3)になる。",null],["16b",4,[22,23],"まず真の電力量を求める。3 kW の電力を1分間消費した電力量は 3 × (1/60) = 0.05 kW·h。計器定数が 1200 rev/kW·h なので、誤差がなければ回転数は 1200 × 0.05 = 60 回転のはずである。実測は61回転で、誤差率は回転数の差から (61-60)/60 × 100 ≒ 1.7 % と計算できる。誤差率の大きさとして最も近いのは正解(4)の1.7になる。",null],["17a",1,[24,25],"電荷から受ける力は F = q0 E で、電界の大きさはクーロンの法則から F = k Q q0/r^2 (k = 9×10^9) で求める。点Cでは A、B からの距離がともに6 m で各力の大きさが等しく、鉛直成分は打ち消し合い、水平成分(各力×3/6)の和だけが残って FC の大きさは k×4×10^-9×q0/36 になる。点Dでは距離が3 m ずつで、両力とも同じ向きにそろって加わり、FD は FC の8倍の大きさになる。よって FC/FD = 1/8 となり、正解(1)になる。",null],["17b",3,[24,25],"点Cで A、B の電荷がつくる電界は、(a)の FC から分かるように水平方向で、その強さは FC/q0 = 1 V/m、BからAへ向かう向きと逆向きである。ここへ強さ0.5 V/m の一様な電界を BからAの向きに加えると、合成電界は差し引き 1 - 0.5 = 0.5 V/m で、向きは加えた電界と逆になる。力の大きさは F = q0 E なので 2×10^-9 = q0 × 0.5 と置け、q0 = 4×10^-9 C が得られ、正解(3)になる。",null],["18a",3,[26,27],"演算増幅器の特徴を一つずつ確認する。入力端子は反転入力と非反転入力の2つと出力端子1つがあり、直流も増幅でき、入力端子間の差電圧のみを増幅して出力する一種の差動増幅器で、増幅度は非常に大きい。インピーダンスについては、入力インピーダンスは大きいが、出力インピーダンスは小さいことが理想とされる。したがって入出力インピーダンスがともに大きいとする記述(3)が誤りで、これが正解になる。",null],["18b",2,[26,27],"理想演算増幅器では仮想短絡(イマジナリショート)と、入力端子に電流が流れないことを使って計算する。図1は非反転増幅回路で、利得は 1 + Rf/R1 = 1 + 100/10 = 11、よって Vo1 = 11 × 0.6 = 6.6 V。図2は反転増幅回路で、利得は -Rf/R1 = -200/30、よって Vo2 = -(200/30) × 0.45 = -3.0 V。組合せは Vo1 = 6.6 V、Vo2 = -3.0 V で、正解(2)になる。",null]],"20090906":[["1",4,[4,5],"並列接続なので両コンデンサの電圧はともに V0 で、板間隔も同じ d。よって電界は E = V/d から E1 = E2 = V0/d。電束密度は D = εE を使い、D1 = ε0εr1 V0/d、D2 = ε0εr2 V0/d。電荷は Q = DS（または Q = CV、C = ε0εr S/d）から Q1 = ε0εr1 S V0/d、Q2 = ε0εr2 S V0/d となり、(4) になる。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["2",3,[6],"各選択肢を基本法則と照らして吟味する。(1) クーロンの法則 F = Q1Q2/(4πεr^2) は電気量の「積」に比例するので誤り。(2) 点電荷の電界 E = Q/(4πεr^2) は距離の2乗に反比例するので誤り。(4) 等電位面に沿う方向には電位差がなく、力は面に垂直な方向に働くので誤り。(5) 誘電体を入れると静電容量は増えるが、電界が誘電率に比例して増大するわけではない。電気力線上の点での接線の方向がその点の電界の方向に一致する (3) が正しい。",null],["3",2,[7],"磁束鎖交数は Ψ = LI、コイルに蓄えられる磁気エネルギーは W = (1/2) L I^2 を使う。Ψ1 = 1×10^-3 × 10 = 1×10^-2 [Wb]、W1 = (1/2)×1×10^-3×10^2 = 5×10^-2 [J]。次に電流を 10 A から 30 A へ3倍にすると、Ψ は電流に比例して3倍、W は電流の2乗に比例して9倍になる。よって (2)。",null],["4",2,[8],"円弧が中心 O に作る磁界は、円形コイル中心の磁界 H = I/(2r) に円弧の割合 1/4 を掛けて H = I/(8r)。直線部分はその延長線が O を通るため O には磁界を作らない。外側の弧（r = 2 m）と内側の弧（r = 1 m）では電流の回る向きが逆で磁界の向きも逆になるので差し引く。H = 8/(8×1) − 8/(8×2) = 1 − 0.5 = 0.5 [A/m] となり (2)。",null],["5",4,[9],"蓄えられる静電エネルギーは W = (1/2) C V^2。各回路について電源の合成電圧とコンデンサ全体の合成容量を求めて W を比べる。(1) (1/2)CE^2、(2) 電源 2E・合成容量 C/2 で CE^2、(3) 電源 2E・合成容量 2C で 4CE^2、(4) 電源は並列で E・合成容量 C/2 で (1/4)CE^2、(5) 電源 E・合成容量 2C で CE^2。最も小さいのは (4)。",null],["6",4,[10],"直列接続では R1 + R2 = 30/6 = 5 [Ω]。並列接続では合成抵抗 R1R2/(R1+R2) = 30/25 = 1.2 [Ω] だから、R1R2 = 1.2 × 5 = 6。和と積が分かれば、2次方程式 x^2 − 5x + 6 = 0 を解いて R1, R2 = 2, 3 [Ω] が得られる。小さい方は 2 [Ω] で (4)。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["7",2,[11],"各枝路の電流をフェーザで求める。I_ab = 100/(3+j4) = 12−j16、I_bc = 100/(4−j3) = 16+j12、I_ac = 200/(8+j6) = 16−j12 [A]。キルヒホッフの電流則を各端子に適用すると、I_a = I_ab + I_ac = 28−j28（大きさ約39.6）、I_c は I_bc と I_ac の合流分（大きさ32）、I_b = I_ab − I_bc = −4−j28（大きさ約28.3）。よって Ia > Ic > Ib で (2)。",null],["8",2,[12],"S開放時は R と L の直列回路で、|Z| = √(R^2 + (ωL)^2)。R = √3 ωL を代入すると |Z| = 2ωL となり I1 = E/(2ωL)、電流の遅れ角は tanθ1 = ωL/R = 1/√3 より θ1 = 30°。S閉時は R が短絡されて L のみとなり、I2 = E/(ωL)、θ2 = 90°。したがって I1/I2 = 1/2、|θ1 − θ2| = 60° で (2)。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["9",1,[13],"i = 4√2 sin120πt = 4 と置くと sin120πt = 1/√2。t = 0 以後初めてこれを満たすのは、位相が最小の正の解 120πt = π/4 となるとき。よって t1 = (π/4)/(120π) = 1/480 [s] で (1)。",null],["10",5,[14],"vR = Ri であり、コイルの電流 i は急変できない点が要点。0〜T0 では i = (E/R)(1 − e^{−(R/L)t}) と指数関数的に増え、時定数 L/R が T0 より十分小さいので vR は短時間で E に達してほぼ保たれる。T0 以後は入力が 0 でも電源の内部インピーダンスが 0 のため回路は閉じたままで、i が指数関数的に減衰し、vR は E から 0 へなめらかに下がる。負の値は取らないので (5)。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["11",3,[15],"誤っているものを選ぶ問題。(3) が誤りで、V族元素（ドナー）を加えると電子が多数キャリヤの n形半導体になり、p形半導体になるのは III族元素（アクセプタ）を加えた場合である。(1) 真性半導体では電子と正孔の数は等しい、(2) 不純物半導体は真性半導体より電気伝導度が大きい、(4) n形半導体の少数キャリヤは正孔、(5) 半導体の電気伝導度は温度が下がると小さくなる、はいずれも正しい記述。",null],["12",5,[16],"一様な磁界中の電子はローレンツ力 F = −e v×B を受け、その向きは進行方向にも磁界の向きにも直角である（ア：直角）。速度の磁界に平行な成分は等速運動、垂直な成分は円運動をするため、合成した軌跡はらせんを描く（イ）。電界中に置かれた電子は負電荷なので、電界の向きと反対方向（ウ）の静電力を受ける。一様な電界中では等加速度運動と等速運動の合成となり、軌跡は放物線を描く（エ）。よって (5)。",null],["13",4,[17],"負荷線を使って動作点を求める。回路から V_DS = E2 − R I_D = 12 − 1.2 I_D（I_D を mA、R を kΩ で表すと電圧は V になる）。この直線と静特性図の V_GS = −0.1 V の曲線との交点が動作点である。曲線は I_D ≈ 6 mA でほぼ平坦なので、V_DS = 12 − 1.2×6 = 4.8 [V]、I_D = 6.0 [mA] となり、最も近い組合せは (4)。",null],["14",3,[18],"可動コイル形は平均値、可動鉄片形は実効値を指示し、可動鉄片形は直流でも使用できる点が要点。図1の直流回路では電流 = 10/100 = 100 mA で、可動鉄片形 A2 も同じ 100 mA を指示する（ア = 100）。図2の交流回路では電流の実効値は 100/500 = 200 mA（A2 の指示と一致）だが、可動コイル形 A1 は正弦波の平均値である 0 を指示する（イ = 0）。よって (3)。",null],["15a",1,[19,20,21],"測定法の分類で考える。指示計器のように測定量を指針の振れの大きさに変えて指示から知る方法は偏位法（ア）。これに対して、測定量と同種類で大きさを調整できる既知量を用意し、両者を平衡させて既知量の大きさから知る精密な方法は零位法（イ）。零位法を用いた測定器の例としては、ブリッジのほかに直流電位差計（ウ）がある。よって (1)。",null],["15b",1,[19,20,21],"問題文の証明の流れを追う。閉回路 I, II にキルヒホッフの第2法則を適用した式1, 2の比から式3が得られる。また分流の関係 (p+q) i2 = r (I − i2) を解くと i2/I = r/(p+q+r) となり、これが（ウ）で K の値でもある。式3を整理すると Rx = (P/Q) Rs + (P/Q − p/q) qK（式5）となるので、（イ）は P/Q、（ア）は第2項の係数 P/Q − p/q。この（ア）が 0 になる条件のもとで Rx = (P/Q) Rs が成り立つ。よって (1)。",null],["16a",3,[22,23],"Δ結線の各辺の抵抗 R を Y 結線に等価変換すると、1相分は R/3 になる。各線路には直列に R が入っているので、1相全体の合成抵抗は R + R/3 = 4R/3。相電圧は線間電圧を √3 で割って E/√3。よって図の線電流 I1 = (E/√3)/(4R/3) = √3 E/(4R) となり (3)。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["16b",2,[22,23],"(a) と同じ等価変換を使う。|Z| = √(12^2 + 9^2) = 15 [Ω] で、1相の等価インピーダンスは (4/3) Z となり大きさは 20 [Ω]。線電流は (200/√3)/20 = 10/√3 [A]。問われている I2 は Δ 結線の1辺を流れる相電流なので、線電流を √3 で割って I2 = 10/3 ≈ 3.3 [A]。よって (2)。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["17a",5,[24,25],"直列に重なった誘電体層では、界面に自由電荷がないため電束密度 D が全層で等しくなる。E = D/(ε0εr) より、電界の強さは比誘電率に反比例する。空気層（εr = 1）は上部 4 mm と下部 2 mm で電界が等しく大きく、固体層（εr = 4）の電界はその 1/4 になる。したがって、上下の空気層で高く等しく、固体層で低くなる分布を示す (5) が正しい。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["17b",2,[24,25],"下部空気層の電界が 2 [kV/mm] に達したとき、電束密度 D が全層で共通なので、上部空気層の電界も 2 [kV/mm]、固体層の電界は比誘電率の比から 2/4 = 0.5 [kV/mm]。全体の電圧は各層の「電界 × 厚さ」の和で、V = 2×4 + 0.5×4 + 2×2 = 8 + 2 + 4 = 14 [kV]。よって (2)。","https://denken.joho.info/riron/h21-riron-kakomon-kaisetsu/"],["18a",5,[26,27],"hパラメータの各記号と名称・単位を対応させる。式1, 2から、h_ie は vb の ib に対する係数で単位が Ω の入力インピーダンス（ア）、h_re は電圧帰還率（ウ）、h_fe は電流増幅率（エ）、h_oe は ic の vc に対する係数で単位が S（ジーメンス）の出力アドミタンス（イ）。表の数値の単位（Ω、無次元、S）も対応の手がかりになる。よって (5)。",null],["18b",4,[26,27],"真の値は式1, 2に ic = 6×10^-3 [A]、vc = 6 [V] と表1の hパラメータを代入して求める。式2：6×10^-3 = 140 ib + 9×10^-6×6 より ib ≈ 42.5 [μA]。式1：vb = 3.5×10^3 ib + 1.3×10^-4×6 ≈ 149.4 [mV]。一方、簡易等価回路では ib' = ic/h_fe ≈ 42.9 [μA]、vb' = h_ie ib' = 150 [mV]。誤差は Δvb ≈ 0.57 [mV]、Δib ≈ 0.39 [μA] となり (4)。",null]]}}</script>
+    <script>
+      "use strict";
+      var DATA = JSON.parse(document.getElementById("data").textContent);
+      var LS_KEY = "denken3-theory-pages-v1";
+
+      // ---------- data helpers ----------
+      var EXAM = {};
+      DATA.exams.forEach(function (e) { EXAM[e.c] = e; });
+      function questionsOf(code) { return DATA.q[code]; }
+      function qTitle(key) {
+        var m = /^(\d+)([ab]?)$/.exec(key);
+        return "問" + m[1] + (m[2] ? "（" + m[2] + "）" : "");
+      }
+      function qNoOf(key) { return parseInt(key, 10); }
+      function sectionOf(key) {
+        var n = qNoOf(key);
+        if (n <= 14) return "A問題";
+        if (n <= 16) return "B問題";
+        return "B問題（選択）";
+      }
+      function qid(code, key) { return code + ":" + key; }
+      function explCount(code) {
+        return questionsOf(code).filter(function (r) { return !!r[3]; }).length;
+      }
+      var TOTAL_EXPL = DATA.exams.reduce(function (s, e) { return s + explCount(e.c); }, 0);
+      var TOTAL_Q = DATA.exams.reduce(function (s, e) { return s + questionsOf(e.c).length; }, 0);
+
+      // ---------- state ----------
+      function freshState() {
+        return { attempts: {}, bookmarks: [], records: {}, pass: {} };
+      }
+      var state;
+      try {
+        var raw = localStorage.getItem(LS_KEY);
+        state = raw ? JSON.parse(raw) : freshState();
+        if (!state.attempts || !state.records || !state.pass || !state.bookmarks) state = freshState();
+      } catch (e) { state = freshState(); }
+      var saveTimer = null;
+      function saveState() {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function saveSoon() {
+        if (saveTimer) return;
+        saveTimer = setTimeout(function () { saveTimer = null; saveState(); }, 1500);
+      }
+      function passOf(code) {
+        if (!state.pass[code]) state.pass[code] = { answered: [], seconds: 0 };
+        return state.pass[code];
+      }
+      function recordsOf(code) { return state.records[code] || []; }
+      function examElapsedTotal(code) {
+        return recordsOf(code).reduce(function (s, r) { return s + (r.elapsed || 0); }, 0);
+      }
+      function totalStudySeconds() {
+        return DATA.exams.reduce(function (s, e) { return s + examElapsedTotal(e.c); }, 0);
+      }
+      function answeredCount(code) {
+        return questionsOf(code).filter(function (r) { return !!state.attempts[qid(code, r[0])]; }).length;
+      }
+      function totalAnswered() {
+        return DATA.exams.reduce(function (s, e) { return s + answeredCount(e.c); }, 0);
+      }
+      function isBookmarked(id) { return state.bookmarks.indexOf(id) >= 0; }
+
+      // ---------- formatting ----------
+      function fmtDur(sec) {
+        if (sec == null) return "記録なし";
+        sec = Math.round(sec);
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        if (h > 0) return h + "時間" + m + "分";
+        if (m > 0) return m + "分" + (s > 0 ? s + "秒" : "");
+        return s + "秒";
+      }
+      function fmtClock(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        function p(n) { return (n < 10 ? "0" : "") + n; }
+        return (h > 0 ? h + ":" + p(m) : m) + ":" + p(s);
+      }
+      function fmtDate(iso) {
+        var d = new Date(iso);
+        return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      // ---------- scoring (same rules as the original app) ----------
+      var AB_KEYS = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15a","15b","16a","16b"];
+      function maybeComplete(code) {
+        var pass = passOf(code);
+        for (var i = 0; i < AB_KEYS.length; i++) {
+          if (pass.answered.indexOf(AB_KEYS[i]) < 0) return null;
+        }
+        var has17 = pass.answered.indexOf("17a") >= 0 && pass.answered.indexOf("17b") >= 0;
+        var has18 = pass.answered.indexOf("18a") >= 0 && pass.answered.indexOf("18b") >= 0;
+        if (!has17 && !has18) return null;
+        var cc = 0;
+        questionsOf(code).forEach(function (r) {
+          var a = state.attempts[qid(code, r[0])];
+          if (qNoOf(r[0]) <= 16 && a && a.ok) cc++;
+        });
+        function cstat(no) {
+          var answered = false, correct = 0;
+          questionsOf(code).forEach(function (r) {
+            if (qNoOf(r[0]) !== no) return;
+            var a = state.attempts[qid(code, r[0])];
+            if (a) { answered = true; if (a.ok) correct++; }
+          });
+          return { answered: answered, correct: correct };
+        }
+        var c17 = cstat(17), c18 = cstat(18);
+        if (c17.answered && c18.answered) cc += Math.max(c17.correct, c18.correct);
+        else if (c17.answered) cc += c17.correct;
+        else if (c18.answered) cc += c18.correct;
+        var rec = {
+          at: new Date().toISOString(),
+          points: cc * 5, cc: cc, ct: 20,
+          elapsed: pass.seconds > 0 ? pass.seconds : null
+        };
+        if (!state.records[code]) state.records[code] = [];
+        state.records[code].push(rec);
+        state.pass[code] = { answered: [], seconds: 0 };
+        saveState();
+        return rec;
+      }
+
+      // ---------- trend chart (hand-authored SVG) ----------
+      function trendChart(records) {
+        if (!records.length) return '<p class="note">まだ点数の記録がありません。1回分を通して解き終えると、ここに記録されます。</p>';
+        var W = 640, H = 230, L = 40, R = 14, T = 16, B = 30;
+        var iw = W - L - R, ih = H - T - B;
+        function X(i) { return records.length === 1 ? L + iw / 2 : L + (iw * i) / (records.length - 1); }
+        function Y(p) { return T + ih - (ih * p) / 100; }
+        var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="点数推移グラフ">';
+        [0, 25, 50, 75, 100].forEach(function (v) {
+          s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1"/>';
+          s += '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + v + "</text>";
+        });
+        s += '<text x="4" y="' + (T - 4) + '" font-size="11" fill="var(--dim)">点</text>';
+        if (records.length > 1) {
+          var pts = records.map(function (r, i) { return X(i).toFixed(1) + "," + Y(r.points).toFixed(1); }).join(" ");
+          s += '<polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+        }
+        records.forEach(function (r, i) {
+          s += '<circle cx="' + X(i) + '" cy="' + Y(r.points) + '" r="4.5" fill="var(--accent)"/>';
+          s += '<text x="' + X(i) + '" y="' + (Y(r.points) - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">' + r.points + "</text>";
+          var d = new Date(r.at);
+          var lab = (d.getMonth() + 1) + "/" + d.getDate();
+          var anchor = records.length === 1 ? "middle" : (i === 0 ? "start" : (i === records.length - 1 ? "end" : "middle"));
+          s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="11" fill="var(--dim)">' + lab + "</text>";
+        });
+        s += "</svg>";
+        return s;
+      }
+      function histTable(code) {
+        var recs = recordsOf(code);
+        if (!recs.length) return '<p class="note">まだ記録がありません。</p>';
+        var rows = recs.slice().reverse().map(function (r) {
+          return "<tr><td>" + fmtDate(r.at) + '</td><td class="num"><b>' + r.points + "点</b></td>" +
+            '<td class="num">' + r.cc + " / " + r.ct + "問</td>" +
+            '<td class="num">' + (r.elapsed != null ? fmtDur(r.elapsed) : "記録なし") + "</td></tr>";
+        }).join("");
+        return '<table class="hist"><thead><tr><th>日付</th><th class="num">点数</th><th class="num">正解数</th><th class="num">所要時間</th></tr></thead><tbody>' + rows + "</tbody></table>";
+      }
+
+      // ---------- views ----------
+      var app = document.getElementById("app");
+      var revealedQid = null;      // question answered during this visit only
+      var lastRecord = null;       // score record created by the latest answer
+      var lastResultQid = null;
+
+      function timerChip(code) {
+        var p = passOf(code);
+        return '<span class="chip timer">今回の経過時間 <b data-timer="' + code + '">' + fmtClock(p.seconds) + "</b></span>";
+      }
+
+      function viewHome() {
+        revealedQid = null;
+        var wrong = 0, unans = 0;
+        DATA.exams.forEach(function (e) {
+          questionsOf(e.c).forEach(function (r) {
+            var a = state.attempts[qid(e.c, r[0])];
+            if (!a) unans++;
+            else if (!a.ok) wrong++;
+          });
+        });
+        var trendCodes = DATA.exams.filter(function (e) { return recordsOf(e.c).length > 0; });
+        var trendDefault = trendCodes.length ? trendCodes[0].c : DATA.exams[0].c;
+        var h = "";
+        h += '<h1 class="serif">電験三種・理論 過去問集</h1>';
+        h += '<p class="lead">平成21年度（2009年）から令和8年度上期（2026年）まで、電気技術者試験センターが公表した筆記試験の理論科目・全22回分です。問題は公式PDFで表示し、(1)〜(5)を選ぶとその場で採点します。</p>';
+        h += '<div class="stats">';
+        h += '<div class="stat"><div class="k">学習時間の合計</div><div class="v">' + esc(fmtDur(totalStudySeconds())) + '</div><div class="k">完了した回の所要時間の合計</div></div>';
+        h += '<div class="stat"><div class="k">解答済み</div><div class="v">' + totalAnswered() + ' <span class="u">/ ' + TOTAL_Q + ' 小問</span></div><div class="k">全22回分</div></div>';
+        h += '<div class="stat"><div class="k">解説（解法のポイント）収録</div><div class="v">' + TOTAL_EXPL + ' <span class="u">/ ' + TOTAL_Q + ' 小問</span></div><div class="k">未収録の小問は問題画面で表示</div></div>';
+        h += "</div>";
+
+        h += "<h2>復習リスト</h2>";
+        h += '<div class="review-row">';
+        h += '<button class="review-btn" data-nav="#/review/wrong"><span>間違えた問題</span><span class="n">' + wrong + ' <span class="u">問</span></span></button>';
+        h += '<button class="review-btn" data-nav="#/review/bookmarked"><span>ブックマーク</span><span class="n">' + state.bookmarks.length + ' <span class="u">問</span></span></button>';
+        h += '<button class="review-btn" data-nav="#/review/unanswered"><span>未解答の問題</span><span class="n">' + unans + ' <span class="u">問</span></span></button>';
+        h += "</div>";
+
+        h += "<h2>点数推移</h2>";
+        h += '<label class="small" for="trendSel">表示する回</label><br>';
+        h += '<select class="trendsel" id="trendSel" aria-label="点数推移を表示する回">';
+        DATA.exams.forEach(function (e) {
+          h += '<option value="' + e.c + '"' + (e.c === trendDefault ? " selected" : "") + ">" + esc(e.l) + "（" + esc(e.d) + "）</option>";
+        });
+        h += "</select>";
+        h += '<div class="chart-wrap" id="trendBox">' + trendChart(recordsOf(trendDefault)) + "</div>";
+        h += '<p class="note">点数は本試験換算の100点満点です。A問題（問1〜14）とB問題（問15・16）は全小問を算入し、問17・18の選択問題は解答した方（両方解答した場合は正解数の多い方）のみを算入します（各小問5点×20）。1回分を通して解き終えると自動で記録されます。</p>';
+
+        h += "<h2>回の一覧</h2>";
+        h += '<div class="exam-list">';
+        DATA.exams.forEach(function (e) {
+          var ans = answeredCount(e.c);
+          var recs = recordsOf(e.c);
+          var det = [];
+          if (recs.length) {
+            var latest = recs[recs.length - 1];
+            var best = Math.max.apply(null, recs.map(function (r) { return r.points; }));
+            det.push("最新 " + latest.points + "点 ・ 最高 " + best + "点（" + recs.length + "回記録）");
+          }
+          var et = examElapsedTotal(e.c);
+          if (et > 0) det.push("学習時間 累計" + fmtDur(et));
+          det.push("解説 " + explCount(e.c) + " / " + questionsOf(e.c).length + " 小問");
+          h += '<button class="exam-card" data-nav="#/exam/' + e.c + '">';
+          h += '<span class="lbl serif">' + esc(e.l) + '</span><span class="meta">　' + esc(e.d) + "実施</span>";
+          h += '<span class="det" style="display:block">解答済み ' + ans + " / " + questionsOf(e.c).length + " 小問</span>";
+          h += '<span class="det" style="display:block">' + esc(det.join(" ・ ")) + "</span>";
+          h += '<span class="bar"><i style="width:' + Math.round((ans / questionsOf(e.c).length) * 100) + '%"></i></span>';
+          h += "</button>";
+        });
+        h += "</div>";
+
+        h += "<h2>解説（解法のポイント）について</h2>";
+        h += '<p class="small">電気技術者試験センターは問題と解答のみを公開し、解説は公開していません。そのため各問の画面では、公式の問題と正解に基づく「解法のポイント」（使う公式・考え方）と、公開されている解説ページが見つかった場合はそのリンクを、回答後に表示します。これらは公式の解説ではありません。</p>';
+
+        h += "<h2>学習記録のリセット</h2>";
+        h += '<p class="small">解答の進捗とブックマークをすべて消します。点数と所要時間の記録は残ります。</p>';
+        h += '<button class="danger-btn" id="resetBtn">学習記録をリセット</button>';
+        app.innerHTML = h;
+
+        document.getElementById("trendSel").addEventListener("change", function (ev) {
+          document.getElementById("trendBox").innerHTML = trendChart(recordsOf(ev.target.value));
+        });
+        document.getElementById("resetBtn").addEventListener("click", openResetModal);
+      }
+
+      function viewExam(code) {
+        revealedQid = null;
+        var e = EXAM[code];
+        if (!e) { location.hash = "#/"; return; }
+        var qs = questionsOf(code);
+        var recs = recordsOf(code);
+        var h = "";
+        h += '<a class="backlink" href="#/">← ホームへ</a>';
+        h += '<h1 class="serif">' + esc(e.l) + "・理論</h1>";
+        h += '<p class="note">' + esc(e.d) + "実施 ・ 全" + qs.length + '小問（A問題14問＋B問題4問）　<a href="' + esc(e.pdf) + '" target="_blank" rel="noopener">公式PDF（全体）を開く</a></p>';
+        h += '<div class="chips">';
+        h += '<span class="chip">解答済み <b>' + answeredCount(code) + " / " + qs.length + "</b></span>";
+        h += timerChip(code);
+        if (examElapsedTotal(code) > 0) h += '<span class="chip">この回の学習時間 累計<b>' + esc(fmtDur(examElapsedTotal(code))) + "</b>（完了した記録分）</span>";
+        if (recs.length) {
+          var latest = recs[recs.length - 1];
+          var best = Math.max.apply(null, recs.map(function (r) { return r.points; }));
+          h += '<span class="chip">最新 <b>' + latest.points + "点</b> ・ 最高 <b>" + best + "点</b></span>";
+        }
+        h += "</div>";
+        h += '<p class="note">タイマーはこの回の画面を開いている間だけ進みます。1回分を通して解き終えると、点数と所要時間が記録されます。問題一覧では解答済み／未解答だけを示し、正否は表示しません。</p>';
+
+        h += "<h2>問題一覧</h2>";
+        h += '<div class="qgrid">';
+        qs.forEach(function (r, i) {
+          var id = qid(code, r[0]);
+          var a = state.attempts[id];
+          h += '<button class="qcell' + (a ? " done" : "") + '" data-nav="#/q/' + code + "/" + i + '" aria-label="' + qTitle(r[0]) + "（" + (a ? "解答済み" : "未解答") + (isBookmarked(id) ? "、ブックマーク済み" : "") + ')">';
+          h += '<span class="qt">' + qTitle(r[0]) + (isBookmarked(id) ? ' <span class="star" aria-hidden="true">★</span>' : "") + "</span>";
+          h += '<span class="qs">' + sectionOf(r[0]) + " ・ " + (a ? "解答済み" : "未解答") + "</span>";
+          h += "</button>";
+        });
+        h += "</div>";
+        h += '<p class="note">★ = ブックマーク。正否は各問題で答えた直後と、点数記録・復習リストで確認できます。</p>';
+
+        h += "<h2>点数の記録</h2>";
+        if (recs.length) h += '<div class="chart-wrap" style="margin-bottom:0.7rem">' + trendChart(recs) + "</div>";
+        h += histTable(code);
+        h += '<p class="note">採点方法：A問題（問1〜14）とB問題（問15・16）は全小問を算入し、問17・18は解答した方（両方解答した場合は正解数の多い方）のみを算入します。各小問5点×20小問＝100点満点です。</p>';
+        app.innerHTML = h;
+      }
+
+      function viewQuestion(code, idx) {
+        var e = EXAM[code];
+        if (!e) { location.hash = "#/"; return; }
+        var qs = questionsOf(code);
+        idx = Math.max(0, Math.min(qs.length - 1, idx));
+        var r = qs[idx];
+        var key = r[0], answer = r[1], pages = r[2], expl = r[3], explUrl = r[4];
+        var id = qid(code, key);
+        if (revealedQid !== id) { revealedQid = null; lastRecord = null; lastResultQid = null; }
+        var att = state.attempts[id];
+        var revealed = revealedQid === id && att;
+        var h = "";
+        h += '<a class="backlink" href="#/exam/' + code + '">← ' + esc(e.l) + "の問題一覧へ</a>";
+        h += '<div class="title-row"><h1 class="serif">' + qTitle(key) + "　" + '<span class="small" style="font-weight:400">' + sectionOf(key) + "</span></h1>";
+        h += '<button class="bm-btn" id="bmBtn" aria-pressed="' + isBookmarked(id) + '">' + (isBookmarked(id) ? "★ ブックマーク済み" : "☆ ブックマーク") + "</button></div>";
+        h += '<div class="chips">' + timerChip(code) + '<span class="chip">解答済み <b>' + answeredCount(code) + " / " + qs.length + "</b></span></div>";
+        h += '<p class="note">出典：' + esc(e.l) + " 第三種電気主任技術者試験 理論科目（電気技術者試験センター）・公式PDF " + pages.join("・") + "ページ</p>";
+
+        h += '<div class="page-btns"><span class="small">表示ページ：</span>';
+        pages.forEach(function (p, pi) {
+          h += '<button class="page-btn" data-page="' + p + '" aria-pressed="' + (pi === 0) + '">' + p + "ページ</button>";
+        });
+        h += '<a class="ext-link" id="pdfOpen" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFでこのページを開く</a></div>';
+        h += '<iframe class="pdf-frame" id="pdfFrame" title="' + qTitle(key) + 'の問題（公式PDF ' + pages[0] + 'ページ）" src="' + esc(e.pdf) + "#page=" + pages[0] + '"></iframe>';
+        h += '<p class="note">この端末でPDFが表示されない場合は、上の「公式PDFでこのページを開く」からご覧ください。</p>';
+
+        h += '<h2 style="margin-top:1.2rem">解答</h2>';
+        h += '<p class="small" style="margin:0">(1)〜(5)のいずれかをタップすると、その場で採点します。</p>';
+        h += '<div class="choices" id="choices" role="group" aria-label="選択肢">';
+        for (var n = 1; n <= 5; n++) {
+          h += '<button class="choice" data-choice="' + n + '" aria-label="選択肢 ' + n + '">(' + n + ")</button>";
+        }
+        h += "</div>";
+        h += '<div id="answerArea"></div>';
+
+        h += '<div class="qnav">';
+        if (idx > 0) h += '<button data-nav="#/q/' + code + "/" + (idx - 1) + '">← 前の問題</button>';
+        else h += '<button disabled>← 前の問題</button>';
+        h += '<a class="btn" href="#/exam/' + code + '">問題一覧</a>';
+        if (idx < qs.length - 1) h += '<button data-nav="#/q/' + code + "/" + (idx + 1) + '">次の問題 →</button>';
+        else h += '<button disabled>次の問題 →</button>';
+        h += "</div>";
+        app.innerHTML = h;
+
+        var frame = document.getElementById("pdfFrame");
+        var openLink = document.getElementById("pdfOpen");
+        app.querySelectorAll("[data-page]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            app.querySelectorAll("[data-page]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", "true");
+            var p = b.getAttribute("data-page");
+            frame.src = e.pdf + "#page=" + p;
+            frame.title = qTitle(key) + "の問題（公式PDF " + p + "ページ）";
+            openLink.href = e.pdf + "#page=" + p;
+          });
+        });
+        document.getElementById("bmBtn").addEventListener("click", function () {
+          var i = state.bookmarks.indexOf(id);
+          if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(id);
+          saveState();
+          viewQuestion(code, idx);
+        });
+        app.querySelectorAll("[data-choice]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            answerQuestion(code, idx, parseInt(b.getAttribute("data-choice"), 10));
+          });
+        });
+        if (revealed) paintAnswer(code, idx, false);
+      }
+
+      function answerQuestion(code, idx, chosen) {
+        var qs = questionsOf(code);
+        var r = qs[idx];
+        var key = r[0], id = qid(code, key);
+        var ok = chosen === r[1];
+        state.attempts[id] = { c: chosen, ok: ok, at: Date.now() };
+        var pass = passOf(code);
+        if (pass.answered.indexOf(key) < 0) pass.answered.push(key);
+        revealedQid = id;
+        lastResultQid = id;
+        lastRecord = maybeComplete(code);
+        saveState();
+        paintAnswer(code, idx, true);
+      }
+
+      function paintAnswer(code, idx, scroll) {
+        var qs = questionsOf(code);
+        var r = qs[idx];
+        var key = r[0], answer = r[1], expl = r[3], explUrl = r[4];
+        var id = qid(code, key);
+        var att = state.attempts[id];
+        if (!att) return;
+        app.querySelectorAll("[data-choice]").forEach(function (b) {
+          var n = parseInt(b.getAttribute("data-choice"), 10);
+          b.classList.remove("picked-ok", "picked-ng", "reveal-ok");
+          if (n === att.c && att.ok) b.classList.add("picked-ok");
+          else if (n === att.c && !att.ok) b.classList.add("picked-ng");
+          else if (n === answer) b.classList.add("reveal-ok");
+        });
+        var h = "";
+        if (att.ok) {
+          h += '<div class="result ok">正解です<span class="sub">正解は (' + answer + ") です。タップし直すと答えを変更できます。</span></div>";
+        } else {
+          h += '<div class="result ng">不正解です<span class="sub">あなたは (' + att.c + ") を選びました。正解は (" + answer + ") です。タップし直すと答えを変更できます。</span></div>";
+        }
+        if (lastRecord && lastResultQid === id) {
+          h += '<div class="result ok">1回分が完了しました<span class="sub">' + lastRecord.points + "点（" + lastRecord.cc + " / " + lastRecord.ct + "問正解）を記録しました" +
+            (lastRecord.elapsed != null ? "。所要時間は " + fmtDur(lastRecord.elapsed) + " です" : "") +
+            "。点数と学習時間の推移はホームとこの回の画面で確認できます。</span></div>";
+        }
+        h += '<section class="expl" aria-label="解説（解法のポイント）"><h3>解説（解法のポイント）</h3>';
+        h += '<p class="ans">正解：(' + answer + ")</p>";
+        if (expl) h += "<p>" + esc(expl) + "</p>";
+        else h += '<p>この問題の解法のポイントは未収録です。公式サイトには解説が掲載されていないため、収録できている問題のみ表示しています。</p>';
+        if (explUrl) h += '<p><a href="' + esc(explUrl) + '" target="_blank" rel="noopener">公開されている解説ページで詳しく見る（外部サイト）</a></p>';
+        h += '<p class="note">この解説は公式のものではなく、公式の問題と正解に基づいて作成した非公式の解法ポイントです。</p>';
+        h += "</section>";
+        var area = document.getElementById("answerArea");
+        area.innerHTML = h;
+        if (scroll) area.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+
+      function viewReview(mode) {
+        revealedQid = null;
+        var title = mode === "wrong" ? "間違えた問題" : mode === "bookmarked" ? "ブックマーク" : "未解答の問題";
+        var items = [];
+        DATA.exams.forEach(function (e) {
+          questionsOf(e.c).forEach(function (r, i) {
+            var id = qid(e.c, r[0]);
+            var a = state.attempts[id];
+            if (mode === "wrong" && a && !a.ok) items.push({ e: e, r: r, i: i, a: a });
+            else if (mode === "bookmarked" && isBookmarked(id)) items.push({ e: e, r: r, i: i, a: a });
+            else if (mode === "unanswered" && !a) items.push({ e: e, r: r, i: i, a: null });
+          });
+        });
+        var h = "";
+        h += '<a class="backlink" href="#/">← ホームへ</a>';
+        h += '<h1 class="serif">' + title + "</h1>";
+        h += '<p class="note">' + items.length + "問</p>";
+        if (!items.length) {
+          if (mode === "wrong") h += "<p>間違えた問題はまだありません。</p>";
+          if (mode === "bookmarked") h += "<p>ブックマークした問題はまだありません。問題画面の「ブックマーク」から追加できます。</p>";
+          if (mode === "unanswered") h += "<p>未解答の問題はありません。全問解答済みです。</p>";
+        } else {
+          h += '<div class="rev-list">';
+          items.forEach(function (it) {
+            h += '<button class="rev-item" data-nav="#/q/' + it.e.c + "/" + it.i + '">';
+            h += '<span class="rq">' + qTitle(it.r[0]) + '</span><span class="rl">' + esc(it.e.l) + "</span>";
+            if (mode === "wrong") h += '<span class="rd">前回 (' + it.a.c + ") を選択 ／ 正解 (" + it.r[1] + ")</span>";
+            else if (mode === "bookmarked" && it.a) h += '<span class="rd">' + (it.a.ok ? "前回 正解" : "前回 不正解") + "</span>";
+            else if (mode === "bookmarked") h += '<span class="rd">未解答</span>';
+            h += "</button>";
+          });
+          h += "</div>";
+        }
+        app.innerHTML = h;
+      }
+
+      // ---------- reset modal ----------
+      function openResetModal() {
+        var root = document.getElementById("modal-root");
+        root.innerHTML =
+          '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-label="学習記録のリセット確認">' +
+          "<p><b>解答の進捗とブックマークをすべて消しますか？</b></p>" +
+          '<p class="small">点数と所要時間の記録は残ります。この操作は取り消せません。</p>' +
+          '<div class="row"><button class="cancel" id="mCancel">キャンセル</button><button class="go" id="mGo">リセットする</button></div>' +
+          "</div></div>";
+        document.getElementById("mCancel").addEventListener("click", function () { root.innerHTML = ""; });
+        document.getElementById("mGo").addEventListener("click", function () {
+          state.attempts = {};
+          state.bookmarks = [];
+          state.pass = {};
+          saveState();
+          root.innerHTML = "";
+          render();
+        });
+      }
+
+      // ---------- router ----------
+      var currentExam = null; // exam whose timer is running (exam/question views)
+      function render() {
+        var hash = location.hash || "#/";
+        var m;
+        if (hash === "#/" || hash === "#") { currentExam = null; viewHome(); }
+        else if ((m = /^#\/exam\/(\d+)$/.exec(hash))) { currentExam = m[1]; viewExam(m[1]); }
+        else if ((m = /^#\/q\/(\d+)\/(\d+)$/.exec(hash))) { currentExam = m[1]; viewQuestion(m[1], parseInt(m[2], 10)); }
+        else if ((m = /^#\/review\/(wrong|bookmarked|unanswered)$/.exec(hash))) { currentExam = null; viewReview(m[1]); }
+        else { currentExam = null; viewHome(); }
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", render);
+      document.addEventListener("click", function (ev) {
+        var t = ev.target.closest ? ev.target.closest("[data-nav]") : null;
+        if (t) { location.hash = t.getAttribute("data-nav"); }
+      });
+
+      // ---------- study timer: runs only while an exam's screens are visible ----------
+      setInterval(function () {
+        if (!currentExam) return;
+        if (document.visibilityState !== "visible") return;
+        var p = passOf(currentExam);
+        p.seconds++;
+        app.querySelectorAll('[data-timer="' + currentExam + '"]').forEach(function (el) {
+          el.textContent = fmtClock(p.seconds);
+        });
+        if (p.seconds % 5 === 0) saveSoon();
+      }, 1000);
+      document.addEventListener("visibilitychange", function () { saveState(); });
+      window.addEventListener("pagehide", function () { saveState(); });
+
+      render();
+    </script>
+  </body>
+</html>
