@@ -147,6 +147,11 @@
       }
       .pdf-open-btn:hover { text-decoration: underline; }
       .pdf-box .note { margin: 0.6rem 0 0; }
+      .pdf-frame {
+        display: block; width: 100%; height: min(78vh, 880px); min-height: 430px;
+        border: 1px solid var(--line); border-radius: 8px; background: #fff;
+      }
+      @media (max-width: 480px) { .pdf-frame { height: 72vh; min-height: 380px; } }
       .page-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.7rem 0 0; }
       .page-btn {
         border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
@@ -260,6 +265,9 @@
         return "B問題（選択）";
       }
       function qid(code, key) { return code + ":" + key; }
+      function viewerUrl(pdf, page) {
+        return "https://docs.google.com/viewer?url=" + encodeURIComponent(pdf) + "&embedded=true#page=" + page;
+      }
       function explCount(code) {
         return questionsOf(code).filter(function (r) { return !!r[3]; }).length;
       }
@@ -432,7 +440,7 @@
         var trendDefault = trendCodes.length ? trendCodes[0].c : DATA.exams[0].c;
         var h = "";
         h += '<h1 class="serif">電験三種・理論 過去問集</h1>';
-        h += '<p class="lead">平成21年度（2009年）から令和8年度上期（2026年）まで、電気技術者試験センターが公表した筆記試験の理論科目・全22回分です。問題は公式PDFを開いて確認し、(1)〜(5)を選ぶとその場で採点します。</p>';
+        h += '<p class="lead">平成21年度（2009年）から令和8年度上期（2026年）まで、電気技術者試験センターが公表した筆記試験の理論科目・全22回分です。問題は公式PDFを問題画面の中に表示して確認し、(1)〜(5)を選ぶとその場で採点します。</p>';
         h += '<div class="stats">';
         h += '<div class="stat"><div class="k">学習時間の合計</div><div class="v">' + esc(fmtDur(totalStudySeconds())) + '</div><div class="k">完了した回の所要時間の合計</div></div>';
         h += '<div class="stat"><div class="k">解答済み</div><div class="v">' + totalAnswered() + ' <span class="u">/ ' + TOTAL_Q + ' 小問</span></div><div class="k">全22回分</div></div>';
@@ -554,15 +562,15 @@
         h += '<p class="note">出典：' + esc(e.l) + " 第三種電気主任技術者試験 理論科目（電気技術者試験センター）・公式PDF " + pages.join("・") + "ページ</p>";
 
         h += '<div class="pdf-box">';
-        h += '<a class="pdf-open-btn" id="pdfOpen" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFで問題を見る（' + pages[0] + 'ページ目）↗</a>';
+        h += '<iframe class="pdf-frame" id="pdfFrame" title="公式PDFの問題（' + pages[0] + 'ページ目）" src="' + esc(viewerUrl(e.pdf, pages[0])) + '"></iframe>';
         if (pages.length > 1) {
-          h += '<div class="page-btns"><span class="small">開くページ：</span>';
+          h += '<div class="page-btns"><span class="small">表示ページ：</span>';
           pages.forEach(function (p, pi) {
             h += '<button class="page-btn" data-page="' + p + '" aria-pressed="' + (pi === 0) + '">' + p + "ページ</button>";
           });
           h += "</div>";
         }
-        h += '<p class="note">新しいタブで公式PDFの該当ページが開きます。PDFを見たら、このタブに戻って下の解答を選んでください。</p></div>';
+        h += '<p class="note">公式PDFをこの画面の中に表示しています。うまく表示されない場合は <a id="pdfFallback" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFを直接開く（' + pages[0] + 'ページ目）</a> からご覧ください。</p></div>';
 
         h += '<h2 style="margin-top:1.2rem">解答</h2>';
         h += '<p class="small" style="margin:0">(1)〜(5)のいずれかをタップすると、その場で採点します。</p>';
@@ -582,14 +590,17 @@
         h += "</div>";
         app.innerHTML = h;
 
-        var openLink = document.getElementById("pdfOpen");
+        var frame = document.getElementById("pdfFrame");
+        var fallback = document.getElementById("pdfFallback");
         app.querySelectorAll("[data-page]").forEach(function (b) {
           b.addEventListener("click", function () {
             app.querySelectorAll("[data-page]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
             b.setAttribute("aria-pressed", "true");
             var p = b.getAttribute("data-page");
-            openLink.href = e.pdf + "#page=" + p;
-            openLink.textContent = "公式PDFで問題を見る（" + p + "ページ目）↗";
+            frame.src = viewerUrl(e.pdf, p);
+            frame.title = "公式PDFの問題（" + p + "ページ目）";
+            fallback.href = e.pdf + "#page=" + p;
+            fallback.textContent = "公式PDFを直接開く（" + p + "ページ目）";
           });
         });
         document.getElementById("bmBtn").addEventListener("click", function () {
