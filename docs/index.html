@@ -135,9 +135,19 @@
       .chart-wrap svg { width: 100%; height: auto; display: block; }
       select.trendsel { max-width: 100%; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin-bottom: 0.6rem; }
 
-      .pdf-frame { width: 100%; height: 62vh; min-height: 340px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-      @media (max-width: 640px) { .pdf-frame { height: 56vh; } }
-      .page-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.55rem 0; }
+      .pdf-box {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 1rem; margin: 0.8rem 0; box-shadow: var(--shadow);
+      }
+      .pdf-open-btn {
+        display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+        width: 100%; min-height: 3.6rem; padding: 0.7rem 1rem;
+        background: var(--accent); color: #fff; border-radius: 10px;
+        font-size: 1.08rem; font-weight: 700; text-decoration: none; text-align: center;
+      }
+      .pdf-open-btn:hover { text-decoration: underline; }
+      .pdf-box .note { margin: 0.6rem 0 0; }
+      .page-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.7rem 0 0; }
       .page-btn {
         border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
         padding: 0.3rem 0.8rem; cursor: pointer; min-height: 2.75rem;
@@ -422,7 +432,7 @@
         var trendDefault = trendCodes.length ? trendCodes[0].c : DATA.exams[0].c;
         var h = "";
         h += '<h1 class="serif">電験三種・理論 過去問集</h1>';
-        h += '<p class="lead">平成21年度（2009年）から令和8年度上期（2026年）まで、電気技術者試験センターが公表した筆記試験の理論科目・全22回分です。問題は公式PDFで表示し、(1)〜(5)を選ぶとその場で採点します。</p>';
+        h += '<p class="lead">平成21年度（2009年）から令和8年度上期（2026年）まで、電気技術者試験センターが公表した筆記試験の理論科目・全22回分です。問題は公式PDFを開いて確認し、(1)〜(5)を選ぶとその場で採点します。</p>';
         h += '<div class="stats">';
         h += '<div class="stat"><div class="k">学習時間の合計</div><div class="v">' + esc(fmtDur(totalStudySeconds())) + '</div><div class="k">完了した回の所要時間の合計</div></div>';
         h += '<div class="stat"><div class="k">解答済み</div><div class="v">' + totalAnswered() + ' <span class="u">/ ' + TOTAL_Q + ' 小問</span></div><div class="k">全22回分</div></div>';
@@ -543,13 +553,16 @@
         h += '<div class="chips">' + timerChip(code) + '<span class="chip">解答済み <b>' + answeredCount(code) + " / " + qs.length + "</b></span></div>";
         h += '<p class="note">出典：' + esc(e.l) + " 第三種電気主任技術者試験 理論科目（電気技術者試験センター）・公式PDF " + pages.join("・") + "ページ</p>";
 
-        h += '<div class="page-btns"><span class="small">表示ページ：</span>';
-        pages.forEach(function (p, pi) {
-          h += '<button class="page-btn" data-page="' + p + '" aria-pressed="' + (pi === 0) + '">' + p + "ページ</button>";
-        });
-        h += '<a class="ext-link" id="pdfOpen" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFでこのページを開く</a></div>';
-        h += '<iframe class="pdf-frame" id="pdfFrame" title="' + qTitle(key) + 'の問題（公式PDF ' + pages[0] + 'ページ）" src="' + esc(e.pdf) + "#page=" + pages[0] + '"></iframe>';
-        h += '<p class="note">この端末でPDFが表示されない場合は、上の「公式PDFでこのページを開く」からご覧ください。</p>';
+        h += '<div class="pdf-box">';
+        h += '<a class="pdf-open-btn" id="pdfOpen" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFで問題を見る（' + pages[0] + 'ページ目）↗</a>';
+        if (pages.length > 1) {
+          h += '<div class="page-btns"><span class="small">開くページ：</span>';
+          pages.forEach(function (p, pi) {
+            h += '<button class="page-btn" data-page="' + p + '" aria-pressed="' + (pi === 0) + '">' + p + "ページ</button>";
+          });
+          h += "</div>";
+        }
+        h += '<p class="note">新しいタブで公式PDFの該当ページが開きます。PDFを見たら、このタブに戻って下の解答を選んでください。</p></div>';
 
         h += '<h2 style="margin-top:1.2rem">解答</h2>';
         h += '<p class="small" style="margin:0">(1)〜(5)のいずれかをタップすると、その場で採点します。</p>';
@@ -569,16 +582,14 @@
         h += "</div>";
         app.innerHTML = h;
 
-        var frame = document.getElementById("pdfFrame");
         var openLink = document.getElementById("pdfOpen");
         app.querySelectorAll("[data-page]").forEach(function (b) {
           b.addEventListener("click", function () {
             app.querySelectorAll("[data-page]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
             b.setAttribute("aria-pressed", "true");
             var p = b.getAttribute("data-page");
-            frame.src = e.pdf + "#page=" + p;
-            frame.title = qTitle(key) + "の問題（公式PDF " + p + "ページ）";
             openLink.href = e.pdf + "#page=" + p;
+            openLink.textContent = "公式PDFで問題を見る（" + p + "ページ目）↗";
           });
         });
         document.getElementById("bmBtn").addEventListener("click", function () {
