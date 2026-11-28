@@ -564,13 +564,14 @@
         h += '<div class="pdf-box">';
         h += '<iframe class="pdf-frame" id="pdfFrame" title="公式PDFの問題（' + pages[0] + 'ページ目）" src="' + esc(viewerUrl(e.pdf, pages[0])) + '"></iframe>';
         if (pages.length > 1) {
-          h += '<div class="page-btns"><span class="small">表示ページ：</span>';
+          h += '<div class="page-btns"><span class="small">開くページ：</span>';
           pages.forEach(function (p, pi) {
             h += '<button class="page-btn" data-page="' + p + '" aria-pressed="' + (pi === 0) + '">' + p + "ページ</button>";
           });
           h += "</div>";
         }
-        h += '<p class="note">公式PDFをこの画面の中に表示しています。うまく表示されない場合は <a id="pdfFallback" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFを直接開く（' + pages[0] + 'ページ目）</a> からご覧ください。</p></div>';
+        h += '<a class="pdf-open-btn" id="pdfFallback" style="margin-top:0.7rem" href="' + esc(e.pdf) + "#page=" + pages[0] + '" target="_blank" rel="noopener">公式PDFを' + pages[0] + 'ページ目から開く</a>';
+        h += '<p class="note">埋め込み表示はGoogleビューアの仕様で常に1ページ目から始まり、開くページを指定できません。この小問のページを直接開くには上のボタンを押してください（ブラウザのPDF表示で指定ページが開きます）。埋め込み表示の中で移動する場合は、表示の下部にあるページ番号の欄に番号を入力してください。</p></div>';
 
         h += '<h2 style="margin-top:1.2rem">解答</h2>';
         h += '<p class="small" style="margin:0">(1)〜(5)のいずれかをタップすると、その場で採点します。</p>';
@@ -590,17 +591,14 @@
         h += "</div>";
         app.innerHTML = h;
 
-        var frame = document.getElementById("pdfFrame");
         var fallback = document.getElementById("pdfFallback");
         app.querySelectorAll("[data-page]").forEach(function (b) {
           b.addEventListener("click", function () {
             app.querySelectorAll("[data-page]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
             b.setAttribute("aria-pressed", "true");
             var p = b.getAttribute("data-page");
-            frame.src = viewerUrl(e.pdf, p);
-            frame.title = "公式PDFの問題（" + p + "ページ目）";
             fallback.href = e.pdf + "#page=" + p;
-            fallback.textContent = "公式PDFを直接開く（" + p + "ページ目）";
+            fallback.textContent = "公式PDFを" + p + "ページ目から開く";
           });
         });
         document.getElementById("bmBtn").addEventListener("click", function () {
